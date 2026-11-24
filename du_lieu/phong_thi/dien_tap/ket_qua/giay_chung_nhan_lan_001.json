@@ -1,0 +1,34 @@
+{
+ "bang_ke_sha256": "302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894",
+ "c": "fd0e12289ab945f127a40799ade0ae8beb6761c5caa99a4dfe8a3d6092948972",
+ "chi_so": 0,
+ "de": "de_001",
+ "de_con_lai": 10,
+ "de_sha256": "a984f1b8d5b496da63c50b0285b362677fdeab399971383cb98a4cee7a242785",
+ "doi_chieu_10_11": {
+  "khong_tim_thay": 0,
+  "khop": 20000,
+  "tong": 20000,
+  "trang_thai": "đã đối chiếu"
+ },
+ "dong_cuoi_nhat_ky": 6,
+ "du_doan_sha256": "1305dc766e66ea9d60fdd30037d889a6a79f62529a5f3b2fbb42dbd7c6922b6d",
+ "hat_giong": "55c994883f79e6c1524226c06bb6790ed414553154002bf073fd40e791f444c6",
+ "ket_qua_sha256": "28a31e865cd95656792ab4822ace48b90c7772aa106b893ff754c49972d97633",
+ "kho": "dien_tap",
+ "lan": 1,
+ "luc": "2026-11-18T17:19:14",
+ "ma_cuoi_nhat_ky": "366cb0ab882758441d843af6ee30c61df7acb9653d1be3a019543cb1e8e2ba5b",
+ "ma_niem_phong": "88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd",
+ "mo_hinh_sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
+ "nhap": "ban_phim",
+ "r": "339e62835f411c4d842484fb7435d0ea1c2719fdb251ed5bd090ba8499440247",
+ "t": "linh dien tap 22",
+ "tom_tat": {
+  "accuracy": 0.7005,
+  "bao_dong_gia": 0.3852,
+  "dos_thanh_ddos": 0.7078,
+  "macro_f1": 0.71678,
+  "ty_le_phat_hien": 0.999933
+ }
+}

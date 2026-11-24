@@ -1,0 +1,76 @@
+{
+ "levels": [
+  {
+   "muc": "Can xem xet",
+   "so_canh_bao": 78708,
+   "ti_le": 27.1,
+   "dung_loai": 62.4,
+   "la_tan_cong_that": 98.4
+  },
+  {
+   "muc": "Kha chac",
+   "so_canh_bao": 45656,
+   "ti_le": 15.7,
+   "dung_loai": 82.4,
+   "la_tan_cong_that": 98.7
+  },
+  {
+   "muc": "Rat chac",
+   "so_canh_bao": 165699,
+   "ti_le": 57.1,
+   "dung_loai": 99.3,
+   "la_tan_cong_that": 100.0
+  }
+ ],
+ "ece": 0.001945924882860137,
+ "bins": [
+  {
+   "khoang": "0.2-0.3",
+   "n": 7,
+   "tin_cay_tb": 28.5,
+   "dung_thuc_te": 14.3
+  },
+  {
+   "khoang": "0.3-0.4",
+   "n": 266,
+   "tin_cay_tb": 37.0,
+   "dung_thuc_te": 38.0
+  },
+  {
+   "khoang": "0.4-0.5",
+   "n": 1367,
+   "tin_cay_tb": 46.3,
+   "dung_thuc_te": 44.4
+  },
+  {
+   "khoang": "0.5-0.6",
+   "n": 32922,
+   "tin_cay_tb": 55.1,
+   "dung_thuc_te": 55.3
+  },
+  {
+   "khoang": "0.6-0.7",
+   "n": 33449,
+   "tin_cay_tb": 64.9,
+   "dung_thuc_te": 64.6
+  },
+  {
+   "khoang": "0.7-0.8",
+   "n": 32212,
+   "tin_cay_tb": 74.9,
+   "dung_thuc_te": 75.2
+  },
+  {
+   "khoang": "0.8-0.9",
+   "n": 33607,
+   "tin_cay_tb": 84.8,
+   "dung_thuc_te": 85.3
+  },
+  {
+   "khoang": "0.9-1.0",
+   "n": 173950,
+   "tin_cay_tb": 99.1,
+   "dung_thuc_te": 99.1
+  }
+ ]
+}

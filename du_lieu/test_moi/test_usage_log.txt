@@ -1,0 +1,4 @@
+2026-11-10T14:32:12 | cham_test_theo_file.py | khởi chạy; kiểm tra toàn vẹn khóa/mô hình/dữ liệu đạt; test rút lúc 2026-11-08T22:33:00, SHA-256 a4e910f66a6a2691...
+2026-11-10T14:32:12 | cham_test_theo_file.py | BẮT ĐẦU dự đoán trên test (lần duy nhất)
+2026-11-10T14:32:33 | cham_test_theo_file.py | ĐÃ dự đoán xong và lưu D:\doan\test_moi\test_predictions_theo_file.parquet
+2026-11-10T14:32:33 | cham_test_theo_file.py | XONG: đã ghi D:\doan\test_moi\test_results_theo_file.json

@@ -1,0 +1,18 @@
+# Gói cho máy Linux của Streamlit Community Cloud, lấy đúng phiên bản trong venv chạy demo trên máy nhóm
+# (D:\doan\venv_thu\Scripts\python.exe). Bản requirements.txt gốc của demo đổi tên thành requirements_may_windows.txt.
+streamlit==1.66.1
+starlette==1.10.0
+uvicorn==0.54.0
+protobuf==7.36.2
+pandas==3.1.0
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+pyarrow==26.0.0
+shap==0.54.1
+lime==0.2.0.1
+altair==6.3.0
+psutil==7.2.2
+matplotlib==3.11.2
+threadpoolctl==3.8.0

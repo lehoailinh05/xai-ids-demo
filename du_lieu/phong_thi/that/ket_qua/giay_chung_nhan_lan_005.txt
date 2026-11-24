@@ -1,0 +1,24 @@
+GIẤY CHỨNG NHẬN LẦN THI 5 - kho 'that'
+
+Thời điểm: 2026-11-19T13:56:51
+
+Mã niêm phong        : d3e5f92eae3ff809ee631e6d382aff96865a33e1ee81f0f5e2865d008e3252d7
+Mô hình HGB_B        : 308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837
+Bảng kê kho đề       : 6296f2c9a8be532ccc17eb9bf0ba61656d8dc7069475bb3dc605d88ffc84c7a2
+
+Mã cam kết (công bố TRƯỚC khi người chấm gõ chuỗi): 1dbffa21295e1dd8dfb443d998ce0ca2abc90be3d92a6177b82db4dd5d4e3ada
+Chuỗi người chấm gõ (gõ tay): nist-2-2034254:53C232DC2945D8AB11D9DC64BCBA29DBD8346F94B39A6234D5FDDC83F81D562022187A1376C9B41F9F78CBC805B861B0CA443F0A83432231A3F70836F0D5668A
+Số bí mật của module (mở sau)                   : 9f70f415fb1b2706777cd75c7ca1462b4817a76da3e9e529b29a1991a26d7d72
+Hạt giống bốc đề                                : 761509ba7cdac7d3370c1f066b74f5ce0cbe0ac3d9d86b502d83fe44f4f62e2a
+Đề được bốc: de_015 (thứ 11 trong 16 đề chưa dùng), SHA-256 c17c5b5158a68718869f8236b1b3daeab1cf4a46feb38284c0aa64c2eb1d5bc7
+
+Kết quả trên 20,000 dòng, 4 lớp (Benign, DDoS, DoS, Mirai):
+  Macro-F1 0.7804 | accuracy 0.7545 | báo động giả 0.3702 | phát hiện tấn công 0.9999 | DoS bị đoán DDoS 0.5530
+  Benign : recall 0.6298 | precision 0.9997 | F1 0.7728 | 5,000 dòng
+  DDoS   : recall 0.9460 | precision 0.6294 | F1 0.7559 | 5,000 dòng
+  DoS    : recall 0.4466 | precision 0.8921 | F1 0.5952 | 5,000 dòng
+  Mirai  : recall 0.9956 | precision 0.9998 | F1 0.9977 | 5,000 dòng
+
+Mã dòng cuối nhật ký (dòng 22): f67083c1b6b4cfd9d77a8b2c0ab91896b976577b12cc909340aeb7e8b7cbb763
+Gửi mã dòng cuối này cho thầy. Thầy kiểm tra bằng:
+  python kiem_tra_phong_thi.py D:\doan\phong_thi\that --ma-cuoi f67083c1b6b4cfd9d77a8b2c0ab91896b976577b12cc909340aeb7e8b7cbb763

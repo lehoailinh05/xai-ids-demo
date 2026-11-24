@@ -1,0 +1,29 @@
+{
+ "bang_ke_sha256": "6296f2c9a8be532ccc17eb9bf0ba61656d8dc7069475bb3dc605d88ffc84c7a2",
+ "c": "640aab5f05002ee2e8d4559d417c7a2f09e7f8b057e1d32e63b313197c425d5d",
+ "chi_so": 0,
+ "de": "de_001",
+ "de_con_lai": 14,
+ "de_sha256": "ab9f3c035b6d2a179b482b819cc77e0397897a8a46304c75d67ce7216c28d163",
+ "doi_chieu_10_11": null,
+ "dong_cuoi_nhat_ky": 30,
+ "du_doan_sha256": "fb13c98517d233691b74103719d9d90abd98643792dfdd53acd2f990aee445b3",
+ "hat_giong": "f6245a1fc898c7736807e07a594f660a50a22f85fb7b09182b11f73019de8286",
+ "ket_qua_sha256": "938e86c79f967b84adcede73dcadd4a35834f4f277f2c6887b6511a0dd39ad07",
+ "kho": "that",
+ "lan": 7,
+ "luc": "2026-11-19T14:08:33",
+ "ma_cuoi_nhat_ky": "89433916b3c0decc1137cd74ccef577173038cefab9adfadda50e4e0c8911653",
+ "ma_niem_phong": "d3e5f92eae3ff809ee631e6d382aff96865a33e1ee81f0f5e2865d008e3252d7",
+ "mo_hinh_sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
+ "nhap": "ban_phim",
+ "r": "25824c352d2899784cc3b9bce3c5bcd3443bbefa768be4c170da394482e642ae",
+ "t": "nist-2-2034266:CF13448259F51DB51E32CDC7067E8EF36A29828737494F043973AE5398ECCBC7954863FC0FBEDDEC4E094B3260E0FC5F6099694B818E1AF933ECC606D9F9FC78",
+ "tom_tat": {
+  "accuracy": 0.7553,
+  "bao_dong_gia": 0.3798,
+  "dos_thanh_ddos": 0.5418,
+  "macro_f1": 0.782304,
+  "ty_le_phat_hien": 0.999667
+ }
+}

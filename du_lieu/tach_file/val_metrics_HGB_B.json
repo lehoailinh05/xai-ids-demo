@@ -1,0 +1,184 @@
+{
+  "model": "HGB_B",
+  "params": {
+    "max_iter": 600,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 63,
+    "l2_regularization": 1.0,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 20
+  },
+  "seed": 42,
+  "features": [
+    "mean_packet_size",
+    "max_packet_size",
+    "inter_arrival_time",
+    "time_to_live",
+    "ack_flag_number",
+    "min_packet_size",
+    "header_length",
+    "std_packet_size",
+    "protocol_type",
+    "https",
+    "psh_flag_number",
+    "ssh",
+    "tcp",
+    "udp",
+    "syn_flag_number",
+    "http",
+    "rst_flag_number",
+    "fin_flag_number"
+  ],
+  "train_rows": 990156,
+  "val_rows": 211999,
+  "n_iter": 407,
+  "fit_seconds": 160,
+  "model_file_mb": 22.38,
+  "model_sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
+  "val": {
+    "macro_f1": 0.7153078476840571,
+    "accuracy": 0.8764522474162614,
+    "far": 0.11144414168937329,
+    "detection": 0.9895019130400171,
+    "per_class": {
+      "Benign": {
+        "precision": 0.8225847136971328,
+        "recall": 0.8885558583106267,
+        "f1": 0.8542985635069642,
+        "support": 11010
+      },
+      "BruteForce": {
+        "precision": 0.7846153846153846,
+        "recall": 0.2602040816326531,
+        "f1": 0.39080459770114945,
+        "support": 196
+      },
+      "DDoS": {
+        "precision": 0.8778695367002564,
+        "recall": 0.9558365253522041,
+        "f1": 0.915195499471623,
+        "support": 123224
+      },
+      "DoS": {
+        "precision": 0.7733837111670865,
+        "recall": 0.5297331492983667,
+        "f1": 0.6287801215100007,
+        "support": 34776
+      },
+      "Mirai": {
+        "precision": 0.9988551577118945,
+        "recall": 0.996769618657422,
+        "f1": 0.9978112984324164,
+        "support": 25384
+      },
+      "Recon": {
+        "precision": 0.8262218774243599,
+        "recall": 0.8324377137274059,
+        "f1": 0.8293181486348372,
+        "support": 10235
+      },
+      "Spoofing": {
+        "precision": 0.9297416509136736,
+        "recall": 0.8673034533431301,
+        "f1": 0.897437846879039,
+        "support": 6805
+      },
+      "Web": {
+        "precision": 0.7258064516129032,
+        "recall": 0.12195121951219512,
+        "f1": 0.2088167053364269,
+        "support": 369
+      }
+    },
+    "confusion_matrix": [
+      [
+        9783,
+        3,
+        3,
+        1,
+        0,
+        1065,
+        153,
+        2
+      ],
+      [
+        60,
+        51,
+        0,
+        1,
+        0,
+        72,
+        11,
+        1
+      ],
+      [
+        10,
+        0,
+        117782,
+        5383,
+        26,
+        18,
+        4,
+        1
+      ],
+      [
+        2,
+        0,
+        16317,
+        18422,
+        3,
+        31,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        63,
+        5,
+        25302,
+        3,
+        10,
+        0
+      ],
+      [
+        1457,
+        9,
+        3,
+        7,
+        0,
+        8520,
+        228,
+        11
+      ],
+      [
+        506,
+        0,
+        0,
+        1,
+        0,
+        394,
+        5902,
+        2
+      ],
+      [
+        75,
+        1,
+        0,
+        0,
+        0,
+        209,
+        39,
+        45
+      ]
+    ]
+  },
+  "environment": {
+    "python": "3.14.8",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0"
+  },
+  "note": "Chỉ đọc train/val mới (tách theo file). KHÔNG đọc test. Số val mang tính thăm dò."
+}

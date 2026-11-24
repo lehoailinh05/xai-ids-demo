@@ -1,0 +1,120 @@
+PHÒNG THI KÍN - GIAI ĐOẠN 0: KIỂM TRA MÔ HÌNH VÀ KHO ĐỀ (CHỈ ĐỌC)
+Thời điểm: 2026-11-18T16:40:44 | thư mục đồ án: D:\doan
+
+=== BƯỚC 1. File khóa cấu hình ===
+  [ĐẠT] config_lock.json chưa bị sửa từ lúc khóa (SHA-256 c4fbf686c91ee98e…)
+  Khóa lúc: 2026-11-08T22:09:39
+  (0.0 giây)
+
+=== BƯỚC 2. Môi trường Python ===
+  Máy này: Python 3.14.8 | numpy 2.5.4 | pandas 3.1.0 | pyarrow 26.0.0 | scikit-learn 1.9.1 | joblib 1.6.0 | Windows-11-10.0.26200-SP0
+  [ĐẠT] Python, numpy, pandas, scikit-learn cùng phiên bản với lúc khóa cấu hình
+  (1.0 giây)
+
+=== BƯỚC 3. Mô hình HGB_B đã khóa ===
+  Mô hình: D:\doan\tach_file\model_HGB_B.joblib
+  SHA-256: 308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837
+  [ĐẠT] mô hình HGB_B trùng mã băm đã khóa ngày 08/11
+  [ĐẠT] đây đúng là mô hình đã chấm test cuối ngày 10/11
+  Số đặc trưng mô hình nhận: 18 | các lớp: Benign, BruteForce, DDoS, DoS, Mirai, Recon, Spoofing, Web
+  [ĐẠT] mô hình nhận đúng 18 đặc trưng như file khóa
+  [ĐẠT] tên và thứ tự đặc trưng của mô hình khớp file khóa
+  [ĐẠT] mô hình có đủ 8 lớp
+  (0.4 giây)
+
+=== BƯỚC 4. Danh sách tệp dự phòng ===
+  [ĐẠT] danh sách tệp giữ lại (held_out_files.json) chưa đổi từ lúc khóa
+  DDoS     : 18 tệp dự phòng | 1,164,107 dòng ứng viên (ghi lúc chọn tệp)
+  DoS      : 4 tệp dự phòng | 565,057 dòng ứng viên (ghi lúc chọn tệp)
+  Mirai    : 8 tệp dự phòng | 263,873 dòng ứng viên (ghi lúc chọn tệp)
+  [ĐẠT] có đúng 30 tệp dự phòng: DDoS 18, DoS 4, Mirai 8
+  [LƯU Ý] file khóa ghi về tệp dự phòng: "chỉ dùng nếu lần chấm đầu hỏng vì LỖI KỸ THUẬT (không phải vì kết quả); phải ghi vào báo cáo". Dùng chúng cho phòng thi là THỰC NGHIỆM MỚI: cần thầy đồng ý rõ và ghi vào báo cáo
+  (0.0 giây)
+
+=== BƯỚC 5. Tệp dự phòng không trùng test cuối ===
+  [ĐẠT] không tệp dự phòng nào nằm trong danh sách tệp test
+  [ĐẠT] không dòng nào của test cuối (333,890 dòng, 74 tệp) thuộc tệp dự phòng
+  (0.0 giây)
+
+=== BƯỚC 6. Tệp dự phòng không có trong train/val mới ===
+  Train mới 990,156 dòng (đã bỏ 446,153); val mới 211,999 dòng (đã bỏ 95,781)
+  Tệp dự phòng từng có 138,143 dòng trong train cũ và 29,586 dòng trong val cũ (đã bỏ khi dựng train/val mới)
+  [ĐẠT] số dòng bỏ khỏi train/val mới khớp đúng số dòng của 89 tệp giữ lại (theo số đếm)
+  [LƯU Ý] train.parquet mới không có cột tên tệp nguồn: chỉ kiểm được bằng số đếm ở trên và mã băm ở bước 8
+  [LƯU Ý] val.parquet mới không có cột tên tệp nguồn: chỉ kiểm được bằng số đếm ở trên và mã băm ở bước 8
+  (0.0 giây)
+
+=== BƯỚC 7. Dấu vết đã từng mở tệp dự phòng ===
+  Script có nhắc tới tệp dự phòng (thường là để LOẠI chúng ra): chon_file_giu_lai.py, dung_train_val_moi.py, khoa_cau_hinh.py, rut_test_theo_file.py
+  [ĐẠT] không có file nào trong D:\doan mang tên tệp dự phòng (đã dò 452 file)
+  (0.0 giây)
+
+=== BƯỚC 8. Đếm dòng dùng được để ra đề ===
+  [ĐẠT] kho ứng viên (pool_*.npy) không đổi kể từ lúc rút test cuối
+  Kho ứng viên: 18,134,556 dòng từ 309 tệp nguồn
+  Lấy 38 tên cột từ D:\xai-iot-ids\data\raw\kaggle\ciciot2023.parquet (chỉ đọc tên cột)
+  Đã băm train mới 990,156 dòng và val mới 211,999 dòng (vector 38 đặc trưng)
+
+  tệp dự phòng                                                  lớp   ứng viên trùng tr/va trùng khác  dùng được
+  DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation12.pcap.csv     DDoS      8,448           0          0      8,448
+  DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation3.pcap.csv      DDoS     20,463           0          0     20,463
+  DDoS-ICMP_Flood/DDoS-ICMP_Flood18.pcap.csv                   DDoS     52,346           0          0     52,346
+  DDoS-ICMP_Flood/DDoS-ICMP_Flood23.pcap.csv                   DDoS     50,320           0          0     50,320
+  DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation1.pcap.csv    DDoS     20,306           0          0     20,306
+  DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation2.pcap.csv    DDoS     20,313           0          0     20,313
+  DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation6.pcap.csv    DDoS     19,919           0          0     19,919
+  DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation7.pcap.csv    DDoS     20,315           0          0     20,315
+  DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood.pcap.csv                 DDoS     90,059           0          0     90,059
+  DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood11.pcap.csv               DDoS     93,845           0          0     93,845
+  DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood12.pcap.csv               DDoS     92,070           0          0     92,070
+  DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood2.pcap.csv                DDoS    130,931           0          0    130,931
+  DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood3.pcap.csv                DDoS     89,139           0          0     89,139
+  DDoS-SYN_Flood/DDoS-SYN_Flood3.pcap.csv                      DDoS     87,359           0          0     87,359
+  DDoS-TCP_Flood/DDoS-TCP_Flood1.pcap.csv                      DDoS     71,557           0          0     71,557
+  DDoS-TCP_Flood/DDoS-TCP_Flood4.pcap.csv                      DDoS     72,081           0          0     72,081
+  DDoS-TCP_Flood/DDoS-TCP_Flood9.pcap.csv                      DDoS     81,327           0          0     81,327
+  DDoS-UDP_Flood/DDoS-UDP_Flood20.pcap.csv                     DDoS     17,278           0          0     17,278
+  DoS-SYN_Flood/DoS-SYN_Flood.pcap.csv                          DoS    180,778           0          0    180,778
+  DoS-SYN_Flood/DoS-SYN_Flood5.pcap.csv                         DoS    105,476           0          0    105,476
+  DoS-UDP_Flood/DoS-UDP_Flood13.pcap.csv                        DoS    104,233           0          0    104,233
+  DoS-UDP_Flood/DoS-UDP_Flood8.pcap.csv                         DoS     71,845           0          0     71,845
+  Mirai-greeth_flood/Mirai-greeth_flood1.pcap.csv             Mirai     30,329           0          0     30,329
+  Mirai-greeth_flood/Mirai-greeth_flood18.pcap.csv            Mirai     28,574           0          0     28,574
+  Mirai-greip_flood/Mirai-greip_flood14.pcap.csv              Mirai     30,257           0          0     30,257
+  Mirai-greip_flood/Mirai-greip_flood3.pcap.csv               Mirai     30,054           0          0     30,054
+  Mirai-greip_flood/Mirai-greip_flood4.pcap.csv               Mirai     31,135           0          0     31,135
+  Mirai-udpplain/Mirai-udpplain19.pcap.csv                    Mirai     29,909           0          0     29,909
+  Mirai-udpplain/Mirai-udpplain20.pcap.csv                    Mirai     29,286           0          0     29,286
+  Mirai-udpplain/Mirai-udpplain5.pcap.csv                     Mirai     27,414           0          0     27,414
+
+  TỔNG theo lớp                                                       ứng viên trùng tr/va trùng khác  dùng được
+  DDoS                                                               1,038,076           0          0  1,038,076
+  DoS                                                                  462,332           0          0    462,332
+  Mirai                                                                236,958           0          0    236,958
+  [ĐẠT] mỗi tệp dự phòng chỉ chứa đúng một lớp
+  [ĐẠT] không dòng dự phòng nào trùng vector 38 đặc trưng với train/val mới
+
+  DDoS     : dùng được 1,038,076 dòng | tệp lớn nhất chiếm 12.6% | đủ cho tối đa 207 đề loại 5,000 dòng/lớp
+  DoS      : dùng được 462,332 dòng | tệp lớn nhất chiếm 39.1% | đủ cho tối đa 92 đề loại 5,000 dòng/lớp
+  Mirai    : dùng được 236,958 dòng | tệp lớn nhất chiếm 13.1% | đủ cho tối đa 47 đề loại 5,000 dòng/lớp
+  (14.1 giây)
+
+=== BƯỚC 9. Benign (không có tệp dự phòng) ===
+  [ĐẠT] tìm lại đúng 50,000 dòng Benign đã dùng trong test cuối
+  Tệp Benign_Final/BenignTraffic.pcap.csv: 323,665 ứng viên, 50,000 đã dùng cho test cuối, còn 273,665; loại 0 trùng train/val và 0 trùng tệp khác; dùng được 273,665
+  [LƯU Ý] Benign không có tệp dự phòng. Nếu dùng 273,665 dòng còn lại của tệp test Benign thì đề KÉM SẠCH hơn (cùng tệp với test cuối): cần thầy quyết
+  (13.8 giây)
+
+=== BƯỚC 10. Dung lượng ổ đĩa ===
+  Ổ chứa D:\doan còn trống 170.3 GB
+  [ĐẠT] đủ chỗ cho kho đề (dự kiến dưới 1 GB)
+  (0.0 giây)
+
+=== KẾT LUẬN ===
+  18 mục ĐẠT | 0 mục CHƯA ĐẠT | 4 mục LƯU Ý
+  - [LƯU Ý] file khóa ghi về tệp dự phòng: "chỉ dùng nếu lần chấm đầu hỏng vì LỖI KỸ THUẬT (không phải vì kết quả); phải ghi vào báo cáo". Dùng chúng cho phòng thi là THỰC NGHIỆM MỚI: cần thầy đồng ý rõ và ghi vào báo cáo
+  - [LƯU Ý] train.parquet mới không có cột tên tệp nguồn: chỉ kiểm được bằng số đếm ở trên và mã băm ở bước 8
+  - [LƯU Ý] val.parquet mới không có cột tên tệp nguồn: chỉ kiểm được bằng số đếm ở trên và mã băm ở bước 8
+  - [LƯU Ý] Benign không có tệp dự phòng. Nếu dùng 273,665 dòng còn lại của tệp test Benign thì đề KÉM SẠCH hơn (cùng tệp với test cuối): cần thầy quyết
+  GIAI ĐOẠN 0 ĐẠT về kỹ thuật.
+  Tổng thời gian: 29 giây. Không có file dữ liệu nào bị sửa.

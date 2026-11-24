@@ -1,0 +1,84 @@
+{
+  "rule": "nhẹ nhất trong phạm vi 0.005 Macro-F1 so với cấu hình tốt nhất, chọn trên val",
+  "best_macro_f1_config": "max_features=0.5 (leaf=2)",
+  "chosen_by_rule": "base (leaf=2)",
+  "rows": [
+    {
+      "config": "base (leaf=2)",
+      "macro_f1": 0.700856277831517,
+      "false_alarm_rate": 0.1423604757548033,
+      "detection_rate": 0.989532748768811,
+      "size_mb": 1821.5,
+      "web_f1": 0.22559652928416485,
+      "brute_f1": 0.36981132075471695,
+      "dos_f1": 0.6531976422622904,
+      "fit_seconds": 70
+    },
+    {
+      "config": "leaf=5",
+      "macro_f1": 0.6968382257324451,
+      "false_alarm_rate": 0.16346447087526686,
+      "detection_rate": 0.9903461056677592,
+      "size_mb": 758.4,
+      "web_f1": 0.24957841483979765,
+      "brute_f1": 0.33618233618233617,
+      "dos_f1": 0.6592733448491095,
+      "fit_seconds": 53
+    },
+    {
+      "config": "leaf=10",
+      "macro_f1": 0.6837812620708691,
+      "false_alarm_rate": 0.17981091796279353,
+      "detection_rate": 0.9905966333201778,
+      "size_mb": 401.5,
+      "web_f1": 0.2164705882352941,
+      "brute_f1": 0.2967741935483871,
+      "dos_f1": 0.6562812936347865,
+      "fit_seconds": 70
+    },
+    {
+      "config": "leaf=20",
+      "macro_f1": 0.6692206955606905,
+      "false_alarm_rate": 0.19518145776151266,
+      "detection_rate": 0.9906515434905709,
+      "size_mb": 214.5,
+      "web_f1": 0.18842530282637954,
+      "brute_f1": 0.25339366515837103,
+      "dos_f1": 0.6522776467659284,
+      "fit_seconds": 68
+    },
+    {
+      "config": "leaf=50",
+      "macro_f1": 0.6432806982625234,
+      "false_alarm_rate": 0.2192131747483989,
+      "detection_rate": 0.99065840726187,
+      "size_mb": 95.2,
+      "web_f1": 0.13226452905811623,
+      "brute_f1": 0.1763085399449036,
+      "dos_f1": 0.6446986349697413,
+      "fit_seconds": 64
+    },
+    {
+      "config": "max_features=0.5 (leaf=2)",
+      "macro_f1": 0.7052829280408576,
+      "false_alarm_rate": 0.13778591033851784,
+      "detection_rate": 0.9893405631724351,
+      "size_mb": 2019.1,
+      "web_f1": 0.2505307855626327,
+      "brute_f1": 0.3805970149253731,
+      "dos_f1": 0.645197185403371,
+      "fit_seconds": 95
+    },
+    {
+      "config": "50 cây, leaf=5",
+      "macro_f1": 0.6953139915988347,
+      "false_alarm_rate": 0.16462336078072584,
+      "detection_rate": 0.9901573519570328,
+      "size_mb": 379.3,
+      "web_f1": 0.24161073825503357,
+      "brute_f1": 0.3398328690807799,
+      "dos_f1": 0.6583267383522954,
+      "fit_seconds": 39
+    }
+  ]
+}

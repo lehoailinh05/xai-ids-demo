@@ -1,0 +1,11 @@
+{
+ "created": "2026-11-10T14:32:33",
+ "lock_sha256": "c4fbf686c91ee98e8516321f5d18bdd1fc1b352c073e4d2e8ab3df2a914d9a86",
+ "test_parquet_sha256": "a4e910f66a6a2691b60df0a8b34fafa40f600a7f1c0d02bc284e6a1af6e83328",
+ "predictions_sha256": "e3e2d02436c444c09e19db4169853e140b105b2dd370e9650ecbc159f37ddda9",
+ "models_sha256": {
+  "HGB_B": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
+  "cw_sqrt": "c6a360ecec87476ef4a875bcf173b36447bbc4c6cd85535462dc7dd36410959b"
+ },
+ "decision_rule": "dự đoán = argmax predict_proba. Không dùng ngưỡng hoặc hệ số nhân (DoS x1,5 không dùng). Không tuning thêm."
+}

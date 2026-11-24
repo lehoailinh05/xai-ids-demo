@@ -1,0 +1,8 @@
+KHAI BAO TRUOC KHI MO TAP TEST
+Ung vien: DecisionTree (max_depth=20); RandomForest (100 cay, min_samples_leaf=2, balanced_subsample);
+HGB_B (lr=0.05, 63 la, l2=1.0, dung som); HGB_C (lr=0.05, 31 la, dung som).
+Mo hinh chinh: HGB_B.
+Quy tac: Macro-F1 cao nhat tren val = 0.7053 (RF max_features=0.5); cac mo hinh trong pham vi 0.005
+(>= 0.7003): RF max_features=0.5, RF base, HGB_B; chon nhe nhat = HGB_B (32.5 MB).
+Giao thuc: huan luyen chi tren train; test mo mot lan cho ca 4 ung vien; khong sua gi sau khi xem test.
+Da thu khoang 20 cau hinh tren val tro len. Lan mo test nay la lan thu hai (lan 1 so bo: run1_so_bo).

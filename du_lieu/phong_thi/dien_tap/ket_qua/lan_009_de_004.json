@@ -1,0 +1,84 @@
+{
+ "chi_so": {
+  "accuracy": 0.70125,
+  "bao_dong_gia": 0.3902,
+  "doan_ra_lop_ngoai_de": 0.09915,
+  "dos_thanh_ddos": 0.7058,
+  "lop": [
+   "Benign",
+   "DDoS",
+   "DoS",
+   "Mirai"
+  ],
+  "ma_tran_nham": {
+   "Benign": {
+    "Benign": 3049,
+    "DDoS": 1,
+    "Recon": 1773,
+    "Spoofing": 173,
+    "Web": 4
+   },
+   "DDoS": {
+    "DDoS": 4570,
+    "DoS": 429,
+    "Spoofing": 1
+   },
+   "DoS": {
+    "DDoS": 3529,
+    "DoS": 1456,
+    "Recon": 12,
+    "Spoofing": 3
+   },
+   "Mirai": {
+    "Benign": 1,
+    "DDoS": 28,
+    "DoS": 4,
+    "Mirai": 4950,
+    "Spoofing": 17
+   }
+  },
+  "macro_f1": 0.717854,
+  "so_dong": 20000,
+  "theo_lop": {
+   "Benign": {
+    "f1": 0.757516,
+    "n": 5000,
+    "precision": 0.999672,
+    "recall": 0.6098
+   },
+   "DDoS": {
+    "f1": 0.696222,
+    "n": 5000,
+    "precision": 0.562254,
+    "recall": 0.914
+   },
+   "DoS": {
+    "f1": 0.422703,
+    "n": 5000,
+    "precision": 0.770778,
+    "recall": 0.2912
+   },
+   "Mirai": {
+    "f1": 0.994975,
+    "n": 5000,
+    "precision": 1.0,
+    "recall": 0.99
+   }
+  },
+  "ty_le_phat_hien": 0.999933
+ },
+ "de": "de_004",
+ "de_sha256": "1f7c293dfacf65f1dee988baf2610346369e3bf4db6efe0c708c15a465a61583",
+ "doi_chieu_10_11": {
+  "khong_tim_thay": 0,
+  "khop": 20000,
+  "tong": 20000,
+  "trang_thai": "đã đối chiếu"
+ },
+ "du_doan_sha256": "487ad62fd1be62c1a79863dc12fefb1f38e535b71bdc774cf11cd0b0eb1d1927",
+ "giay_du_doan": 0.63,
+ "kho": "dien_tap",
+ "lan": 9,
+ "luc": "2026-11-19T08:40:09",
+ "ma_niem_phong": "88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd"
+}

@@ -1,0 +1,113 @@
+{
+ "extra_cleaning_after_float32": {
+  "rows_before": 2059481,
+  "conflict_rows_removed": 3103,
+  "duplicates_removed": 4508
+ },
+ "source": "CICIoT2023 (bản parquet Kaggle), 46,776,697 dòng, 34 nhãn gộp thành 8 nhóm",
+ "cleaning": {
+  "rows_raw": 46776697,
+  "duplicates_removed": 12374104,
+  "conflict_vectors": 461372,
+  "conflict_rows_removed": 13807721,
+  "rows_after_cleaning": 20594872
+ },
+ "sampling": {
+  "fraction_each_class": 0.1,
+  "seed": 42,
+  "rows_sampled": 2051870
+ },
+ "split": {
+  "train": 0.7,
+  "val": 0.15,
+  "test": 0.15,
+  "stratify_by": "category",
+  "seed": 42
+ },
+ "class_counts": {
+  "train": {
+   "DDoS": 846810,
+   "DoS": 258672,
+   "Mirai": 172161,
+   "Benign": 76512,
+   "Recon": 47762,
+   "Spoofing": 31756,
+   "Web": 1723,
+   "BruteForce": 913
+  },
+  "val": {
+   "DDoS": 181459,
+   "DoS": 55429,
+   "Mirai": 36892,
+   "Benign": 16395,
+   "Recon": 10235,
+   "Spoofing": 6805,
+   "Web": 369,
+   "BruteForce": 196
+  },
+  "test": {
+   "DDoS": 181460,
+   "DoS": 55430,
+   "Mirai": 36892,
+   "Benign": 16396,
+   "Recon": 10234,
+   "Spoofing": 6805,
+   "Web": 369,
+   "BruteForce": 195
+  }
+ },
+ "overlap_exact_feature_vectors": {
+  "train_val": 0,
+  "train_test": 0,
+  "val_test": 0
+ },
+ "duplicates_within_set": {
+  "train": 0,
+  "val": 0,
+  "test": 0
+ },
+ "feature_columns": [
+  "header_length",
+  "protocol_type",
+  "time_to_live",
+  "rate",
+  "fin_flag_number",
+  "syn_flag_number",
+  "rst_flag_number",
+  "psh_flag_number",
+  "ack_flag_number",
+  "ece_flag_number",
+  "cwr_flag_number",
+  "ack_count",
+  "syn_count",
+  "fin_count",
+  "rst_count",
+  "http",
+  "https",
+  "dns",
+  "telnet",
+  "smtp",
+  "ssh",
+  "irc",
+  "tcp",
+  "udp",
+  "dhcp",
+  "arp",
+  "icmp",
+  "igmp",
+  "ipv",
+  "llc",
+  "total_sum",
+  "min_packet_size",
+  "max_packet_size",
+  "mean_packet_size",
+  "std_packet_size",
+  "inter_arrival_time",
+  "packet_count",
+  "packet_size_variance"
+ ],
+ "label_columns_not_used_as_features": [
+  "label",
+  "category"
+ ]
+}

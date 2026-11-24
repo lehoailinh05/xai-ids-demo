@@ -1,0 +1,373 @@
+{
+ "so_lan_tinh": 10,
+ "lan_khong_tinh": [
+  6,
+  9
+ ],
+ "lop": {
+  "Benign": {
+   "so_tep": 1,
+   "dong": 50000,
+   "recall": 0.61994,
+   "wilson": [
+    0.6156762876610061,
+    0.6241852839717014
+   ],
+   "bootstrap_tep": [
+    null,
+    null
+   ],
+   "recall_ca_12_lan": 0.6197
+  },
+  "DDoS": {
+   "so_tep": 18,
+   "dong": 50000,
+   "recall": 0.9465,
+   "wilson": [
+    0.9444930518576244,
+    0.948438344957482
+   ],
+   "bootstrap_tep": [
+    0.8943101512645671,
+    0.9896115341158198
+   ],
+   "recall_ca_12_lan": 0.9459833333333333
+  },
+  "DoS": {
+   "so_tep": 4,
+   "dong": 50000,
+   "recall": 0.45648,
+   "wilson": [
+    0.4521175298541671,
+    0.4608491568437201
+   ],
+   "bootstrap_tep": [
+    0.20250445352614482,
+    0.6887175672969649
+   ],
+   "recall_ca_12_lan": 0.4555
+  },
+  "Mirai": {
+   "so_tep": 8,
+   "dong": 50000,
+   "recall": 0.99608,
+   "wilson": [
+    0.9954928729782052,
+    0.9965909060409167
+   ],
+   "bootstrap_tep": [
+    0.9936373417254861,
+    0.9982824868052803
+   ],
+   "recall_ca_12_lan": 0.9960166666666667
+  }
+ },
+ "tep": [
+  {
+   "lop": "Benign",
+   "tep": "Benign_Final/BenignTraffic.pcap.csv",
+   "dong": 50000,
+   "ti_trong": 1.0,
+   "recall": 0.61994,
+   "nham_nhieu_nhat": "Recon",
+   "ti_le_nham": 0.34724
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-TCP_Flood/DDoS-TCP_Flood1.pcap.csv",
+   "dong": 3447,
+   "ti_trong": 0.06894,
+   "recall": 0.6895851465042065,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.31041485349579345
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-TCP_Flood/DDoS-TCP_Flood9.pcap.csv",
+   "dong": 3936,
+   "ti_trong": 0.07872,
+   "recall": 0.8097052845528455,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.19004065040650406
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-TCP_Flood/DDoS-TCP_Flood4.pcap.csv",
+   "dong": 3510,
+   "ti_trong": 0.0702,
+   "recall": 0.8358974358974359,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.1641025641025641
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-SYN_Flood/DDoS-SYN_Flood3.pcap.csv",
+   "dong": 4249,
+   "ti_trong": 0.08498,
+   "recall": 0.9552835961402683,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.044716403859731704
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood2.pcap.csv",
+   "dong": 6286,
+   "ti_trong": 0.12572,
+   "recall": 0.9918867324212536,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.008113267578746421
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation12.pcap.csv",
+   "dong": 415,
+   "ti_trong": 0.0083,
+   "recall": 0.9951807228915662,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.004819277108433735
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-UDP_Flood/DDoS-UDP_Flood20.pcap.csv",
+   "dong": 788,
+   "ti_trong": 0.01576,
+   "recall": 0.9961928934010152,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.0038071065989847717
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood.pcap.csv",
+   "dong": 4267,
+   "ti_trong": 0.08534,
+   "recall": 0.9976564330911648,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.0016404968361846731
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood12.pcap.csv",
+   "dong": 4366,
+   "ti_trong": 0.08732,
+   "recall": 0.9977095739807604,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.0011452130096197893
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood11.pcap.csv",
+   "dong": 4607,
+   "ti_trong": 0.09214,
+   "recall": 0.9984805730410246,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.001302365964836119
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation2.pcap.csv",
+   "dong": 932,
+   "ti_trong": 0.01864,
+   "recall": 0.9989270386266095,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.001072961373390558
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation6.pcap.csv",
+   "dong": 947,
+   "ti_trong": 0.01894,
+   "recall": 0.9989440337909187,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.0010559662090813093
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation7.pcap.csv",
+   "dong": 976,
+   "ti_trong": 0.01952,
+   "recall": 0.9989754098360656,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.0010245901639344263
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation1.pcap.csv",
+   "dong": 982,
+   "ti_trong": 0.01964,
+   "recall": 0.9989816700610998,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.0010183299389002036
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation3.pcap.csv",
+   "dong": 998,
+   "ti_trong": 0.01996,
+   "recall": 0.998997995991984,
+   "nham_nhieu_nhat": "Benign",
+   "ti_le_nham": 0.001002004008016032
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-ICMP_Flood/DDoS-ICMP_Flood23.pcap.csv",
+   "dong": 2407,
+   "ti_trong": 0.04814,
+   "recall": 0.9995845450768591,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.0004154549231408392
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood3.pcap.csv",
+   "dong": 4316,
+   "ti_trong": 0.08632,
+   "recall": 0.9997683039851715,
+   "nham_nhieu_nhat": "Mirai",
+   "ti_le_nham": 0.00023169601482854495
+  },
+  {
+   "lop": "DDoS",
+   "tep": "DDoS-ICMP_Flood/DDoS-ICMP_Flood18.pcap.csv",
+   "dong": 2571,
+   "ti_trong": 0.05142,
+   "recall": 1.0,
+   "nham_nhieu_nhat": "-",
+   "ti_le_nham": 0.0
+  },
+  {
+   "lop": "DoS",
+   "tep": "DoS-UDP_Flood/DoS-UDP_Flood13.pcap.csv",
+   "dong": 11297,
+   "ti_trong": 0.22594,
+   "recall": 0.15065946711516331,
+   "nham_nhieu_nhat": "DDoS",
+   "ti_le_nham": 0.8492520138089759
+  },
+  {
+   "lop": "DoS",
+   "tep": "DoS-UDP_Flood/DoS-UDP_Flood8.pcap.csv",
+   "dong": 7789,
+   "ti_trong": 0.15578,
+   "recall": 0.2776993195532161,
+   "nham_nhieu_nhat": "DDoS",
+   "ti_le_nham": 0.7221722942611375
+  },
+  {
+   "lop": "DoS",
+   "tep": "DoS-SYN_Flood/DoS-SYN_Flood5.pcap.csv",
+   "dong": 11414,
+   "ti_trong": 0.22828,
+   "recall": 0.3822498685824426,
+   "nham_nhieu_nhat": "DDoS",
+   "ti_le_nham": 0.6175749080077099
+  },
+  {
+   "lop": "DoS",
+   "tep": "DoS-SYN_Flood/DoS-SYN_Flood.pcap.csv",
+   "dong": 19500,
+   "ti_trong": 0.39,
+   "recall": 0.7485128205128205,
+   "nham_nhieu_nhat": "DDoS",
+   "ti_le_nham": 0.25143589743589745
+  },
+  {
+   "lop": "Mirai",
+   "tep": "Mirai-udpplain/Mirai-udpplain5.pcap.csv",
+   "dong": 5730,
+   "ti_trong": 0.1146,
+   "recall": 0.9909249563699826,
+   "nham_nhieu_nhat": "DDoS",
+   "ti_le_nham": 0.007329842931937173
+  },
+  {
+   "lop": "Mirai",
+   "tep": "Mirai-greip_flood/Mirai-greip_flood4.pcap.csv",
+   "dong": 6579,
+   "ti_trong": 0.13158,
+   "recall": 0.9920960632314941,
+   "nham_nhieu_nhat": "DDoS",
+   "ti_le_nham": 0.006535947712418301
+  },
+  {
+   "lop": "Mirai",
+   "tep": "Mirai-greeth_flood/Mirai-greeth_flood1.pcap.csv",
+   "dong": 6422,
+   "ti_trong": 0.12844,
+   "recall": 0.9925256929305513,
+   "nham_nhieu_nhat": "DDoS",
+   "ti_le_nham": 0.0054500155714730615
+  },
+  {
+   "lop": "Mirai",
+   "tep": "Mirai-greeth_flood/Mirai-greeth_flood18.pcap.csv",
+   "dong": 6050,
+   "ti_trong": 0.121,
+   "recall": 0.9965289256198347,
+   "nham_nhieu_nhat": "DDoS",
+   "ti_le_nham": 0.003305785123966942
+  },
+  {
+   "lop": "Mirai",
+   "tep": "Mirai-greip_flood/Mirai-greip_flood3.pcap.csv",
+   "dong": 6304,
+   "ti_trong": 0.12608,
+   "recall": 0.9977791878172588,
+   "nham_nhieu_nhat": "Spoofing",
+   "ti_le_nham": 0.0012690355329949238
+  },
+  {
+   "lop": "Mirai",
+   "tep": "Mirai-udpplain/Mirai-udpplain20.pcap.csv",
+   "dong": 6226,
+   "ti_trong": 0.12452,
+   "recall": 0.9995181496948281,
+   "nham_nhieu_nhat": "DoS",
+   "ti_le_nham": 0.0004818503051718599
+  },
+  {
+   "lop": "Mirai",
+   "tep": "Mirai-greip_flood/Mirai-greip_flood14.pcap.csv",
+   "dong": 6337,
+   "ti_trong": 0.12674,
+   "recall": 0.9995265898690232,
+   "nham_nhieu_nhat": "DDoS",
+   "ti_le_nham": 0.00015780337699226762
+  },
+  {
+   "lop": "Mirai",
+   "tep": "Mirai-udpplain/Mirai-udpplain19.pcap.csv",
+   "dong": 6352,
+   "ti_trong": 0.12704,
+   "recall": 0.9995277078085643,
+   "nham_nhieu_nhat": "DDoS",
+   "ti_le_nham": 0.00031486146095717883
+  }
+ ],
+ "da_thay": {
+  "Benign": {
+   "da_thay": 101,
+   "recall_da_thay": 0.6633663366336634,
+   "chua_thay": 49899,
+   "recall_chua_thay": 0.619852101244514
+  },
+  "DDoS": {
+   "da_thay": 8172,
+   "recall_da_thay": 0.9605971610376897,
+   "chua_thay": 41828,
+   "recall_chua_thay": 0.9437458161996749
+  },
+  "DoS": {
+   "da_thay": 3740,
+   "recall_da_thay": 0.011497326203208556,
+   "chua_thay": 46260,
+   "recall_chua_thay": 0.4924556852572417
+  },
+  "Mirai": {
+   "da_thay": 5794,
+   "recall_da_thay": 1.0,
+   "chua_thay": 44206,
+   "recall_chua_thay": 0.9955662127313034
+  }
+ },
+ "dos_thanh_ddos": 0.54342
+}

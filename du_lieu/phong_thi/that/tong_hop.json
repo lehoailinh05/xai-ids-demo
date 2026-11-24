@@ -1,0 +1,229 @@
+{
+ "cac_lan": [
+  {
+   "accuracy": 0.7584,
+   "bao_dong_gia": 0.3714,
+   "de": "de_014",
+   "dos_thanh_ddos": 0.5384,
+   "lan": 1,
+   "macro_f1": 0.785239,
+   "recall_Benign": 0.6286,
+   "recall_DDoS": 0.9488,
+   "recall_DoS": 0.4616,
+   "recall_Mirai": 0.9946,
+   "ty_le_phat_hien": 0.999867
+  },
+  {
+   "accuracy": 0.75355,
+   "bao_dong_gia": 0.3902,
+   "de": "de_009",
+   "dos_thanh_ddos": 0.5446,
+   "lan": 2,
+   "macro_f1": 0.780955,
+   "recall_Benign": 0.6098,
+   "recall_DDoS": 0.9522,
+   "recall_DoS": 0.4554,
+   "recall_Mirai": 0.9968,
+   "ty_le_phat_hien": 1.0
+  },
+  {
+   "accuracy": 0.75485,
+   "bao_dong_gia": 0.3816,
+   "de": "de_004",
+   "dos_thanh_ddos": 0.5426,
+   "lan": 3,
+   "macro_f1": 0.781934,
+   "recall_Benign": 0.6184,
+   "recall_DDoS": 0.947,
+   "recall_DoS": 0.4574,
+   "recall_Mirai": 0.9966,
+   "ty_le_phat_hien": 0.999867
+  },
+  {
+   "accuracy": 0.7549,
+   "bao_dong_gia": 0.3766,
+   "de": "de_011",
+   "dos_thanh_ddos": 0.5442,
+   "lan": 4,
+   "macro_f1": 0.781702,
+   "recall_Benign": 0.6234,
+   "recall_DDoS": 0.9436,
+   "recall_DoS": 0.4558,
+   "recall_Mirai": 0.9968,
+   "ty_le_phat_hien": 0.999867
+  },
+  {
+   "accuracy": 0.7545,
+   "bao_dong_gia": 0.3702,
+   "de": "de_015",
+   "dos_thanh_ddos": 0.553,
+   "lan": 5,
+   "macro_f1": 0.780394,
+   "recall_Benign": 0.6298,
+   "recall_DDoS": 0.946,
+   "recall_DoS": 0.4466,
+   "recall_Mirai": 0.9956,
+   "ty_le_phat_hien": 0.999933
+  },
+  {
+   "accuracy": 0.7497,
+   "bao_dong_gia": 0.3868,
+   "de": "de_005",
+   "dos_thanh_ddos": 0.553,
+   "lan": 6,
+   "macro_f1": 0.776624,
+   "recall_Benign": 0.6132,
+   "recall_DDoS": 0.9424,
+   "recall_DoS": 0.447,
+   "recall_Mirai": 0.9962,
+   "ty_le_phat_hien": 0.999867
+  },
+  {
+   "accuracy": 0.7553,
+   "bao_dong_gia": 0.3798,
+   "de": "de_001",
+   "dos_thanh_ddos": 0.5418,
+   "lan": 7,
+   "macro_f1": 0.782304,
+   "recall_Benign": 0.6202,
+   "recall_DDoS": 0.9478,
+   "recall_DoS": 0.458,
+   "recall_Mirai": 0.9952,
+   "ty_le_phat_hien": 0.999667
+  },
+  {
+   "accuracy": 0.7524,
+   "bao_dong_gia": 0.3868,
+   "de": "de_007",
+   "dos_thanh_ddos": 0.544,
+   "lan": 8,
+   "macro_f1": 0.7798,
+   "recall_Benign": 0.6132,
+   "recall_DDoS": 0.9448,
+   "recall_DoS": 0.456,
+   "recall_Mirai": 0.9956,
+   "ty_le_phat_hien": 0.9998
+  },
+  {
+   "accuracy": 0.7544,
+   "bao_dong_gia": 0.3762,
+   "de": "de_010",
+   "dos_thanh_ddos": 0.5458,
+   "lan": 9,
+   "macro_f1": 0.781125,
+   "recall_Benign": 0.6238,
+   "recall_DDoS": 0.9444,
+   "recall_DoS": 0.4542,
+   "recall_Mirai": 0.9952,
+   "ty_le_phat_hien": 1.0
+  },
+  {
+   "accuracy": 0.7513,
+   "bao_dong_gia": 0.3886,
+   "de": "de_018",
+   "dos_thanh_ddos": 0.5488,
+   "lan": 10,
+   "macro_f1": 0.778539,
+   "recall_Benign": 0.6114,
+   "recall_DDoS": 0.946,
+   "recall_DoS": 0.4512,
+   "recall_Mirai": 0.9966,
+   "ty_le_phat_hien": 0.999933
+  },
+  {
+   "accuracy": 0.7535,
+   "bao_dong_gia": 0.3804,
+   "de": "de_013",
+   "dos_thanh_ddos": 0.547,
+   "lan": 11,
+   "macro_f1": 0.780329,
+   "recall_Benign": 0.6196,
+   "recall_DDoS": 0.9442,
+   "recall_DoS": 0.4528,
+   "recall_Mirai": 0.9974,
+   "ty_le_phat_hien": 1.0
+  },
+  {
+   "accuracy": 0.7588,
+   "bao_dong_gia": 0.375,
+   "de": "de_019",
+   "dos_thanh_ddos": 0.5298,
+   "lan": 12,
+   "macro_f1": 0.7863,
+   "recall_Benign": 0.625,
+   "recall_DDoS": 0.9446,
+   "recall_DoS": 0.47,
+   "recall_Mirai": 0.9956,
+   "ty_le_phat_hien": 0.9998
+  }
+ ],
+ "kho": "that",
+ "luc": "2026-11-19T15:05:19",
+ "ma_cuoi_nhat_ky": "89a86640a05e1803523217635399d8c477d730eac76514589b313f3a3e97beb9",
+ "so_lan": 12,
+ "thong_ke": {
+  "accuracy": {
+   "do_lech": 0.002589,
+   "lon_nhat": 0.7588,
+   "nho_nhat": 0.7497,
+   "so_de": 12,
+   "trung_binh": 0.7543
+  },
+  "bao_dong_gia": {
+   "do_lech": 0.006696,
+   "lon_nhat": 0.3902,
+   "nho_nhat": 0.3702,
+   "so_de": 12,
+   "trung_binh": 0.3803
+  },
+  "dos_thanh_ddos": {
+   "do_lech": 0.006291,
+   "lon_nhat": 0.553,
+   "nho_nhat": 0.5298,
+   "so_de": 12,
+   "trung_binh": 0.544417
+  },
+  "macro_f1": {
+   "do_lech": 0.002624,
+   "lon_nhat": 0.7863,
+   "nho_nhat": 0.776624,
+   "so_de": 12,
+   "trung_binh": 0.78127
+  },
+  "recall_Benign": {
+   "do_lech": 0.006696,
+   "lon_nhat": 0.6298,
+   "nho_nhat": 0.6098,
+   "so_de": 12,
+   "trung_binh": 0.6197
+  },
+  "recall_DDoS": {
+   "do_lech": 0.00267,
+   "lon_nhat": 0.9522,
+   "nho_nhat": 0.9424,
+   "so_de": 12,
+   "trung_binh": 0.945983
+  },
+  "recall_DoS": {
+   "do_lech": 0.0063,
+   "lon_nhat": 0.47,
+   "nho_nhat": 0.4466,
+   "so_de": 12,
+   "trung_binh": 0.4555
+  },
+  "recall_Mirai": {
+   "do_lech": 0.000838,
+   "lon_nhat": 0.9974,
+   "nho_nhat": 0.9946,
+   "so_de": 12,
+   "trung_binh": 0.996017
+  },
+  "ty_le_phat_hien": {
+   "do_lech": 9.9e-05,
+   "lon_nhat": 1.0,
+   "nho_nhat": 0.999667,
+   "so_de": 12,
+   "trung_binh": 0.999883
+  }
+ }
+}

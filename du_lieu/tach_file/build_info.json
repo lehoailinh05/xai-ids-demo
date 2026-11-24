@@ -1,0 +1,35 @@
+{
+ "created": "2026-11-08T21:06:18",
+ "held_out_seed": 20261108,
+ "files_removed": 89,
+ "train": {
+  "before": 1436309,
+  "after": 990156,
+  "removed": 446153,
+  "per_class_after": {
+   "Benign": 51145,
+   "BruteForce": 913,
+   "DDoS": 575063,
+   "DoS": 163166,
+   "Mirai": 118628,
+   "Recon": 47762,
+   "Spoofing": 31756,
+   "Web": 1723
+  }
+ },
+ "val": {
+  "before": 307780,
+  "after": 211999,
+  "removed": 95781,
+  "per_class_after": {
+   "Benign": 11010,
+   "BruteForce": 196,
+   "DDoS": 123224,
+   "DoS": 34776,
+   "Mirai": 25384,
+   "Recon": 10235,
+   "Spoofing": 6805,
+   "Web": 369
+  }
+ }
+}

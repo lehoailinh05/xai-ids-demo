@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+phong_thi_web/trang_thai/
+du_lieu/processed/gateway_live_stdout.txt

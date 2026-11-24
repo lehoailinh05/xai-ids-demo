@@ -1,0 +1,163 @@
+{
+ "cach_chia": "mỗi lớp: hoán vị ngẫu nhiên, xếp theo tệp nguồn rồi chia lần lượt cho các đề (đều theo tệp)",
+ "de": [
+  {
+   "sha256": "a984f1b8d5b496da63c50b0285b362677fdeab399971383cb98a4cee7a242785",
+   "so_dong": 20000,
+   "so_tep_nguon": 59,
+   "ten": "de_001",
+   "tep": "de/de_001.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "2c8dc63db986651b5474ee340f3a845b6acc1f44ec73ae8f7a5da43441200467",
+   "so_dong": 20000,
+   "so_tep_nguon": 59,
+   "ten": "de_002",
+   "tep": "de/de_002.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "f148bd51771b558a6af06b72c6dbd8e5972b18f74876a13ac219c22208c3a60f",
+   "so_dong": 20000,
+   "so_tep_nguon": 59,
+   "ten": "de_003",
+   "tep": "de/de_003.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "1f7c293dfacf65f1dee988baf2610346369e3bf4db6efe0c708c15a465a61583",
+   "so_dong": 20000,
+   "so_tep_nguon": 59,
+   "ten": "de_004",
+   "tep": "de/de_004.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "7fce85a2b463f9318f51ed03013927f972cc37b3baee626a87b0c9f80eff5953",
+   "so_dong": 20000,
+   "so_tep_nguon": 59,
+   "ten": "de_005",
+   "tep": "de/de_005.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "da0c6b5fb010227ab93d08697962582adf80537a86da4aadcd8c044fc830c3e1",
+   "so_dong": 20000,
+   "so_tep_nguon": 59,
+   "ten": "de_006",
+   "tep": "de/de_006.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "358e45356bcf4b73f3b85f0c6040e00f23c0db45f9071b8a33c7c441c4c0f74e",
+   "so_dong": 20000,
+   "so_tep_nguon": 59,
+   "ten": "de_007",
+   "tep": "de/de_007.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "d630dd1f658ec02f6e7227b74bcad6003cb988c33d342aa53e13bb610e33b912",
+   "so_dong": 20000,
+   "so_tep_nguon": 59,
+   "ten": "de_008",
+   "tep": "de/de_008.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "ebaa081512709ff0b67401932e7e4252ed97c9ef43d92ffb9910134fcf5d97ca",
+   "so_dong": 20000,
+   "so_tep_nguon": 59,
+   "ten": "de_009",
+   "tep": "de/de_009.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "49bbaea64cd09bebf7a5bbb135f19c91f2c802dd0d575e2336972305278d728e",
+   "so_dong": 20000,
+   "so_tep_nguon": 59,
+   "ten": "de_010",
+   "tep": "de/de_010.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  }
+ ],
+ "dong_moi_lop": 5000,
+ "hat_giong_chia": 20261118,
+ "kho": "dien_tap",
+ "loai": "DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức",
+ "lop": [
+  "Benign",
+  "DDoS",
+  "DoS",
+  "Mirai"
+ ],
+ "luc": "2026-11-18T17:09:51",
+ "ma_nguon_sha256": {
+  "phong_thi.py": "e8d2df215fc39ea5bf4a6bd31daf3c8c980c2eb53df0dd7b2d5df428eee563aa",
+  "phong_thi_loi.py": "67546382dfdbe850adc97fd4dece3ddd66e7db64c0e9dbd9e72b5d123923122f"
+ },
+ "moi_truong": {
+  "joblib": "1.6.0",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "pyarrow": "26.0.0",
+  "python": "3.14.8",
+  "python_exe": "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+  "sklearn": "1.9.1"
+ },
+ "nguon": "D:\\doan\\test_moi\\test_theo_file.parquet",
+ "nguon_sha256": "a4e910f66a6a2691b60df0a8b34fafa40f600a7f1c0d02bc284e6a1af6e83328",
+ "so_de": 10
+}

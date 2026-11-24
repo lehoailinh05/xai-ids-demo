@@ -1,0 +1,191 @@
+{
+ "dos_ddos": {
+  "so_lan_lay_mau": 200,
+  "n_dos_val": 55429,
+  "n_ddos_val": 181459,
+  "ty_le_dos_val": 0.23398821383945156,
+  "so_dac_trung_moi": 26,
+  "diem": {
+   "nhi phan 18": {
+    "auc": 0.9081769780992985,
+    "ap_dos": 0.7643223963421671,
+    "ap_ddos": 0.9714067937929971
+   },
+   "nhi phan 26": {
+    "auc": 0.9108875186721803,
+    "ap_dos": 0.7701102809890273,
+    "ap_ddos": 0.972269775317917
+   },
+   "8 lop 18": {
+    "auc": 0.9091141293025841,
+    "ap_dos": 0.7667941520142594,
+    "ap_ddos": 0.9717006024354833
+   },
+   "8 lop 26": {
+    "auc": 0.9121255441692835,
+    "ap_dos": 0.7730746330988244,
+    "ap_ddos": 0.9726671790119086
+   }
+  },
+  "so_sanh": [
+   {
+    "so sanh": "them dac trung, mo hinh nhi phan",
+    "a": "nhi phan 26",
+    "b": "nhi phan 18",
+    "chi so": "auc",
+    "chenh": 0.002710540572881781,
+    "ktc_tu": 0.002402109899113286,
+    "ktc_den": 0.0029493293611705914,
+    "ket_luan": "tang ro"
+   },
+   {
+    "so sanh": "them dac trung, mo hinh nhi phan",
+    "a": "nhi phan 26",
+    "b": "nhi phan 18",
+    "chi so": "ap_dos",
+    "chenh": 0.0057878846468601974,
+    "ktc_tu": 0.005070885058191049,
+    "ktc_den": 0.006363264466948929,
+    "ket_luan": "tang ro"
+   },
+   {
+    "so sanh": "them dac trung, mo hinh nhi phan",
+    "a": "nhi phan 26",
+    "b": "nhi phan 18",
+    "chi so": "ap_ddos",
+    "chenh": 0.0008629815249199257,
+    "ktc_tu": 0.0007610663814761637,
+    "ktc_den": 0.0009425845681789558,
+    "ket_luan": "tang ro"
+   },
+   {
+    "so sanh": "them dac trung, mo hinh 8 lop",
+    "a": "8 lop 26",
+    "b": "8 lop 18",
+    "chi so": "auc",
+    "chenh": 0.0030114148666994245,
+    "ktc_tu": 0.002729708541586126,
+    "ktc_den": 0.0033092965814560922,
+    "ket_luan": "tang ro"
+   },
+   {
+    "so sanh": "them dac trung, mo hinh 8 lop",
+    "a": "8 lop 26",
+    "b": "8 lop 18",
+    "chi so": "ap_dos",
+    "chenh": 0.006280481084565026,
+    "ktc_tu": 0.005609526513211516,
+    "ktc_den": 0.006905780436592573,
+    "ket_luan": "tang ro"
+   },
+   {
+    "so sanh": "them dac trung, mo hinh 8 lop",
+    "a": "8 lop 26",
+    "b": "8 lop 18",
+    "chi so": "ap_ddos",
+    "chenh": 0.0009665765764252932,
+    "ktc_tu": 0.000875958012574446,
+    "ktc_den": 0.0010628857880895127,
+    "ket_luan": "tang ro"
+   },
+   {
+    "so sanh": "mo hinh rieng so voi 8 lop, 18 dac trung",
+    "a": "nhi phan 18",
+    "b": "8 lop 18",
+    "chi so": "auc",
+    "chenh": -0.0009371512032855245,
+    "ktc_tu": -0.0011583822871042092,
+    "ktc_den": -0.0007375044397107566,
+    "ket_luan": "giam ro"
+   },
+   {
+    "so sanh": "mo hinh rieng so voi 8 lop, 18 dac trung",
+    "a": "nhi phan 18",
+    "b": "8 lop 18",
+    "chi so": "ap_dos",
+    "chenh": -0.002471755672092235,
+    "ktc_tu": -0.0030692894984157143,
+    "ktc_den": -0.0018879031756588642,
+    "ket_luan": "giam ro"
+   },
+   {
+    "so sanh": "mo hinh rieng so voi 8 lop, 18 dac trung",
+    "a": "nhi phan 18",
+    "b": "8 lop 18",
+    "chi so": "ap_ddos",
+    "chenh": -0.0002938086424861819,
+    "ktc_tu": -0.00036253998822167733,
+    "ktc_den": -0.00023482879018428546,
+    "ket_luan": "giam ro"
+   },
+   {
+    "so sanh": "mo hinh rieng so voi 8 lop, 26 dac trung",
+    "a": "nhi phan 26",
+    "b": "8 lop 26",
+    "chi so": "auc",
+    "chenh": -0.001238025497103168,
+    "ktc_tu": -0.0014414353146089604,
+    "ktc_den": -0.001054377400695697,
+    "ket_luan": "giam ro"
+   },
+   {
+    "so sanh": "mo hinh rieng so voi 8 lop, 26 dac trung",
+    "a": "nhi phan 26",
+    "b": "8 lop 26",
+    "chi so": "ap_dos",
+    "chenh": -0.0029643521097970638,
+    "ktc_tu": -0.0034929638422502656,
+    "ktc_den": -0.0024527461916469813,
+    "ket_luan": "giam ro"
+   },
+   {
+    "so sanh": "mo hinh rieng so voi 8 lop, 26 dac trung",
+    "a": "nhi phan 26",
+    "b": "8 lop 26",
+    "chi so": "ap_ddos",
+    "chenh": -0.0003974036939915493,
+    "ktc_tu": -0.0004563307387966675,
+    "ktc_den": -0.0003366284281441395,
+    "ket_luan": "giam ro"
+   }
+  ],
+  "theo_kieu_flood": [
+   {
+    "kieu": "httpflood",
+    "n DoS": 1048,
+    "n DDoS": 436,
+    "AUC nhi phan 18": 0.9206680264724421,
+    "AUC nhi phan 26": 0.921434011485398,
+    "AUC 8 lop 18": 0.9321282565305693,
+    "AUC 8 lop 26": 0.9331513936550179
+   },
+   {
+    "kieu": "synflood",
+    "n DoS": 15241,
+    "n DDoS": 25236,
+    "AUC nhi phan 18": 0.7712041150254282,
+    "AUC nhi phan 26": 0.7760931284106161,
+    "AUC 8 lop 18": 0.7737625446452765,
+    "AUC 8 lop 26": 0.7790246413337134
+   },
+   {
+    "kieu": "tcpflood",
+    "n DoS": 14788,
+    "n DDoS": 21595,
+    "AUC nhi phan 18": 0.7510627817038814,
+    "AUC nhi phan 26": 0.7596605787825815,
+    "AUC 8 lop 18": 0.7531280235540754,
+    "AUC 8 lop 26": 0.7629156882895295
+   },
+   {
+    "kieu": "udpflood",
+    "n DoS": 24352,
+    "n DDoS": 28759,
+    "AUC nhi phan 18": 0.8410445287275438,
+    "AUC nhi phan 26": 0.84782343560142,
+    "AUC 8 lop 18": 0.8428928695874397,
+    "AUC 8 lop 26": 0.8497180683174355
+   }
+  ]
+ }
+}

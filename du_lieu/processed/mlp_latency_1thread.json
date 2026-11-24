@@ -1,0 +1,17 @@
+{
+ "protocol": "1 luong CPU, bo 50 lan dau, 1000 lan goi predict_proba mot dong, dong lay tu tap validation",
+ "python": "3.14.8",
+ "sklearn": "1.9.1",
+ "HGB_B": {
+  "p50_ms": 22.008649999861518,
+  "p95_ms": 24.173810000365847,
+  "p99_ms": 26.547131000534137,
+  "mean_ms": 22.246017600003142
+ },
+ "MLP": {
+  "p50_ms": 0.16729999970266363,
+  "p95_ms": 0.2152199998818104,
+  "p99_ms": 0.3249750001214124,
+  "mean_ms": 0.17681400000128633
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "raw_file": "D:\\xai-iot-ids\\data\\raw\\kaggle\\ciciot2023.parquet",
+ "raw_rows": 46776697,
+ "frac": 0.1,
+ "seed": 42,
+ "batch": 500000,
+ "pandas": "3.1.0",
+ "numpy": "2.5.4",
+ "replay_matches_clean_sample_rows": 2059481,
+ "per_class": {
+  "Benign": {
+   "cleaned": 1093034,
+   "sampled": 109304,
+   "pool_before": 983730,
+   "same_vector_as_sample": 14,
+   "conflict_or_duplicate_in_pool": 121,
+   "candidates": 983595,
+   "old_test": 16396
+  },
+  "BruteForce": {
+   "cleaned": 13044,
+   "sampled": 1304,
+   "pool_before": 11740,
+   "same_vector_as_sample": 0,
+   "conflict_or_duplicate_in_pool": 0,
+   "candidates": 11740,
+   "old_test": 195
+  },
+  "DDoS": {
+   "cleaned": 12135975,
+   "sampled": 1213595,
+   "pool_before": 10922380,
+   "same_vector_as_sample": 54771,
+   "conflict_or_duplicate_in_pool": 168858,
+   "candidates": 10698751,
+   "old_test": 181460
+  },
+  "DoS": {
+   "cleaned": 3732157,
+   "sampled": 373213,
+   "pool_before": 3358944,
+   "same_vector_as_sample": 50108,
+   "conflict_or_duplicate_in_pool": 121364,
+   "candidates": 3187472,
+   "old_test": 55430
+  },
+  "Mirai": {
+   "cleaned": 2460059,
+   "sampled": 246005,
+   "pool_before": 2214054,
+   "same_vector_as_sample": 992,
+   "conflict_or_duplicate_in_pool": 4268,
+   "candidates": 2208794,
+   "old_test": 36892
+  },
+  "Recon": {
+   "cleaned": 682318,
+   "sampled": 68232,
+   "pool_before": 614086,
+   "same_vector_as_sample": 18,
+   "conflict_or_duplicate_in_pool": 78,
+   "candidates": 613990,
+   "old_test": 10234
+  },
+  "Spoofing": {
+   "cleaned": 453673,
+   "sampled": 45367,
+   "pool_before": 408306,
+   "same_vector_as_sample": 38,
+   "conflict_or_duplicate_in_pool": 204,
+   "candidates": 408064,
+   "old_test": 6805
+  },
+  "Web": {
+   "cleaned": 24612,
+   "sampled": 2461,
+   "pool_before": 22151,
+   "same_vector_as_sample": 0,
+   "conflict_or_duplicate_in_pool": 1,
+   "candidates": 22150,
+   "old_test": 369
+  }
+ },
+ "candidates_total": 18134556
+}

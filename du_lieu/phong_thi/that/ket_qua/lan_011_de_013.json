@@ -1,0 +1,78 @@
+{
+ "chi_so": {
+  "accuracy": 0.7535,
+  "bao_dong_gia": 0.3804,
+  "doan_ra_lop_ngoai_de": 0.09515,
+  "dos_thanh_ddos": 0.547,
+  "lop": [
+   "Benign",
+   "DDoS",
+   "DoS",
+   "Mirai"
+  ],
+  "ma_tran_nham": {
+   "Benign": {
+    "Benign": 3098,
+    "DDoS": 2,
+    "Recon": 1717,
+    "Spoofing": 181,
+    "Web": 2
+   },
+   "DDoS": {
+    "DDoS": 4721,
+    "DoS": 277,
+    "Mirai": 1,
+    "Spoofing": 1
+   },
+   "DoS": {
+    "DDoS": 2735,
+    "DoS": 2264,
+    "Spoofing": 1
+   },
+   "Mirai": {
+    "DDoS": 10,
+    "DoS": 2,
+    "Mirai": 4987,
+    "Spoofing": 1
+   }
+  },
+  "macro_f1": 0.780329,
+  "so_dong": 20000,
+  "theo_lop": {
+   "Benign": {
+    "f1": 0.765127,
+    "n": 5000,
+    "precision": 1.0,
+    "recall": 0.6196
+   },
+   "DDoS": {
+    "f1": 0.757299,
+    "n": 5000,
+    "precision": 0.632164,
+    "recall": 0.9442
+   },
+   "DoS": {
+    "f1": 0.600292,
+    "n": 5000,
+    "precision": 0.890287,
+    "recall": 0.4528
+   },
+   "Mirai": {
+    "f1": 0.998598,
+    "n": 5000,
+    "precision": 0.9998,
+    "recall": 0.9974
+   }
+  },
+  "ty_le_phat_hien": 1.0
+ },
+ "de": "de_013",
+ "de_sha256": "74eec933bd408f32c4c39f9bf9954fff191d74d89832226c18b28f4a00a54f5f",
+ "doi_chieu_10_11": null,
+ "du_doan_sha256": "996afaed925d89db7183180a1781acfaa375484fbb09fefa3df7d8871f51272c",
+ "giay_du_doan": 0.75,
+ "kho": "that",
+ "lan": 11,
+ "luc": "2026-11-19T14:37:19",
+ "ma_niem_phong": "d3e5f92eae3ff809ee631e6d382aff96865a33e1ee81f0f5e2865d008e3252d7"
+}

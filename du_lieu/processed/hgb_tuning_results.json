@@ -1,0 +1,83 @@
+{
+  "rows": [
+    {
+      "config": "base (150 vòng, 31 lá, dừng sớm tự động)",
+      "macro_f1": 0.6554027440706491,
+      "false_alarm_rate": 0.13778591033851784,
+      "detection_rate": 0.9870926780719667,
+      "size_mb": 0.77,
+      "n_iter": 27,
+      "web_f1": 0.10325047801147227,
+      "brute_f1": 0.25,
+      "dos_f1": 0.568286689571589,
+      "single_row_ms_median": 4.9316000000771965,
+      "fit_seconds": 23
+    },
+    {
+      "config": "300 vòng, 31 lá",
+      "macro_f1": 0.5994621270401449,
+      "false_alarm_rate": 0.14046965538273865,
+      "detection_rate": 0.9873123187535391,
+      "size_mb": 8.3,
+      "n_iter": 300,
+      "web_f1": 0.07207207207207207,
+      "brute_f1": 0.24401913875598086,
+      "dos_f1": 0.4657147619312184,
+      "single_row_ms_median": 45.44895000003635,
+      "fit_seconds": 163
+    },
+    {
+      "config": "300 vòng, 127 lá",
+      "macro_f1": 0.48762223148079387,
+      "false_alarm_rate": 0.28392802683745044,
+      "detection_rate": 0.9786296480601266,
+      "size_mb": 31.08,
+      "n_iter": 300,
+      "web_f1": 0.014736842105263158,
+      "brute_f1": 0.01046337817638266,
+      "dos_f1": 0.4969815570365721,
+      "single_row_ms_median": 44.52294999987316,
+      "fit_seconds": 188
+    },
+    {
+      "config": "500 vòng, lr=0.05, 63 lá",
+      "macro_f1": 0.6852305238206967,
+      "false_alarm_rate": 0.1195486428789265,
+      "detection_rate": 0.989021397807025,
+      "size_mb": 27.49,
+      "n_iter": 500,
+      "web_f1": 0.20161290322580644,
+      "brute_f1": 0.25120772946859904,
+      "dos_f1": 0.6211306648746272,
+      "single_row_ms_median": 63.413500000024214,
+      "fit_seconds": 222
+    },
+    {
+      "config": "300 vòng, 63 lá, trọng số căn bậc hai",
+      "macro_f1": 0.6292248044189415,
+      "false_alarm_rate": 0.18670326318999694,
+      "detection_rate": 0.9890042383787773,
+      "size_mb": 16.5,
+      "n_iter": 300,
+      "web_f1": 0.12340842311459353,
+      "brute_f1": 0.18233618233618235,
+      "dos_f1": 0.6019058546068776,
+      "single_row_ms_median": 39.37480000013238,
+      "fit_seconds": 216
+    },
+    {
+      "config": "300 vòng, 127 lá, trọng số căn bậc hai",
+      "macro_f1": 0.2983442645252725,
+      "false_alarm_rate": 0.7356511131442512,
+      "detection_rate": 0.9899788939032551,
+      "size_mb": 32.46,
+      "n_iter": 300,
+      "web_f1": 0.03234501347708895,
+      "brute_f1": 0.015503875968992248,
+      "dos_f1": 0.32673800363889294,
+      "single_row_ms_median": 37.17125000002852,
+      "fit_seconds": 180
+    }
+  ],
+  "best_macro_f1_config": "500 vòng, lr=0.05, 63 lá"
+}

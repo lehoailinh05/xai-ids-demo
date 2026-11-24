@@ -1,0 +1,111 @@
+{
+  "created": "2026-11-08T22:09:39",
+  "purpose": "Khóa cấu hình trước khi rút và chấm tập test tách theo file (README thầy 03/11, điều kiện 4).",
+  "models": {
+    "HGB_B": {
+      "role": "mô hình chính; thầy khóa HGB_B cho BruteForce (03/11)",
+      "file": "D:\\doan\\tach_file\\model_HGB_B.joblib",
+      "sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
+      "params": {
+        "max_iter": 600,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 63,
+        "l2_regularization": 1.0,
+        "early_stopping": true,
+        "validation_fraction": 0.1,
+        "n_iter_no_change": 20
+      },
+      "seed": 42,
+      "trained_on": "train.parquet mới (tách theo file), chỉ train",
+      "n_iter": 407
+    },
+    "cw_sqrt": {
+      "role": "ứng viên duy nhất cho Web (thầy giữ lại 03/11)",
+      "file": "D:\\doan\\tach_file\\fixed_evaluation\\model_cw_sqrt.joblib",
+      "sha256": "c6a360ecec87476ef4a875bcf173b36447bbc4c6cd85535462dc7dd36410959b",
+      "definition": "cùng siêu tham số HGB_B; sample_weight lớp c = sqrt(N_train / (8 * n_c)) tính trên train (validate_fixed.py)",
+      "trained_on": "train.parquet mới, chỉ train"
+    }
+  },
+  "features": [
+    "mean_packet_size",
+    "max_packet_size",
+    "inter_arrival_time",
+    "time_to_live",
+    "ack_flag_number",
+    "min_packet_size",
+    "header_length",
+    "std_packet_size",
+    "protocol_type",
+    "https",
+    "psh_flag_number",
+    "ssh",
+    "tcp",
+    "udp",
+    "syn_flag_number",
+    "http",
+    "rst_flag_number",
+    "fin_flag_number"
+  ],
+  "feature_selection": "step1d_select_file.py (bản step1d chỉ đổi OUT_DIR): bỏ đặc trưng nghi rò rỉ, hằng số, xếp hạng Random Forest, lọc Spearman >= 0,95; chỉ dùng train mới.",
+  "decision_rule": "dự đoán = argmax predict_proba. Không dùng ngưỡng hoặc hệ số nhân (DoS x1,5 không dùng). Không tuning thêm.",
+  "selection_rule": "Không chọn lại mô hình sau khi thấy test. Cả hai mô hình được chấm một lần trên cùng test và báo cáo cùng nhau; vai trò (chính/ứng viên Web) đã nêu ở trên trước khi rút test.",
+  "inputs_sha256": {
+    "train.parquet": "5f86aee1301ed46abf98706e0a6c2f4615ca079e6506b02eb897442e5092b0b7",
+    "val.parquet": "e72c4b1c76a8d9e24ff6594ecb91e0c2fadf3b82d0abd373a211f9fcbbf32161",
+    "selected_features.json": "50c63850dfce94c2ed9f55dbf63fce5d5f405e0beba90890089d1c4e25f400b2",
+    "held_out_files.json": "9e673916730c76fbbd877c80d3d67576dc06b514ef8646f69cafaa18d8fc2187",
+    "pool_info.json": "24dc5445912e67635e509760058590280be1e7b4606c98a86fafeca8c4292643"
+  },
+  "scripts_sha256": {
+    "xay_pool_test_moi.py": "516c0339c91af275cb6ff0eb3f0557586e6a03118d3d22dcc82fadba265250b2",
+    "xem_file_nguon.py": "db01208776f553c6c1b9e6780530bb2814f48c77a3d797973157f8e4827bc8ee",
+    "thong_ke_file.py": "52a3eea6883954fccd5718bb722185884790dbf33f7ec0dd10ee8ed8b6141eaf",
+    "chon_file_giu_lai.py": "92dac0f704f94f51a0ac4e2dc270b1efd90cf6cf0d0497a95c699e29e3a774fa",
+    "dung_train_val_moi.py": "05e8a04e85f15ca9815819d50dc79031bdb29ff77b3ebd1aea39615cc259a710",
+    "huan_luyen_hgb_b_file.py": "baeb7db1e1d752af95f728b049107d05b9d2ac4977f0e7aa9bd403498cfd8e76",
+    "xem_ket_qua_val.py": "c5bba0420d504396201f1a70aea653c75062d8912579c9f2e85de65e92e2b6c5",
+    "step1d_select_file.py": "50b103f35d8e4135182a8c324a0cc5a952f34ceb37a95fd46d69de3ee7d4748e",
+    "validate_fixed.py": "f761cc5f6bf1b75fde402183f24dab202fb76c4aa497ee208c5b1f962ac628e8"
+  },
+  "test_plan": {
+    "status": "kế hoạch; chưa rút test tại thời điểm khóa. Nếu thầy yêu cầu cỡ/tỉ lệ khác thì sửa TRƯỚC khi rút và ghi lại lý do.",
+    "seed_rut_test": 20261109,
+    "cap_per_class": 50000,
+    "file_level_classes": {
+      "DDoS": "chỉ các file trong test_files của held_out_files.json",
+      "Mirai": "như trên",
+      "DoS": "như trên",
+      "Benign": "BenignTraffic.pcap.csv"
+    },
+    "row_level_classes": {
+      "BruteForce": "ứng viên trong pool_*.npy (cùng file với train)",
+      "Recon": "ứng viên trong pool_*.npy (cùng file với train)",
+      "Spoofing": "ứng viên trong pool_*.npy (cùng file với train)",
+      "Web": "ứng viên trong pool_*.npy (cùng file với train)"
+    },
+    "reserve_files": "chỉ dùng nếu lần chấm đầu hỏng vì LỖI KỸ THUẬT (không phải vì kết quả); phải ghi vào báo cáo",
+    "exclusion": "loại dòng test có vector 38 đặc trưng (float32) trùng với train hoặc val mới; KHÔNG loại dòng trùng 18 đặc trưng, báo cáo riêng nhóm đã thấy / chưa thấy",
+    "weights": "w_lớp = số dòng sạch của lớp / số dòng test của lớp; số dòng sạch: {\"Benign\": 1093034, \"BruteForce\": 13044, \"DDoS\": 12135975, \"DoS\": 3732157, \"Mirai\": 2460059, \"Recon\": 682318, \"Spoofing\": 453673, \"Web\": 24612}",
+    "held_out_seed_file_selection": 20261108
+  },
+  "metrics": {
+    "per_class": "recall (khoảng tin cậy Wilson 95%), precision, F1",
+    "macro_f1": "không trọng số và có trọng số",
+    "also": "FAR, tỉ lệ phát hiện, DoS->DDoS, ma trận nhầm lẫn, nhóm đã thấy/chưa thấy, nhóm tách theo file/tách theo dòng",
+    "bootstrap": "phân tầng theo lớp, 5000 lần, seed 42; theo cụm file chỉ cho DDoS/Mirai/DoS (độ nhạy)"
+  },
+  "evaluation_protocol": "Chấm đúng một lần; script từ chối chạy lại nếu đã có file kết quả. Ghi phiên bản thư viện.",
+  "history": [
+    "Tập test cũ (test.parquet, tách theo dòng) đã được chấm hai lần (28/10 và 31/10), chỉ thăm dò; mục đích lần 28/10 không được ghi lại.",
+    "Val (cũ và mới) còn trùng 18 đặc trưng với train; kết quả val chỉ là thăm dò, không phải xác nhận độc lập.",
+    "Lần chấm test cũ 28/10 diễn ra trước giai đoạn chỉnh siêu tham số (30-31/10) nên không loại trừ được ảnh hưởng của nó tới các quyết định sau; theo chú thích trong step3_final.py, mô hình chính được chọn trên val trước lần chấm 31/10."
+  ],
+  "environment": {
+    "python": "3.14.8",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

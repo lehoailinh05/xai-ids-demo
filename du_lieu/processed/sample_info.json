@@ -1,0 +1,15 @@
+{
+ "frac": 0.1,
+ "seed": 42,
+ "rows": 2059481,
+ "class_counts": {
+  "DDoS": 1213595,
+  "DoS": 373213,
+  "Mirai": 246005,
+  "Benign": 109304,
+  "Recon": 68232,
+  "Spoofing": 45367,
+  "Web": 2461,
+  "BruteForce": 1304
+ }
+}

@@ -1,0 +1,26 @@
+GIẤY CHỨNG NHẬN LẦN THI 3 - kho 'dien_tap'
+(DIỄN TẬP: đề lấy từ test cuối đã chấm, KHÔNG phải kết quả chính thức)
+Thời điểm: 2026-11-19T08:39:49
+
+Mã niêm phong        : 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+Mô hình HGB_B        : 308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837
+Bảng kê kho đề       : 302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894
+
+Mã cam kết (công bố TRƯỚC khi người chấm gõ chuỗi): fd6b961b7df2eabe2a9c81d22d6a0146bdc552fd657cc0e9b42cd47ce8ffb535
+Chuỗi người chấm gõ (tự động, chỉ dùng khi diễn tập): dien-tap-lan-3
+Số bí mật của module (mở sau)                   : 84345cc2341d64d23e184d38d498d5536b8ebc7abdfc095d614e2df4374b16ba
+Hạt giống bốc đề                                : 6509da3312aeb64b2fc390193064cb861f03841e87ed14230e79f9bb47c30065
+Đề được bốc: de_008 (thứ 6 trong 8 đề chưa dùng), SHA-256 d630dd1f658ec02f6e7227b74bcad6003cb988c33d342aa53e13bb610e33b912
+
+Kết quả trên 20,000 dòng, 4 lớp (Benign, DDoS, DoS, Mirai):
+  Macro-F1 0.7220 | accuracy 0.7058 | báo động giả 0.3812 | phát hiện tấn công 0.9999 | DoS bị đoán DDoS 0.7010
+  Benign : recall 0.6188 | precision 0.9994 | F1 0.7643 | 5,000 dòng
+  DDoS   : recall 0.9158 | precision 0.5651 | F1 0.6989 | 5,000 dòng
+  DoS    : recall 0.2960 | precision 0.7777 | F1 0.4288 | 5,000 dòng
+  Mirai  : recall 0.9928 | precision 0.9990 | F1 0.9959 | 5,000 dòng
+
+Đối chiếu với dự đoán đã lưu ngày 10/11: trùng 20,000/20,000 dòng
+
+Mã dòng cuối nhật ký (dòng 14): fe1f9db31b8475091e26f9525dcacc68febfd1a2c2a308d54aa9a4185cd63392
+Gửi mã dòng cuối này cho thầy. Thầy kiểm tra bằng:
+  python kiem_tra_phong_thi.py D:\doan\phong_thi\dien_tap --ma-cuoi fe1f9db31b8475091e26f9525dcacc68febfd1a2c2a308d54aa9a4185cd63392

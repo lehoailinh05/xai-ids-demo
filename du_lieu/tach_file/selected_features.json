@@ -1,0 +1,54 @@
+{
+  "k": 18,
+  "selected": [
+    "mean_packet_size",
+    "max_packet_size",
+    "inter_arrival_time",
+    "time_to_live",
+    "ack_flag_number",
+    "min_packet_size",
+    "header_length",
+    "std_packet_size",
+    "protocol_type",
+    "https",
+    "psh_flag_number",
+    "ssh",
+    "tcp",
+    "udp",
+    "syn_flag_number",
+    "http",
+    "rst_flag_number",
+    "fin_flag_number"
+  ],
+  "leak_removed": [
+    "packet_count",
+    "total_sum",
+    "ack_count",
+    "syn_count",
+    "fin_count",
+    "rst_count"
+  ],
+  "constant_removed": [
+    "ece_flag_number",
+    "cwr_flag_number",
+    "telnet",
+    "smtp",
+    "irc",
+    "igmp"
+  ],
+  "near_constant_threshold": 0.996,
+  "correlation_threshold": 0.95,
+  "ranking": "RandomForest importance, train only, <=30000 rows/class",
+  "dropped_for_correlation": [
+    [
+      "rate",
+      "inter_arrival_time",
+      0.994
+    ],
+    [
+      "packet_size_variance",
+      "std_packet_size",
+      1.0
+    ]
+  ]
+}

@@ -1,0 +1,472 @@
+{
+ "cach_chia": "mỗi lớp: hoán vị ngẫu nhiên bằng default_rng(hat_giong_chia), xếp theo tệp nguồn rồi chia lần lượt cho các đề (đều theo tệp)",
+ "cach_rut": "như rut_test_theo_file.py: dòng ứng viên của các tệp nguồn (Benign bỏ thêm các dòng test cuối đã rút), bỏ dòng trùng vector 38 đặc trưng với train/val mới, mỗi lớp RandomState(hat_giong_rut + chỉ số lớp trong CATS).choice không lặp",
+ "cot_trong_de": [
+  "mean_packet_size",
+  "max_packet_size",
+  "inter_arrival_time",
+  "time_to_live",
+  "ack_flag_number",
+  "min_packet_size",
+  "header_length",
+  "std_packet_size",
+  "protocol_type",
+  "https",
+  "psh_flag_number",
+  "ssh",
+  "tcp",
+  "udp",
+  "syn_flag_number",
+  "http",
+  "rst_flag_number",
+  "fin_flag_number",
+  "category",
+  "label",
+  "source_file",
+  "src_row",
+  "hash38",
+  "seen18_train",
+  "seen18_val"
+ ],
+ "de": [
+  {
+   "sha256": "ab9f3c035b6d2a179b482b819cc77e0397897a8a46304c75d67ce7216c28d163",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_001",
+   "tep": "de/de_001.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "2823d3ff6792b1dfc9154ae724dfb1ae5e7b706e6841e0e11c913f179343baf8",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_002",
+   "tep": "de/de_002.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "1b3058aa551e2bce344bce04b19a53a18d1685cf38d049d84519a42ef7a80bdc",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_003",
+   "tep": "de/de_003.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "dafbe6024b870b9b5576cef85790537c46511db1ee041837213ea95774ef30ad",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_004",
+   "tep": "de/de_004.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "c4931ac7370be4273a6774194ea93ec414f151e7afc63b4f46ce9b5f8b021c99",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_005",
+   "tep": "de/de_005.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "785c9cf58d2444d0702f68b8c13a85a2a9c284c52abd0ba26da67dd973dcb87a",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_006",
+   "tep": "de/de_006.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "5590be960216883aa56a76e40619959f13c0ed94f13aa464fffdc0c1cc476670",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_007",
+   "tep": "de/de_007.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "892119797ca976f6c35fa21662a3a8b5d3489917775bc967706c4062f75de26c",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_008",
+   "tep": "de/de_008.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "512a335db597581169091b341f1cdc1ecbd3480b3f0c2fd953c18b959d32fc38",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_009",
+   "tep": "de/de_009.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "86e5dc7b481e958a398499ccc254eba17bf286b5c640c3f7c5655b2b97b342a4",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_010",
+   "tep": "de/de_010.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "26699fffcf2f6870cfaca08a7698bd91f091637f1eaddc2911970335636639d4",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_011",
+   "tep": "de/de_011.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "896c7f4ddaa88bf65382403957216b878b9135c35035eeda946d0b7569ef3e1b",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_012",
+   "tep": "de/de_012.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "74eec933bd408f32c4c39f9bf9954fff191d74d89832226c18b28f4a00a54f5f",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_013",
+   "tep": "de/de_013.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "fd24ba33d1520ca5f06dfb132599c0ce9fcae020a0252bb78bdb87f76057d0b4",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_014",
+   "tep": "de/de_014.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "c17c5b5158a68718869f8236b1b3daeab1cf4a46feb38284c0aa64c2eb1d5bc7",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_015",
+   "tep": "de/de_015.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "6985bf44bdc1837a3141f0bee3f6358ea04df2fcbe4b1257a936139945d0b11b",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_016",
+   "tep": "de/de_016.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "41d76d17c842ec654d3b01874b6fe96f19532092231bb404c66bd6835025930b",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_017",
+   "tep": "de/de_017.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "40a52fc9da4f0f3f2413fd3ad3a18faee418690d95b9080cc36b0a213dbc2940",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_018",
+   "tep": "de/de_018.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "bf6db7b201704182e5af401a2f526ab522dee13c8ef6df5ddb8fa6d721d7d293",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_019",
+   "tep": "de/de_019.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  },
+  {
+   "sha256": "3fbfae0fea36b775e3137db868ac072784cc7ccbbd20c327e6fd8fe7aeedaf08",
+   "so_dong": 20000,
+   "so_tep_nguon": 31,
+   "ten": "de_020",
+   "tep": "de/de_020.parquet",
+   "theo_lop": {
+    "Benign": 5000,
+    "DDoS": 5000,
+    "DoS": 5000,
+    "Mirai": 5000
+   }
+  }
+ ],
+ "dong_moi_lop": 5000,
+ "giay_dung": 16.8,
+ "hat_giong_chia": 20261120,
+ "hat_giong_rut": 20261119,
+ "kho": "that",
+ "khoa_cau_hinh_sha256": "c4fbf686c91ee98e8516321f5d18bdd1fc1b352c073e4d2e8ab3df2a914d9a86",
+ "kiem_tra": {
+  "deu_la_dong_da_lam_sach": true,
+  "doc_lai_khop_kho_ung_vien": true,
+  "dung_tep_nguon_tung_lop": true,
+  "khong_thuoc_train_val_cu": true,
+  "khong_trung_dong_test_cuoi": true,
+  "khong_trung_vector38_test_cuoi": true,
+  "khong_trung_vector38_train_val_moi": true,
+  "vector38_khong_lap": true,
+  "vi_tri_khong_lap": true
+ },
+ "loai": "THẬT (thực nghiệm mới sau test cuối 10/11): DDoS, DoS, Mirai từ 30 tệp dự phòng; Benign từ các dòng chưa dùng của tệp Benign đã giữ cho test (cùng tệp với test cuối, khác dòng)",
+ "lop": [
+  "Benign",
+  "DDoS",
+  "DoS",
+  "Mirai"
+ ],
+ "luc": "2026-11-19T10:28:07",
+ "ma_nguon_sha256": {
+  "dung_kho_that.py": "38f39b884d31a75ea88986373b4d4c07738fa8d0937277ea996ae250454294f2",
+  "phong_thi.py": "e8d2df215fc39ea5bf4a6bd31daf3c8c980c2eb53df0dd7b2d5df428eee563aa",
+  "phong_thi_loi.py": "67546382dfdbe850adc97fd4dece3ddd66e7db64c0e9dbd9e72b5d123923122f"
+ },
+ "moi_truong": {
+  "joblib": "1.6.0",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "pyarrow": "26.0.0",
+  "python": "3.14.8",
+  "python_exe": "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+  "sklearn": "1.9.1"
+ },
+ "nguon": "D:\\xai-iot-ids\\data\\raw\\kaggle\\ciciot2023.parquet",
+ "nguon_so_dong": 46776697,
+ "pool_files_sha256": {
+  "pool_category.npy": "b299e0dd7a236c0bcf007c3ee69b396fc5d962b81971493593b49f1f4cdd862c",
+  "pool_file_code.npy": "4015c38d8f7943de12c31c1222fce2a611b8d49d998f97dea892bb6ded0f3735",
+  "pool_files_info.json": "e74510ddb54586ea3d6189b3c4eef47b578e82f9fa418aa902c13b6c86cc0d12",
+  "pool_hash38.npy": "89ff0e735cd644106fb49f5ff8c843b5ccefa12940f6f273b8cd5396672fc6cb",
+  "pool_positions.npy": "309130cffce42cafb6dc46078c2c5f0fa3cc765b7084c9b381f7b3e9416bb53b"
+ },
+ "so_de": 20,
+ "tep_nguon": {
+  "Benign": [
+   "Benign_Final/BenignTraffic.pcap.csv"
+  ],
+  "DDoS": [
+   "DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation12.pcap.csv",
+   "DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation3.pcap.csv",
+   "DDoS-ICMP_Flood/DDoS-ICMP_Flood18.pcap.csv",
+   "DDoS-ICMP_Flood/DDoS-ICMP_Flood23.pcap.csv",
+   "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation1.pcap.csv",
+   "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation2.pcap.csv",
+   "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation6.pcap.csv",
+   "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation7.pcap.csv",
+   "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood.pcap.csv",
+   "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood11.pcap.csv",
+   "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood12.pcap.csv",
+   "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood2.pcap.csv",
+   "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood3.pcap.csv",
+   "DDoS-SYN_Flood/DDoS-SYN_Flood3.pcap.csv",
+   "DDoS-TCP_Flood/DDoS-TCP_Flood1.pcap.csv",
+   "DDoS-TCP_Flood/DDoS-TCP_Flood4.pcap.csv",
+   "DDoS-TCP_Flood/DDoS-TCP_Flood9.pcap.csv",
+   "DDoS-UDP_Flood/DDoS-UDP_Flood20.pcap.csv"
+  ],
+  "DoS": [
+   "DoS-SYN_Flood/DoS-SYN_Flood.pcap.csv",
+   "DoS-SYN_Flood/DoS-SYN_Flood5.pcap.csv",
+   "DoS-UDP_Flood/DoS-UDP_Flood13.pcap.csv",
+   "DoS-UDP_Flood/DoS-UDP_Flood8.pcap.csv"
+  ],
+  "Mirai": [
+   "Mirai-greeth_flood/Mirai-greeth_flood1.pcap.csv",
+   "Mirai-greeth_flood/Mirai-greeth_flood18.pcap.csv",
+   "Mirai-greip_flood/Mirai-greip_flood14.pcap.csv",
+   "Mirai-greip_flood/Mirai-greip_flood3.pcap.csv",
+   "Mirai-greip_flood/Mirai-greip_flood4.pcap.csv",
+   "Mirai-udpplain/Mirai-udpplain19.pcap.csv",
+   "Mirai-udpplain/Mirai-udpplain20.pcap.csv",
+   "Mirai-udpplain/Mirai-udpplain5.pcap.csv"
+  ]
+ },
+ "test_cuoi_sha256": "a4e910f66a6a2691b60df0a8b34fafa40f600a7f1c0d02bc284e6a1af6e83328",
+ "theo_lop": {
+  "Benign": {
+   "da_dung_cho_test_cuoi": 50000,
+   "du_dieu_kien": 273665,
+   "rut": 100000,
+   "seen18_train_or_val_pct": 0.27,
+   "seen18_train_pct": 0.22,
+   "so_tep_da_rut": 1,
+   "tep_da_rut": {
+    "Benign_Final/BenignTraffic.pcap.csv": 100000
+   },
+   "tep_lon_nhat_pct": 100.0,
+   "tep_nguon": 1,
+   "trung_vector38_train_val_moi": 0,
+   "ung_vien": 323665
+  },
+  "DDoS": {
+   "du_dieu_kien": 1038076,
+   "rut": 100000,
+   "seen18_train_or_val_pct": 17.6,
+   "seen18_train_pct": 16.29,
+   "so_tep_da_rut": 18,
+   "tep_da_rut": {
+    "DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation12.pcap.csv": 831,
+    "DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation3.pcap.csv": 1997,
+    "DDoS-ICMP_Flood/DDoS-ICMP_Flood18.pcap.csv": 5142,
+    "DDoS-ICMP_Flood/DDoS-ICMP_Flood23.pcap.csv": 4811,
+    "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation1.pcap.csv": 1966,
+    "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation2.pcap.csv": 1864,
+    "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation6.pcap.csv": 1894,
+    "DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation7.pcap.csv": 1950,
+    "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood.pcap.csv": 8537,
+    "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood11.pcap.csv": 9214,
+    "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood12.pcap.csv": 8730,
+    "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood2.pcap.csv": 12574,
+    "DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood3.pcap.csv": 8630,
+    "DDoS-SYN_Flood/DDoS-SYN_Flood3.pcap.csv": 8498,
+    "DDoS-TCP_Flood/DDoS-TCP_Flood1.pcap.csv": 6895,
+    "DDoS-TCP_Flood/DDoS-TCP_Flood4.pcap.csv": 7020,
+    "DDoS-TCP_Flood/DDoS-TCP_Flood9.pcap.csv": 7873,
+    "DDoS-UDP_Flood/DDoS-UDP_Flood20.pcap.csv": 1574
+   },
+   "tep_lon_nhat_pct": 12.57,
+   "tep_nguon": 18,
+   "trung_vector38_train_val_moi": 0,
+   "ung_vien": 1038076
+  },
+  "DoS": {
+   "du_dieu_kien": 462332,
+   "rut": 100000,
+   "seen18_train_or_val_pct": 8.07,
+   "seen18_train_pct": 7.49,
+   "so_tep_da_rut": 4,
+   "tep_da_rut": {
+    "DoS-SYN_Flood/DoS-SYN_Flood.pcap.csv": 38999,
+    "DoS-SYN_Flood/DoS-SYN_Flood5.pcap.csv": 22830,
+    "DoS-UDP_Flood/DoS-UDP_Flood13.pcap.csv": 22593,
+    "DoS-UDP_Flood/DoS-UDP_Flood8.pcap.csv": 15578
+   },
+   "tep_lon_nhat_pct": 39.0,
+   "tep_nguon": 4,
+   "trung_vector38_train_val_moi": 0,
+   "ung_vien": 462332
+  },
+  "Mirai": {
+   "du_dieu_kien": 236958,
+   "rut": 100000,
+   "seen18_train_or_val_pct": 13.34,
+   "seen18_train_pct": 11.58,
+   "so_tep_da_rut": 8,
+   "tep_da_rut": {
+    "Mirai-greeth_flood/Mirai-greeth_flood1.pcap.csv": 12845,
+    "Mirai-greeth_flood/Mirai-greeth_flood18.pcap.csv": 12100,
+    "Mirai-greip_flood/Mirai-greip_flood14.pcap.csv": 12673,
+    "Mirai-greip_flood/Mirai-greip_flood3.pcap.csv": 12610,
+    "Mirai-greip_flood/Mirai-greip_flood4.pcap.csv": 13158,
+    "Mirai-udpplain/Mirai-udpplain19.pcap.csv": 12703,
+    "Mirai-udpplain/Mirai-udpplain20.pcap.csv": 12451,
+    "Mirai-udpplain/Mirai-udpplain5.pcap.csv": 11460
+   },
+   "tep_lon_nhat_pct": 13.16,
+   "tep_nguon": 8,
+   "trung_vector38_train_val_moi": 0,
+   "ung_vien": 236958
+  }
+ },
+ "vi_tri_sha256": "87ef38742fcd9c68dbdd711e5853d1b4e2df4a41df267287c3728e109a875e07"
+}

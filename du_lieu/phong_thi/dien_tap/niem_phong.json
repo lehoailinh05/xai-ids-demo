@@ -1,0 +1,54 @@
+{
+ "bang_ke_sha256": "302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894",
+ "dac_trung": [
+  "mean_packet_size",
+  "max_packet_size",
+  "inter_arrival_time",
+  "time_to_live",
+  "ack_flag_number",
+  "min_packet_size",
+  "header_length",
+  "std_packet_size",
+  "protocol_type",
+  "https",
+  "psh_flag_number",
+  "ssh",
+  "tcp",
+  "udp",
+  "syn_flag_number",
+  "http",
+  "rst_flag_number",
+  "fin_flag_number"
+ ],
+ "kho": "dien_tap",
+ "khoa_cau_hinh_sha256": "c4fbf686c91ee98e8516321f5d18bdd1fc1b352c073e4d2e8ab3df2a914d9a86",
+ "lan_niem_phong": 1,
+ "lop_de": [
+  "Benign",
+  "DDoS",
+  "DoS",
+  "Mirai"
+ ],
+ "luc": "2026-11-18T17:15:29",
+ "ly_do": null,
+ "ma_nguon": {
+  "phong_thi.py": "e8d2df215fc39ea5bf4a6bd31daf3c8c980c2eb53df0dd7b2d5df428eee563aa",
+  "phong_thi_loi.py": "67546382dfdbe850adc97fd4dece3ddd66e7db64c0e9dbd9e72b5d123923122f"
+ },
+ "mo_hinh": {
+  "sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
+  "ten": "HGB_B",
+  "tep": "D:\\doan\\tach_file\\model_HGB_B.joblib"
+ },
+ "moi_truong": {
+  "joblib": "1.6.0",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "pyarrow": "26.0.0",
+  "python": "3.14.8",
+  "python_exe": "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+  "sklearn": "1.9.1"
+ },
+ "quy_tac": "dự đoán = argmax predict_proba của HGB_B, không ngưỡng, không hệ số nhân"
+}

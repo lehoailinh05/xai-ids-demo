@@ -1,0 +1,89 @@
+{
+ "exact_dup_test_in_train_pct": 18.333165465054698,
+ "exact_dup_by_class": {
+  "Benign": 0.23176384484020493,
+  "BruteForce": 0.0,
+  "DDoS": 24.047172930673426,
+  "DoS": 12.213602742197367,
+  "Mirai": 16.025154505041744,
+  "Recon": 0.2345124096150088,
+  "Spoofing": 0.6612784717119765,
+  "Web": 0.27100271002710025
+ },
+ "per_class": {
+  "Benign": {
+   "n_test": 2000,
+   "test->train median": 0.1443463862,
+   "train->train median": 0.1400022805,
+   "ti so": 1.0310288668,
+   "% test co lang gieng <0.01": 29.8,
+   "% train co lang gieng <0.01": 30.9,
+   "% lang gieng cung nhan (test)": 76.1
+  },
+  "BruteForce": {
+   "n_test": 195,
+   "test->train median": 0.4086467624,
+   "train->train median": 0.4490998387,
+   "ti so": 0.9099240899,
+   "% test co lang gieng <0.01": 9.2307692308,
+   "% train co lang gieng <0.01": 6.1336254107,
+   "% lang gieng cung nhan (test)": 24.1025641026
+  },
+  "DDoS": {
+   "n_test": 2000,
+   "test->train median": 0.0,
+   "train->train median": 0.0,
+   "ti so": 0.0,
+   "% test co lang gieng <0.01": 88.3,
+   "% train co lang gieng <0.01": 87.05,
+   "% lang gieng cung nhan (test)": 80.2
+  },
+  "DoS": {
+   "n_test": 2000,
+   "test->train median": 0.0,
+   "train->train median": 0.0,
+   "ti so": 0.0,
+   "% test co lang gieng <0.01": 79.05,
+   "% train co lang gieng <0.01": 79.95,
+   "% lang gieng cung nhan (test)": 62.25
+  },
+  "Mirai": {
+   "n_test": 2000,
+   "test->train median": 0.0,
+   "train->train median": 0.0,
+   "ti so": 0.0,
+   "% test co lang gieng <0.01": 81.2,
+   "% train co lang gieng <0.01": 83.55,
+   "% lang gieng cung nhan (test)": 99.4
+  },
+  "Recon": {
+   "n_test": 2000,
+   "test->train median": 0.2993725538,
+   "train->train median": 0.2812095284,
+   "ti so": 1.0645889044,
+   "% test co lang gieng <0.01": 19.3,
+   "% train co lang gieng <0.01": 19.75,
+   "% lang gieng cung nhan (test)": 63.6
+  },
+  "Spoofing": {
+   "n_test": 2000,
+   "test->train median": 0.1526500583,
+   "train->train median": 0.1524282396,
+   "ti so": 1.0014551878,
+   "% test co lang gieng <0.01": 27.2,
+   "% train co lang gieng <0.01": 26.95,
+   "% lang gieng cung nhan (test)": 64.75
+  },
+  "Web": {
+   "n_test": 369,
+   "test->train median": 0.3224253953,
+   "train->train median": 0.32869488,
+   "ti so": 0.9809260964,
+   "% test co lang gieng <0.01": 10.8401084011,
+   "% train co lang gieng <0.01": 10.5629715612,
+   "% lang gieng cung nhan (test)": 11.9241192412
+  }
+ },
+ "n_per_class": 2000,
+ "seed": 42
+}

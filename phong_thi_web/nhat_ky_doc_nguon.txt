@@ -1,0 +1,2 @@
+2026-11-23 15:03:14 | máy DESKTOP-BGFJA8E | người dùng Lenovo | đọc D:\doan\test_moi\test_theo_file.parquet | dựng kho đề diễn tập cho phòng thi web (40 đề x 1000 dòng mỗi lớp)
+2026-11-23 15:03:17 | máy DESKTOP-BGFJA8E | người dùng Lenovo | đọc D:\doan\tach_file\train.parquet | tính mã từng dòng train để báo dòng 'đã thấy' trong bài thi (không lưu dữ liệu train)

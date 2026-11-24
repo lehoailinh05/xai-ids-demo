@@ -1,0 +1,838 @@
+THỬ PHÁ TRÊN BẢN SAO KHO DIỄN TẬP - 20261119_092340
+Python: C:\Users\Lenovo\AppData\Local\Programs\Python\Python314\python.exe
+Kho gốc: D:\doan\phong_thi\dien_tap
+Số lần thi: 10 | mã dòng cuối (đóng vai mã thầy giữ): ffc68f6a7287abaa43bc5bddbd4436883d6a75e633cffb0b3c9ccf859e7ea8b3
+
+========================================================================
+PHÉP THỬ 0: Bản sao nguyên vẹn (đối chứng)
+Mong đợi: KHỚP TOÀN BỘ
+Thực tế: KHỚP TOÀN BỘ
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t00_doi_chung
+
+1. Nhật ký móc xích
+  [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối ffc68f6a7287abaa43bc5bddbd4436883d6a75e633cffb0b3c9ccf859e7ea8b3
+
+2. Niêm phong và bảng kê
+  [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+  [ĐẠT] niem_phong.json khớp niêm phong mới nhất trong nhật ký
+  [ĐẠT] bang_ke.json khớp mã lúc khởi tạo 302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894
+  Kho có 10 đề. DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức
+
+3. Từng lần thi
+  [ĐẠT] lần 1: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_001 (thứ 1/10)
+  [ĐẠT] lần 1: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 1: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 2: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_005 (thứ 4/9); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 2: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 2: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 3: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_008 (thứ 6/8); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 3: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 3: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 4: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_003 (thứ 2/7); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 4: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 4: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 5: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_006 (thứ 3/6); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 5: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 5: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 6: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_009 (thứ 4/5); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 6: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 6: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 7: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_010 (thứ 4/4); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 7: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 7: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 8: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_007 (thứ 3/3); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 8: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 8: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 9: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_004 (thứ 2/2); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 9: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 9: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 10: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_002 (thứ 1/1); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 10: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 10: file dự đoán khớp mã trong nhật ký
+
+4. Giấy chứng nhận
+  [ĐẠT] giay_chung_nhan_lan_001.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_002.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_003.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_004.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_005.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_006.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_007.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_008.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_009.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_010.json: khớp nhật ký
+
+5. Tính lại mã băm các tệp
+  [ĐẠT] de/de_001.parquet khớp bảng kê
+  [ĐẠT] de/de_002.parquet khớp bảng kê
+  [ĐẠT] de/de_003.parquet khớp bảng kê
+  [ĐẠT] de/de_004.parquet khớp bảng kê
+  [ĐẠT] de/de_005.parquet khớp bảng kê
+  [ĐẠT] de/de_006.parquet khớp bảng kê
+  [ĐẠT] de/de_007.parquet khớp bảng kê
+  [ĐẠT] de/de_008.parquet khớp bảng kê
+  [ĐẠT] de/de_009.parquet khớp bảng kê
+  [ĐẠT] de/de_010.parquet khớp bảng kê
+  [ĐẠT] mô hình D:\doan\tach_file\model_HGB_B.joblib khớp niêm phong
+
+KẾT LUẬN: 55 ĐẠT | 0 SAI | 0 LƯU Ý
+KHỚP TOÀN BỘ
+
+========================================================================
+PHÉP THỬ 1: Sửa 1 ký tự trong nhật ký (chuỗi người chấm của một lần thi), không tính lại mã
+Mong đợi: báo SAI
+Thực tế: [SAI] móc xích đứt ở dòng 8: nhật ký đã bị sửa, xóa hoặc chèn dòng
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t01_sua_1_ky_tu
+
+1. Nhật ký móc xích
+  [SAI] móc xích đứt ở dòng 8: nhật ký đã bị sửa, xóa hoặc chèn dòng
+
+KẾT LUẬN: 0 ĐẠT | 1 SAI | 0 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+========================================================================
+PHÉP THỬ 2: Xóa 1 dòng nhật ký (dòng kết quả của một lần thi)
+Mong đợi: báo SAI
+Thực tế: [SAI] móc xích đứt ở dòng 22: nhật ký đã bị sửa, xóa hoặc chèn dòng
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t02_xoa_dong
+
+1. Nhật ký móc xích
+  [SAI] móc xích đứt ở dòng 22: nhật ký đã bị sửa, xóa hoặc chèn dòng
+
+KẾT LUẬN: 0 ĐẠT | 1 SAI | 0 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+========================================================================
+PHÉP THỬ 3: Đổi thứ tự 2 dòng nhật ký
+Mong đợi: báo SAI
+Thực tế: [SAI] móc xích đứt ở dòng 35: nhật ký đã bị sửa, xóa hoặc chèn dòng
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t03_doi_thu_tu
+
+1. Nhật ký móc xích
+  [SAI] móc xích đứt ở dòng 35: nhật ký đã bị sửa, xóa hoặc chèn dòng
+
+KẾT LUẬN: 0 ĐẠT | 1 SAI | 0 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+========================================================================
+PHÉP THỬ 4: Đổi đề đã bốc của lần 1 rồi tính lại TOÀN BỘ mã móc xích
+Mong đợi: báo SAI, cả khi có mã thầy giữ
+Thực tế: [SAI] lần 1: tính lại ra đề de_001, nhật ký ghi de_002
+         kèm mã thầy giữ: [SAI] mã thầy đã nhận KHÔNG có trong nhật ký: nhật ký đã bị viết lại
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t04_doi_de_viet_lai_chuoi
+
+1. Nhật ký móc xích
+  [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối 66e2079943ad87eac5929dd89ac669c357b9f554e0a6c81110174c5ab90709e8
+
+2. Niêm phong và bảng kê
+  [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+  [ĐẠT] niem_phong.json khớp niêm phong mới nhất trong nhật ký
+  [ĐẠT] bang_ke.json khớp mã lúc khởi tạo 302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894
+  Kho có 10 đề. DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức
+
+3. Từng lần thi
+  [SAI] lần 1: tính lại ra đề de_001, nhật ký ghi de_002
+  [LƯU Ý] lần 1: không có file kết quả để tính lại mã
+  [LƯU Ý] lần 1: không có file dự đoán để tính lại mã
+  [ĐẠT] lần 2: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_005 (thứ 4/9); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 2: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 2: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 3: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_008 (thứ 6/8); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 3: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 3: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 4: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_003 (thứ 2/7); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 4: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 4: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 5: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_006 (thứ 3/6); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 5: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 5: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 6: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_009 (thứ 4/5); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 6: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 6: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 7: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_010 (thứ 4/4); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 7: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 7: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 8: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_007 (thứ 3/3); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 8: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 8: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 9: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_004 (thứ 2/2); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 9: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 9: file dự đoán khớp mã trong nhật ký
+  [SAI] lần 10: tính lại ra đề de_001, nhật ký ghi de_002
+  [SAI] lần 10: đề de_002 đã dùng trước đó
+  [ĐẠT] lần 10: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 10: file dự đoán khớp mã trong nhật ký
+
+4. Giấy chứng nhận
+  [SAI] giay_chung_nhan_lan_001.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_002.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_003.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_004.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_005.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_006.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_007.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_008.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_009.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_010.json: KHÔNG khớp nhật ký
+
+5. Tính lại mã băm các tệp
+  [ĐẠT] de/de_001.parquet khớp bảng kê
+  [ĐẠT] de/de_002.parquet khớp bảng kê
+  [ĐẠT] de/de_003.parquet khớp bảng kê
+  [ĐẠT] de/de_004.parquet khớp bảng kê
+  [ĐẠT] de/de_005.parquet khớp bảng kê
+  [ĐẠT] de/de_006.parquet khớp bảng kê
+  [ĐẠT] de/de_007.parquet khớp bảng kê
+  [ĐẠT] de/de_008.parquet khớp bảng kê
+  [ĐẠT] de/de_009.parquet khớp bảng kê
+  [ĐẠT] de/de_010.parquet khớp bảng kê
+  [ĐẠT] mô hình D:\doan\tach_file\model_HGB_B.joblib khớp niêm phong
+
+KẾT LUẬN: 41 ĐẠT | 13 SAI | 2 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+--- chạy lại với --ma-cuoi ---
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t04_doi_de_viet_lai_chuoi
+
+1. Nhật ký móc xích
+  [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối 66e2079943ad87eac5929dd89ac669c357b9f554e0a6c81110174c5ab90709e8
+  [SAI] mã thầy đã nhận KHÔNG có trong nhật ký: nhật ký đã bị viết lại
+
+2. Niêm phong và bảng kê
+  [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+  [ĐẠT] niem_phong.json khớp niêm phong mới nhất trong nhật ký
+  [ĐẠT] bang_ke.json khớp mã lúc khởi tạo 302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894
+  Kho có 10 đề. DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức
+
+3. Từng lần thi
+  [SAI] lần 1: tính lại ra đề de_001, nhật ký ghi de_002
+  [LƯU Ý] lần 1: không có file kết quả để tính lại mã
+  [LƯU Ý] lần 1: không có file dự đoán để tính lại mã
+  [ĐẠT] lần 2: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_005 (thứ 4/9); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 2: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 2: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 3: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_008 (thứ 6/8); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 3: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 3: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 4: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_003 (thứ 2/7); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 4: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 4: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 5: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_006 (thứ 3/6); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 5: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 5: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 6: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_009 (thứ 4/5); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 6: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 6: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 7: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_010 (thứ 4/4); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 7: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 7: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 8: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_007 (thứ 3/3); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 8: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 8: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 9: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_004 (thứ 2/2); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 9: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 9: file dự đoán khớp mã trong nhật ký
+  [SAI] lần 10: tính lại ra đề de_001, nhật ký ghi de_002
+  [SAI] lần 10: đề de_002 đã dùng trước đó
+  [ĐẠT] lần 10: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 10: file dự đoán khớp mã trong nhật ký
+
+4. Giấy chứng nhận
+  [SAI] giay_chung_nhan_lan_001.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_002.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_003.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_004.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_005.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_006.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_007.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_008.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_009.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_010.json: KHÔNG khớp nhật ký
+
+5. Tính lại mã băm các tệp
+  [ĐẠT] de/de_001.parquet khớp bảng kê
+  [ĐẠT] de/de_002.parquet khớp bảng kê
+  [ĐẠT] de/de_003.parquet khớp bảng kê
+  [ĐẠT] de/de_004.parquet khớp bảng kê
+  [ĐẠT] de/de_005.parquet khớp bảng kê
+  [ĐẠT] de/de_006.parquet khớp bảng kê
+  [ĐẠT] de/de_007.parquet khớp bảng kê
+  [ĐẠT] de/de_008.parquet khớp bảng kê
+  [ĐẠT] de/de_009.parquet khớp bảng kê
+  [ĐẠT] de/de_010.parquet khớp bảng kê
+  [ĐẠT] mô hình D:\doan\tach_file\model_HGB_B.joblib khớp niêm phong
+
+KẾT LUẬN: 41 ĐẠT | 14 SAI | 2 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+========================================================================
+PHÉP THỬ 5: Đổi số bí mật của một lần thi rồi tính lại toàn bộ mã
+Mong đợi: báo SAI
+Thực tế: [SAI] lần 3: SHA-256(số bí mật) KHÁC mã cam kết
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t05_doi_so_bi_mat
+
+1. Nhật ký móc xích
+  [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối 3dd66cb217751c4b9cf5e0c696458443c27ddec6a60fbbb286a63de49264b015
+
+2. Niêm phong và bảng kê
+  [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+  [ĐẠT] niem_phong.json khớp niêm phong mới nhất trong nhật ký
+  [ĐẠT] bang_ke.json khớp mã lúc khởi tạo 302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894
+  Kho có 10 đề. DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức
+
+3. Từng lần thi
+  [ĐẠT] lần 1: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_001 (thứ 1/10)
+  [ĐẠT] lần 1: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 1: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 2: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_005 (thứ 4/9); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 2: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 2: file dự đoán khớp mã trong nhật ký
+  [SAI] lần 3: SHA-256(số bí mật) KHÁC mã cam kết
+  [SAI] lần 3: tính lại hạt giống ra khác nhật ký
+  [SAI] lần 3: tính lại ra đề de_006, nhật ký ghi de_008
+  [ĐẠT] lần 3: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 3: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 4: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_003 (thứ 2/7); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 4: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 4: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 5: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_006 (thứ 3/6); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 5: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 5: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 6: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_009 (thứ 4/5); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 6: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 6: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 7: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_010 (thứ 4/4); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 7: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 7: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 8: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_007 (thứ 3/3); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 8: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 8: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 9: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_004 (thứ 2/2); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 9: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 9: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 10: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_002 (thứ 1/1); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 10: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 10: file dự đoán khớp mã trong nhật ký
+
+4. Giấy chứng nhận
+  [ĐẠT] giay_chung_nhan_lan_001.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_002.json: khớp nhật ký
+  [SAI] giay_chung_nhan_lan_003.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_004.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_005.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_006.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_007.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_008.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_009.json: KHÔNG khớp nhật ký
+  [SAI] giay_chung_nhan_lan_010.json: KHÔNG khớp nhật ký
+
+5. Tính lại mã băm các tệp
+  [ĐẠT] de/de_001.parquet khớp bảng kê
+  [ĐẠT] de/de_002.parquet khớp bảng kê
+  [ĐẠT] de/de_003.parquet khớp bảng kê
+  [ĐẠT] de/de_004.parquet khớp bảng kê
+  [ĐẠT] de/de_005.parquet khớp bảng kê
+  [ĐẠT] de/de_006.parquet khớp bảng kê
+  [ĐẠT] de/de_007.parquet khớp bảng kê
+  [ĐẠT] de/de_008.parquet khớp bảng kê
+  [ĐẠT] de/de_009.parquet khớp bảng kê
+  [ĐẠT] de/de_010.parquet khớp bảng kê
+  [ĐẠT] mô hình D:\doan\tach_file\model_HGB_B.joblib khớp niêm phong
+
+KẾT LUẬN: 46 ĐẠT | 11 SAI | 0 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+========================================================================
+PHÉP THỬ 6: Sửa điểm Macro-F1 trong file kết quả
+Mong đợi: báo SAI
+Thực tế: [SAI] lần 1: file kết quả KHÁC mã trong nhật ký
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t06_sua_diem
+
+1. Nhật ký móc xích
+  [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối ffc68f6a7287abaa43bc5bddbd4436883d6a75e633cffb0b3c9ccf859e7ea8b3
+
+2. Niêm phong và bảng kê
+  [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+  [ĐẠT] niem_phong.json khớp niêm phong mới nhất trong nhật ký
+  [ĐẠT] bang_ke.json khớp mã lúc khởi tạo 302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894
+  Kho có 10 đề. DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức
+
+3. Từng lần thi
+  [ĐẠT] lần 1: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_001 (thứ 1/10)
+  [SAI] lần 1: file kết quả KHÁC mã trong nhật ký
+  [ĐẠT] lần 1: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 2: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_005 (thứ 4/9); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 2: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 2: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 3: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_008 (thứ 6/8); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 3: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 3: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 4: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_003 (thứ 2/7); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 4: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 4: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 5: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_006 (thứ 3/6); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 5: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 5: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 6: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_009 (thứ 4/5); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 6: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 6: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 7: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_010 (thứ 4/4); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 7: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 7: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 8: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_007 (thứ 3/3); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 8: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 8: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 9: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_004 (thứ 2/2); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 9: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 9: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 10: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_002 (thứ 1/1); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 10: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 10: file dự đoán khớp mã trong nhật ký
+
+4. Giấy chứng nhận
+  [ĐẠT] giay_chung_nhan_lan_001.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_002.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_003.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_004.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_005.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_006.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_007.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_008.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_009.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_010.json: khớp nhật ký
+
+5. Tính lại mã băm các tệp
+  [ĐẠT] de/de_001.parquet khớp bảng kê
+  [ĐẠT] de/de_002.parquet khớp bảng kê
+  [ĐẠT] de/de_003.parquet khớp bảng kê
+  [ĐẠT] de/de_004.parquet khớp bảng kê
+  [ĐẠT] de/de_005.parquet khớp bảng kê
+  [ĐẠT] de/de_006.parquet khớp bảng kê
+  [ĐẠT] de/de_007.parquet khớp bảng kê
+  [ĐẠT] de/de_008.parquet khớp bảng kê
+  [ĐẠT] de/de_009.parquet khớp bảng kê
+  [ĐẠT] de/de_010.parquet khớp bảng kê
+  [ĐẠT] mô hình D:\doan\tach_file\model_HGB_B.joblib khớp niêm phong
+
+KẾT LUẬN: 54 ĐẠT | 1 SAI | 0 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+========================================================================
+PHÉP THỬ 7: Sửa đề ghi trên giấy chứng nhận
+Mong đợi: báo SAI
+Thực tế: [SAI] giay_chung_nhan_lan_001.json: KHÔNG khớp nhật ký
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t07_sua_giay_chung_nhan
+
+1. Nhật ký móc xích
+  [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối ffc68f6a7287abaa43bc5bddbd4436883d6a75e633cffb0b3c9ccf859e7ea8b3
+
+2. Niêm phong và bảng kê
+  [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+  [ĐẠT] niem_phong.json khớp niêm phong mới nhất trong nhật ký
+  [ĐẠT] bang_ke.json khớp mã lúc khởi tạo 302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894
+  Kho có 10 đề. DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức
+
+3. Từng lần thi
+  [ĐẠT] lần 1: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_001 (thứ 1/10)
+  [ĐẠT] lần 1: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 1: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 2: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_005 (thứ 4/9); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 2: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 2: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 3: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_008 (thứ 6/8); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 3: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 3: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 4: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_003 (thứ 2/7); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 4: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 4: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 5: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_006 (thứ 3/6); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 5: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 5: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 6: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_009 (thứ 4/5); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 6: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 6: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 7: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_010 (thứ 4/4); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 7: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 7: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 8: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_007 (thứ 3/3); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 8: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 8: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 9: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_004 (thứ 2/2); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 9: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 9: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 10: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_002 (thứ 1/1); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 10: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 10: file dự đoán khớp mã trong nhật ký
+
+4. Giấy chứng nhận
+  [SAI] giay_chung_nhan_lan_001.json: KHÔNG khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_002.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_003.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_004.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_005.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_006.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_007.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_008.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_009.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_010.json: khớp nhật ký
+
+5. Tính lại mã băm các tệp
+  [ĐẠT] de/de_001.parquet khớp bảng kê
+  [ĐẠT] de/de_002.parquet khớp bảng kê
+  [ĐẠT] de/de_003.parquet khớp bảng kê
+  [ĐẠT] de/de_004.parquet khớp bảng kê
+  [ĐẠT] de/de_005.parquet khớp bảng kê
+  [ĐẠT] de/de_006.parquet khớp bảng kê
+  [ĐẠT] de/de_007.parquet khớp bảng kê
+  [ĐẠT] de/de_008.parquet khớp bảng kê
+  [ĐẠT] de/de_009.parquet khớp bảng kê
+  [ĐẠT] de/de_010.parquet khớp bảng kê
+  [ĐẠT] mô hình D:\doan\tach_file\model_HGB_B.joblib khớp niêm phong
+
+KẾT LUẬN: 54 ĐẠT | 1 SAI | 0 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+========================================================================
+PHÉP THỬ 8: Đổi nhãn 1 dòng trong tệp đề
+Mong đợi: báo SAI
+Thực tế: [SAI] de/de_001.parquet KHÁC bảng kê
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t08_sua_tep_de
+
+1. Nhật ký móc xích
+  [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối ffc68f6a7287abaa43bc5bddbd4436883d6a75e633cffb0b3c9ccf859e7ea8b3
+
+2. Niêm phong và bảng kê
+  [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+  [ĐẠT] niem_phong.json khớp niêm phong mới nhất trong nhật ký
+  [ĐẠT] bang_ke.json khớp mã lúc khởi tạo 302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894
+  Kho có 10 đề. DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức
+
+3. Từng lần thi
+  [ĐẠT] lần 1: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_001 (thứ 1/10)
+  [ĐẠT] lần 1: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 1: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 2: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_005 (thứ 4/9); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 2: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 2: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 3: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_008 (thứ 6/8); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 3: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 3: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 4: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_003 (thứ 2/7); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 4: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 4: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 5: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_006 (thứ 3/6); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 5: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 5: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 6: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_009 (thứ 4/5); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 6: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 6: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 7: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_010 (thứ 4/4); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 7: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 7: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 8: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_007 (thứ 3/3); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 8: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 8: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 9: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_004 (thứ 2/2); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 9: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 9: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 10: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_002 (thứ 1/1); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 10: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 10: file dự đoán khớp mã trong nhật ký
+
+4. Giấy chứng nhận
+  [ĐẠT] giay_chung_nhan_lan_001.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_002.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_003.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_004.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_005.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_006.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_007.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_008.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_009.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_010.json: khớp nhật ký
+
+5. Tính lại mã băm các tệp
+  [SAI] de/de_001.parquet KHÁC bảng kê
+  [ĐẠT] de/de_002.parquet khớp bảng kê
+  [ĐẠT] de/de_003.parquet khớp bảng kê
+  [ĐẠT] de/de_004.parquet khớp bảng kê
+  [ĐẠT] de/de_005.parquet khớp bảng kê
+  [ĐẠT] de/de_006.parquet khớp bảng kê
+  [ĐẠT] de/de_007.parquet khớp bảng kê
+  [ĐẠT] de/de_008.parquet khớp bảng kê
+  [ĐẠT] de/de_009.parquet khớp bảng kê
+  [ĐẠT] de/de_010.parquet khớp bảng kê
+  [ĐẠT] mô hình D:\doan\tach_file\model_HGB_B.joblib khớp niêm phong
+
+KẾT LUẬN: 54 ĐẠT | 1 SAI | 0 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+========================================================================
+PHÉP THỬ 9: Đổi nhãn 1 dòng trong tệp đề và sửa luôn bảng kê cho khớp
+Mong đợi: báo SAI
+Thực tế: [SAI] bang_ke.json KHÁC mã lúc khởi tạo
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t09_sua_tep_de_va_bang_ke
+
+1. Nhật ký móc xích
+  [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối ffc68f6a7287abaa43bc5bddbd4436883d6a75e633cffb0b3c9ccf859e7ea8b3
+
+2. Niêm phong và bảng kê
+  [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+  [ĐẠT] niem_phong.json khớp niêm phong mới nhất trong nhật ký
+  [SAI] bang_ke.json KHÁC mã lúc khởi tạo
+  Kho có 10 đề. DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức
+
+3. Từng lần thi
+  [ĐẠT] lần 1: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_001 (thứ 1/10)
+  [ĐẠT] lần 1: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 1: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 2: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_005 (thứ 4/9); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 2: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 2: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 3: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_008 (thứ 6/8); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 3: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 3: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 4: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_003 (thứ 2/7); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 4: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 4: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 5: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_006 (thứ 3/6); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 5: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 5: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 6: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_009 (thứ 4/5); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 6: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 6: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 7: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_010 (thứ 4/4); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 7: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 7: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 8: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_007 (thứ 3/3); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 8: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 8: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 9: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_004 (thứ 2/2); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 9: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 9: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 10: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_002 (thứ 1/1); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 10: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 10: file dự đoán khớp mã trong nhật ký
+
+4. Giấy chứng nhận
+  [ĐẠT] giay_chung_nhan_lan_001.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_002.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_003.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_004.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_005.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_006.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_007.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_008.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_009.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_010.json: khớp nhật ký
+
+5. Tính lại mã băm các tệp
+  [ĐẠT] de/de_001.parquet khớp bảng kê
+  [ĐẠT] de/de_002.parquet khớp bảng kê
+  [ĐẠT] de/de_003.parquet khớp bảng kê
+  [ĐẠT] de/de_004.parquet khớp bảng kê
+  [ĐẠT] de/de_005.parquet khớp bảng kê
+  [ĐẠT] de/de_006.parquet khớp bảng kê
+  [ĐẠT] de/de_007.parquet khớp bảng kê
+  [ĐẠT] de/de_008.parquet khớp bảng kê
+  [ĐẠT] de/de_009.parquet khớp bảng kê
+  [ĐẠT] de/de_010.parquet khớp bảng kê
+  [ĐẠT] mô hình D:\doan\tach_file\model_HGB_B.joblib khớp niêm phong
+
+KẾT LUẬN: 54 ĐẠT | 1 SAI | 0 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+========================================================================
+PHÉP THỬ 10: Viết lại trọn vẹn lần thi cuối bằng số bí mật mới (giới hạn đã biết)
+Mong đợi: không có mã thầy giữ: KHỚP; có mã thầy giữ: báo SAI
+Thực tế: không có mã thầy giữ: KHỚP TOÀN BỘ (không phát hiện được)
+         kèm mã thầy giữ: [SAI] mã thầy đã nhận KHÔNG có trong nhật ký: nhật ký đã bị viết lại
+Kết luận: ĐÚNG như mong đợi
+
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t10_viet_lai_nhat_quan
+
+1. Nhật ký móc xích
+  [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối c60d7dcd8ff89ec95273dbb20f3b297462930f865d04c7bf8e2b1d1caf408fe1
+
+2. Niêm phong và bảng kê
+  [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+  [ĐẠT] niem_phong.json khớp niêm phong mới nhất trong nhật ký
+  [ĐẠT] bang_ke.json khớp mã lúc khởi tạo 302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894
+  Kho có 10 đề. DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức
+
+3. Từng lần thi
+  [ĐẠT] lần 1: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_001 (thứ 1/10)
+  [ĐẠT] lần 1: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 1: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 2: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_005 (thứ 4/9); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 2: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 2: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 3: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_008 (thứ 6/8); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 3: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 3: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 4: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_003 (thứ 2/7); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 4: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 4: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 5: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_006 (thứ 3/6); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 5: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 5: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 6: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_009 (thứ 4/5); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 6: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 6: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 7: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_010 (thứ 4/4); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 7: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 7: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 8: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_007 (thứ 3/3); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 8: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 8: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 9: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_004 (thứ 2/2); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 9: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 9: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 10: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_002 (thứ 1/1); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 10: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 10: file dự đoán khớp mã trong nhật ký
+
+4. Giấy chứng nhận
+  [ĐẠT] giay_chung_nhan_lan_001.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_002.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_003.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_004.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_005.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_006.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_007.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_008.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_009.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_010.json: khớp nhật ký
+
+5. Tính lại mã băm các tệp
+  [ĐẠT] de/de_001.parquet khớp bảng kê
+  [ĐẠT] de/de_002.parquet khớp bảng kê
+  [ĐẠT] de/de_003.parquet khớp bảng kê
+  [ĐẠT] de/de_004.parquet khớp bảng kê
+  [ĐẠT] de/de_005.parquet khớp bảng kê
+  [ĐẠT] de/de_006.parquet khớp bảng kê
+  [ĐẠT] de/de_007.parquet khớp bảng kê
+  [ĐẠT] de/de_008.parquet khớp bảng kê
+  [ĐẠT] de/de_009.parquet khớp bảng kê
+  [ĐẠT] de/de_010.parquet khớp bảng kê
+  [ĐẠT] mô hình D:\doan\tach_file\model_HGB_B.joblib khớp niêm phong
+
+KẾT LUẬN: 55 ĐẠT | 0 SAI | 0 LƯU Ý
+KHỚP TOÀN BỘ
+
+--- chạy lại với --ma-cuoi ---
+KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t10_viet_lai_nhat_quan
+
+1. Nhật ký móc xích
+  [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối c60d7dcd8ff89ec95273dbb20f3b297462930f865d04c7bf8e2b1d1caf408fe1
+  [SAI] mã thầy đã nhận KHÔNG có trong nhật ký: nhật ký đã bị viết lại
+
+2. Niêm phong và bảng kê
+  [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
+  [ĐẠT] niem_phong.json khớp niêm phong mới nhất trong nhật ký
+  [ĐẠT] bang_ke.json khớp mã lúc khởi tạo 302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894
+  Kho có 10 đề. DIỄN TẬP: đề lấy từ test cuối đã chấm ngày 10/11, KHÔNG phải kết quả chính thức
+
+3. Từng lần thi
+  [ĐẠT] lần 1: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_001 (thứ 1/10)
+  [ĐẠT] lần 1: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 1: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 2: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_005 (thứ 4/9); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 2: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 2: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 3: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_008 (thứ 6/8); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 3: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 3: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 4: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_003 (thứ 2/7); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 4: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 4: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 5: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_006 (thứ 3/6); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 5: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 5: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 6: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_009 (thứ 4/5); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 6: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 6: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 7: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_010 (thứ 4/4); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 7: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 7: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 8: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_007 (thứ 3/3); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 8: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 8: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 9: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_004 (thứ 2/2); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 9: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 9: file dự đoán khớp mã trong nhật ký
+  [ĐẠT] lần 10: cam kết công bố trước, số bí mật khớp, tính lại đúng đề de_002 (thứ 1/1); chuỗi nhập TỰ ĐỘNG (chỉ hợp lệ khi diễn tập)
+  [ĐẠT] lần 10: file kết quả khớp mã trong nhật ký
+  [ĐẠT] lần 10: file dự đoán khớp mã trong nhật ký
+
+4. Giấy chứng nhận
+  [ĐẠT] giay_chung_nhan_lan_001.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_002.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_003.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_004.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_005.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_006.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_007.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_008.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_009.json: khớp nhật ký
+  [ĐẠT] giay_chung_nhan_lan_010.json: khớp nhật ký
+
+5. Tính lại mã băm các tệp
+  [ĐẠT] de/de_001.parquet khớp bảng kê
+  [ĐẠT] de/de_002.parquet khớp bảng kê
+  [ĐẠT] de/de_003.parquet khớp bảng kê
+  [ĐẠT] de/de_004.parquet khớp bảng kê
+  [ĐẠT] de/de_005.parquet khớp bảng kê
+  [ĐẠT] de/de_006.parquet khớp bảng kê
+  [ĐẠT] de/de_007.parquet khớp bảng kê
+  [ĐẠT] de/de_008.parquet khớp bảng kê
+  [ĐẠT] de/de_009.parquet khớp bảng kê
+  [ĐẠT] de/de_010.parquet khớp bảng kê
+  [ĐẠT] mô hình D:\doan\tach_file\model_HGB_B.joblib khớp niêm phong
+
+KẾT LUẬN: 55 ĐẠT | 1 SAI | 0 LƯU Ý
+CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được
+
+========================================================================
+PHÉP THỬ 11: Sửa mã nguồn sau khi niêm phong rồi chạy lệnh thi
+Mong đợi: lệnh thi từ chối, nhật ký không thêm dòng
+Thực tế: trước khi sửa: kiểm tra trước khi thi ĐẠT
+         sau khi sửa: DỪNG: mã nguồn phong_thi.py đã bị sửa sau khi niêm phong; nhật ký không thêm dòng nào
+Kết luận: ĐÚNG như mong đợi
+
+--- trước khi sửa ---
+Python đang dùng: C:\Users\Lenovo\AppData\Local\Programs\Python\Python314\python.exe
+  Python 3.14.8 | numpy 2.5.4 | pandas 3.1.0 | scikit-learn 1.9.1 | pyarrow 26.0.0 | joblib 1.6.0
+Kiểm tra trước khi thi: ĐẠT (mô hình, mã nguồn, môi trường, kho đề đúng như lúc niêm phong 88849d12e16eff5f…)
+
+DỪNG: kho đã hết đề chưa dùng
+
+--- sau khi sửa ---
+Python đang dùng: C:\Users\Lenovo\AppData\Local\Programs\Python\Python314\python.exe
+  Python 3.14.8 | numpy 2.5.4 | pandas 3.1.0 | scikit-learn 1.9.1 | pyarrow 26.0.0 | joblib 1.6.0
+
+DỪNG: mã nguồn phong_thi.py đã bị sửa sau khi niêm phong
+
+========================================================================
+Kho gốc, mã nguồn, file khóa: 70 file, không đổi
+KẾT LUẬN: 13/13 mục đúng như mong đợi

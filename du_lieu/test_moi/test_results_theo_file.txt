@@ -1,0 +1,186 @@
+=== CHẤM TẬP TEST TÁCH THEO FILE (đúng một lần) ===
+Khóa cấu hình lúc 2026-11-08T22:09:39 | SHA-256 c4fbf686c91ee98e8516321f5d18bdd1fc1b352c073e4d2e8ab3df2a914d9a86
+Mã nhận dạng script: e6b95baa211a039c518720363f9073af69b7a2f0e50d4c054f7a6b3637b22069
+Test: 333,890 dòng, 74 file | SHA-256 a4e910f66a6a2691b60df0a8b34fafa40f600a7f1c0d02bc284e6a1af6e83328
+Mô hình: HGB_B (chính) và cw_sqrt (ứng viên cho Web) | quy tắc: argmax predict_proba, không ngưỡng
+Dự đoán: dự đoán mới lúc 2026-11-10T14:32:33
+Có trọng số = quy về tỉ lệ lớp của dữ liệu đã làm sạch (w = số dòng sạch của lớp / số dòng test của lớp).
+
+[1] TỪNG LỚP: recall kèm khoảng Wilson 95% (theo dòng). P, F1 tính trên test như đã rút; Pw, F1w có trọng số
+
+HGB_B  (mô hình chính)
+lớp               n       P       R  Wilson 95%              F1      Pw     F1w
+Benign       50,000  0.6309  0.6170  [0.6128; 0.6213]    0.6239  0.8278  0.7070
+BruteForce   11,740  0.9838  0.2426  [0.2349; 0.2504]    0.3892  0.8527  0.3777
+DDoS         50,000  0.5632  0.9093  [0.9068; 0.9118]    0.6956  0.8080  0.8556
+DoS          50,000  0.7645  0.2978  [0.2938; 0.3018]    0.4286  0.5028  0.3740
+Mirai        50,000  0.9994  0.9903  [0.9894; 0.9911]    0.9948  0.9989  0.9946
+Recon        50,000  0.5173  0.8367  [0.8334; 0.8399]    0.6393  0.5651  0.6746
+Spoofing     50,000  0.8877  0.8615  [0.8585; 0.8645]    0.8744  0.8606  0.8611
+Web          22,150  0.9564  0.1277  [0.1233; 0.1321]    0.2253  0.6497  0.2134
+
+cw_sqrt  (ứng viên cho Web)
+lớp               n       P       R  Wilson 95%              F1      Pw     F1w
+Benign       50,000  0.6358  0.6141  [0.6098; 0.6183]    0.6248  0.8298  0.7058
+BruteForce   11,740  0.8702  0.3147  [0.3063; 0.3231]    0.4622  0.3987  0.3517
+DDoS         50,000  0.6246  0.8248  [0.8214; 0.8281]    0.7109  0.8445  0.8345
+DoS          50,000  0.7413  0.5049  [0.5005; 0.5093]    0.6007  0.4702  0.4869
+Mirai        50,000  0.9993  0.9903  [0.9894; 0.9911]    0.9948  0.9983  0.9943
+Recon        50,000  0.5322  0.8286  [0.8253; 0.8319]    0.6481  0.5650  0.6719
+Spoofing     50,000  0.9047  0.8631  [0.8600; 0.8661]    0.8834  0.8586  0.8608
+Web          22,150  0.8232  0.2299  [0.2244; 0.2355]    0.3595  0.2966  0.2591
+
+[2] CHỈ SỐ TỔNG (tỉ lệ 0-1; khoảng 95% bằng bootstrap 5,000 lần, phân tầng theo lớp, seed 42)
+chỉ số                              HGB_B                       cw_sqrt
+Macro-F1 (không trọng số)           0.6089 [0.6071; 0.6108]     0.6605 [0.6586; 0.6624]
+Macro-F1 (có trọng số)              0.6323 [0.6304; 0.6342]     0.6456 [0.6435; 0.6479]
+Macro-recall                        0.6104 [0.6089; 0.6118]     0.6463 [0.6446; 0.6479]
+Accuracy (không trọng số)           0.6928 [0.6915; 0.6940]     0.7190 [0.7177; 0.7203]
+Accuracy (có trọng số)              0.7878 [0.7861; 0.7895]     0.7753 [0.7732; 0.7775]
+FAR: Benign bị báo là tấn công      0.3830 [0.3787; 0.3872]     0.3859 [0.3816; 0.3903]
+Phát hiện tấn công (không TS)       0.9364 [0.9356; 0.9373]     0.9381 [0.9372; 0.9389]
+Phát hiện tấn công (có TS)          0.9928 [0.9927; 0.9929]     0.9929 [0.9928; 0.9931]
+DoS bị nhầm thành DDoS              0.6992 [0.6951; 0.7031]     0.4906 [0.4862; 0.4948]
+DDoS bị nhầm thành DoS              0.0904 [0.0880; 0.0929]     0.1748 [0.1714; 0.1782]
+Macro-F1: 4 lớp tách theo file      0.6857 [0.6841; 0.6874]     0.7328 [0.7311; 0.7345]
+Macro-F1: 4 lớp tách theo dòng      0.5321 [0.5288; 0.5354]     0.5883 [0.5850; 0.5916]
+Macro-recall: 4 lớp tách theo file  0.7036 [0.7020; 0.7052]     0.7335 [0.7318; 0.7353]
+Macro-recall: 4 lớp tách theo dòng  0.5171 [0.5146; 0.5196]     0.5591 [0.5562; 0.5619]
+(TS = có trọng số. FAR đo trên 1 file Benign: khoảng tin cậy chỉ phản ánh sai số lấy mẫu dòng, không phản ánh khác biệt giữa các lần ghi lưu lượng Benign khác.)
+
+[3] CHÊNH LỆCH cw_sqrt trừ HGB_B (bootstrap ghép cặp, cùng mẫu lấy lại; * = khoảng 95% không chứa 0)
+chỉ số                                  chênh  khoảng 95%
+Macro-F1 (không trọng số)             +0.0516  [+0.0503; +0.0529] *
+Macro-F1 (có trọng số)                +0.0134  [+0.0116; +0.0152] *
+Macro-recall                          +0.0359  [+0.0349; +0.0370] *
+Accuracy (không trọng số)             +0.0263  [+0.0254; +0.0271] *
+Accuracy (có trọng số)                -0.0125  [-0.0141; -0.0108] *
+FAR: Benign bị báo là tấn công        +0.0030  [+0.0011; +0.0049] *
+Phát hiện tấn công (không TS)         +0.0016  [+0.0012; +0.0021] *
+Phát hiện tấn công (có TS)            +0.0001  [+0.0001; +0.0002] *
+DoS bị nhầm thành DDoS                -0.2086  [-0.2122; -0.2050] *
+DDoS bị nhầm thành DoS                +0.0844  [+0.0819; +0.0869] *
+Macro-F1: 4 lớp tách theo file        +0.0471  [+0.0458; +0.0484] *
+Macro-F1: 4 lớp tách theo dòng        +0.0562  [+0.0540; +0.0584] *
+Macro-recall: 4 lớp tách theo file    +0.0299  [+0.0288; +0.0311] *
+Macro-recall: 4 lớp tách theo dòng    +0.0420  [+0.0402; +0.0437] *
+-- Recall từng lớp
+Recall Benign                         -0.0030  [-0.0049; -0.0011] *
+Recall BruteForce                     +0.0721  [+0.0670; +0.0769] *
+Recall DDoS                           -0.0845  [-0.0871; -0.0820] *
+Recall DoS                            +0.2071  [+0.2036; +0.2108] *
+Recall Mirai                          +0.0000  [-0.0002; +0.0002]
+Recall Recon                          -0.0081  [-0.0099; -0.0062] *
+Recall Spoofing                       +0.0016  [+0.0003; +0.0029] *
+Recall Web                            +0.1023  [+0.0982; +0.1065] *
+-- F1 từng lớp
+F1 Benign                             +0.0009  [-0.0007; +0.0024]
+F1 BruteForce                         +0.0730  [+0.0666; +0.0790] *
+F1 DDoS                               +0.0153  [+0.0136; +0.0171] *
+F1 DoS                                +0.1721  [+0.1685; +0.1758] *
+F1 Mirai                              -0.0001  [-0.0002; +0.0001]
+F1 Recon                              +0.0088  [+0.0075; +0.0101] *
+F1 Spoofing                           +0.0090  [+0.0077; +0.0102] *
+F1 Web                                +0.1342  [+0.1286; +0.1399] *
+
+[4] ĐÃ THẤY / CHƯA THẤY: dòng test có / không có bản trùng 18 đặc trưng trong train mới (recall; nhóm dưới 100 dòng bỏ qua)
+lớp          đã thấy n    HGB_B  cw_sqrt    chưa thấy n    HGB_B  cw_sqrt
+Benign             114   0.6228   0.5789         49,886   0.6170   0.6142
+BruteForce           1        -        -         11,739   0.2426   0.3147
+DDoS             9,006   0.9753   0.9419         40,994   0.8948   0.7990
+DoS              4,991   0.1144   0.2348         45,009   0.3181   0.5348
+Mirai            5,830   1.0000   1.0000         44,170   0.9890   0.9890
+Recon              103   0.7087   0.7087         49,897   0.8369   0.8289
+Spoofing           246   0.9593   0.9634         49,754   0.8610   0.8626
+Web                 22        -        -         22,128   0.1269   0.2293
+
+[5] BOOTSTRAP THEO CỤM FILE (độ nhạy, 5,000 lần, seed 42): recall của lớp nhiều file
+lớp            số file  HGB_B                     cw_sqrt                   chênh cw_sqrt - HGB_B
+DDoS                35  0.9093 [0.8529; 0.9569]   0.8248 [0.7416; 0.9036]   -0.0845 [-0.1204; -0.0500]
+Mirai               15  0.9903 [0.9817; 0.9956]   0.9903 [0.9816; 0.9957]   +0.0000 [-0.0002; +0.0002]
+DoS                  8  0.2978 [0.1886; 0.4322]   0.5049 [0.3938; 0.6430]   +0.2071 [+0.1558; +0.2522]
+DoS->DDoS            8  0.6992 [0.5623; 0.8095]   0.4906 [0.3514; 0.6029]   -0.2086 [-0.2537; -0.1575]
+Không bootstrap theo file cho: Benign (1 file), BruteForce (1 file), Recon (5 file), Spoofing (3 file), Web (6 file) (ít file hoặc tách theo dòng).
+
+[6] MA TRẬN NHẦM LẪN (hàng = lớp thật, cột = lớp dự đoán)
+
+HGB_B: số dòng
+              Benign BruteFor     DDoS      DoS    Mirai    Recon Spoofing      Web
+Benign        30,852        9        3        9        0   17,496    1,595       36
+BruteForce     3,098    2,848        1        2        0    5,052      711       28
+DDoS               4        0   45,465    4,522        6        2        1        0
+DoS                2        0   34,958   14,889       16      113       20        2
+Mirai             13        0      262       20   49,513        2      190        0
+Recon          7,010       22       16       21        3   41,834    1,060       34
+Spoofing       3,847        4        6        8        3    3,027   43,076       29
+Web            4,074       12       18        4        0   13,342    1,872    2,828
+HGB_B: % theo hàng (mỗi hàng cộng 100%)
+              Benign BruteFor     DDoS      DoS    Mirai    Recon Spoofing      Web
+Benign        61.70%    0.02%    0.01%    0.02%    0.00%   34.99%    3.19%    0.07%
+BruteForce    26.39%   24.26%    0.01%    0.02%    0.00%   43.03%    6.06%    0.24%
+DDoS           0.01%    0.00%   90.93%    9.04%    0.01%    0.00%    0.00%    0.00%
+DoS            0.00%    0.00%   69.92%   29.78%    0.03%    0.23%    0.04%    0.00%
+Mirai          0.03%    0.00%    0.52%    0.04%   99.03%    0.00%    0.38%    0.00%
+Recon         14.02%    0.04%    0.03%    0.04%    0.01%   83.67%    2.12%    0.07%
+Spoofing       7.69%    0.01%    0.01%    0.02%    0.01%    6.05%   86.15%    0.06%
+Web           18.39%    0.05%    0.08%    0.02%    0.00%   60.23%    8.45%   12.77%
+
+cw_sqrt: số dòng
+              Benign BruteFor     DDoS      DoS    Mirai    Recon Spoofing      Web
+Benign        30,704      124        0       10        1   17,408    1,521      232
+BruteForce     3,020    3,694        1        1        0    4,466      361      197
+DDoS               5        0   41,238    8,741       11        4        1        0
+DoS                2        0   24,530   25,245       18      146       57        2
+Mirai             11        1      237       21   49,513        3      210        4
+Recon          6,898      185        4       21        2   41,431    1,065      394
+Spoofing       3,745       80        2        9        2    2,743   43,154      265
+Web            3,905      161        7        5        0   11,646    1,333    5,093
+cw_sqrt: % theo hàng (mỗi hàng cộng 100%)
+              Benign BruteFor     DDoS      DoS    Mirai    Recon Spoofing      Web
+Benign        61.41%    0.25%    0.00%    0.02%    0.00%   34.82%    3.04%    0.46%
+BruteForce    25.72%   31.47%    0.01%    0.01%    0.00%   38.04%    3.07%    1.68%
+DDoS           0.01%    0.00%   82.48%   17.48%    0.02%    0.01%    0.00%    0.00%
+DoS            0.00%    0.00%   49.06%   50.49%    0.04%    0.29%    0.11%    0.00%
+Mirai          0.02%    0.00%    0.47%    0.04%   99.03%    0.01%    0.42%    0.01%
+Recon         13.80%    0.37%    0.01%    0.04%    0.00%   82.86%    2.13%    0.79%
+Spoofing       7.49%    0.16%    0.00%    0.02%    0.00%    5.49%   86.31%    0.53%
+Web           17.63%    0.73%    0.03%    0.02%    0.00%   52.58%    6.02%   22.99%
+
+[7] THEO TỪNG FILE (mô tả bổ sung, không thuộc danh sách số liệu đã khóa): recall và lớp bị nhầm nhiều nhất
+  Benign    Benign_Final/BenignTraffic.pcap.csv                           50,000  HGB_B 0.6170 (nhầm: Recon 35.0%)  cw_sqrt 0.6141 (nhầm: Recon 34.8%)
+  BruteForceDictionaryBruteForce/DictionaryBruteForce.pcap.csv            11,740  HGB_B 0.2426 (nhầm: Recon 43.0%)  cw_sqrt 0.3147 (nhầm: Recon 38.0%)
+  DDoS      35 file; recall nhỏ nhất / Q1 / trung vị / Q3 / lớn nhất:
+      HGB_B   0.3361 / 0.9350 / 0.9933 / 0.9986 / 1.0000
+      cw_sqrt 0.1666 / 0.8162 / 0.9872 / 0.9984 / 1.0000
+  DoS       DoS-HTTP_Flood/DoS-HTTP_Flood1.pcap.csv                        1,920  HGB_B 0.7724 (nhầm: DDoS 18.3%)  cw_sqrt 0.8271 (nhầm: DDoS 11.9%)
+  DoS       DoS-TCP_Flood/DoS-TCP_Flood.pcap.csv                           5,827  HGB_B 0.4750 (nhầm: DDoS 51.8%)  cw_sqrt 0.5711 (nhầm: DDoS 42.1%)
+  DoS       DoS-TCP_Flood/DoS-TCP_Flood1.pcap.csv                          7,423  HGB_B 0.4052 (nhầm: DDoS 59.5%)  cw_sqrt 0.5704 (nhầm: DDoS 42.9%)
+  DoS       DoS-TCP_Flood/DoS-TCP_Flood7.pcap.csv                          5,218  HGB_B 0.5774 (nhầm: DDoS 42.2%)  cw_sqrt 0.9013 (nhầm: DDoS 9.9%)
+  DoS       DoS-UDP_Flood/DoS-UDP_Flood10.pcap.csv                         7,439  HGB_B 0.1735 (nhầm: DDoS 82.6%)  cw_sqrt 0.4182 (nhầm: DDoS 58.2%)
+  DoS       DoS-UDP_Flood/DoS-UDP_Flood11.pcap.csv                         8,615  HGB_B 0.2179 (nhầm: DDoS 78.0%)  cw_sqrt 0.4891 (nhầm: DDoS 50.6%)
+  DoS       DoS-UDP_Flood/DoS-UDP_Flood12.pcap.csv                         7,157  HGB_B 0.1221 (nhầm: DDoS 87.7%)  cw_sqrt 0.3457 (nhầm: DDoS 65.2%)
+  DoS       DoS-UDP_Flood/DoS-UDP_Flood14.pcap.csv                         6,401  HGB_B 0.0898 (nhầm: DDoS 90.9%)  cw_sqrt 0.2489 (nhầm: DDoS 74.9%)
+  Mirai     15 file; recall nhỏ nhất / Q1 / trung vị / Q3 / lớn nhất:
+      HGB_B   0.9373 / 0.9915 / 0.9934 / 0.9977 / 0.9994
+      cw_sqrt 0.9367 / 0.9913 / 0.9942 / 0.9979 / 0.9994
+  Recon     Recon-HostDiscovery/Recon-HostDiscovery.pcap.csv               9,761  HGB_B 0.8921 (nhầm: Benign 8.6%)  cw_sqrt 0.8779 (nhầm: Benign 8.9%)
+  Recon     Recon-OSScan/Recon-OSScan.pcap.csv                             7,017  HGB_B 0.6745 (nhầm: Benign 29.7%)  cw_sqrt 0.6741 (nhầm: Benign 29.3%)
+  Recon     Recon-PingSweep/Recon-PingSweep.pcap.csv                         154  HGB_B 0.6299 (nhầm: Benign 26.6%)  cw_sqrt 0.6039 (nhầm: Benign 27.3%)
+  Recon     Recon-PortScan/Recon-PortScan.pcap.csv                         5,920  HGB_B 0.8022 (nhầm: Benign 16.5%)  cw_sqrt 0.7963 (nhầm: Benign 16.7%)
+  Recon     VulnerabilityScan/VulnerabilityScan.pcap.csv                  27,148  HGB_B 0.8674 (nhầm: Benign 11.3%)  cw_sqrt 0.8592 (nhầm: Benign 10.8%)
+  Spoofing  DNS_Spoofing/DNS_Spoofing.pcap.csv                            19,170  HGB_B 0.8526 (nhầm: Recon 8.7%)  cw_sqrt 0.8599 (nhầm: Recon 7.7%)
+  Spoofing  MITM-ArpSpoofing/MITM-ArpSpoofing.pcap.csv                    25,055  HGB_B 0.9183 (nhầm: Recon 4.2%)  cw_sqrt 0.9146 (nhầm: Recon 4.0%)
+  Spoofing  MITM-ArpSpoofing/MITM-ArpSpoofing1.pcap.csv                    5,775  HGB_B 0.6448 (nhầm: Benign 30.4%)  cw_sqrt 0.6500 (nhầm: Benign 29.9%)
+  Web       Backdoor_Malware/Backdoor_Malware.pcap.csv                     2,858  HGB_B 0.0700 (nhầm: Recon 62.8%)  cw_sqrt 0.1987 (nhầm: Recon 53.6%)
+  Web       BrowserHijacking/BrowserHijacking.pcap.csv                     5,147  HGB_B 0.1830 (nhầm: Recon 51.1%)  cw_sqrt 0.3060 (nhầm: Recon 41.2%)
+  Web       CommandInjection/CommandInjection.pcap.csv                     4,845  HGB_B 0.2491 (nhầm: Recon 47.2%)  cw_sqrt 0.3577 (nhầm: Recon 39.3%)
+  Web       SqlInjection/SqlInjection.pcap.csv                             4,730  HGB_B 0.0471 (nhầm: Recon 81.1%)  cw_sqrt 0.0611 (nhầm: Recon 79.8%)
+  Web       Uploading_Attack/Uploading_Attack.pcap.csv                     1,127  HGB_B 0.0532 (nhầm: Recon 64.2%)  cw_sqrt 0.2005 (nhầm: Recon 52.6%)
+  Web       XSS/XSS.pcap.csv                                               3,443  HGB_B 0.0569 (nhầm: Recon 60.2%)  cw_sqrt 0.2039 (nhầm: Recon 49.8%)
+
+GHI CHÚ KHI ĐỌC KẾT QUẢ
+- Test chỉ được chấm một lần. Khoảng tin cậy theo dòng coi các dòng độc lập; dòng cùng file không độc lập, nên với lớp ít file khoảng đó hẹp hơn thực tế.
+- Lớp tách theo file: Benign (1 file), DDoS (35 file), DoS (8 file), Mirai (15 file). Các lớp này lấy từ file KHÔNG dùng để huấn luyện.
+- Lớp tách theo dòng: BruteForce (1 file), Recon (5 file), Spoofing (3 file), Web (6 file). Các lớp này lấy từ CÙNG file với train (khác dòng), nên không chứng tỏ khái quát sang file mới.
+- Số có trọng số phụ thuộc cách lấy mẫu test; số không trọng số phản ánh test gần cân bằng giữa các lớp.
+- Mô hình và cấu hình từng được phát triển khi đã thấy val và hai lần chấm test cũ (thăm dò).

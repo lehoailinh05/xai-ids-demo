@@ -1,0 +1,419 @@
+{
+ "khop_keep_mask": true,
+ "dinh_nghia_dung": "A",
+ "mota": "mau thuan = cung vector khac LOP (category)",
+ "kiem_tra": {
+  "A_keep_first": {
+   "khop": true,
+   "so_dong_khac": 0
+  },
+  "A_keep_last": {
+   "khop": false,
+   "so_dong_khac": 2846700
+  },
+  "B_keep_first": {
+   "khop": false,
+   "so_dong_khac": 81556
+  },
+  "B_keep_last": {
+   "khop": false,
+   "so_dong_khac": 2765144
+  }
+ },
+ "tong": {
+  "dong_goc": 46776697,
+  "so_vector_bam": 21056244,
+  "vector_mau_thuan": 461372,
+  "dong_trung_bo": 12374104,
+  "dong_mau_thuan_bo": 13807721,
+  "dong_giu_lai": 20594872
+ },
+ "bang_lop": [
+  {
+   "lop": "Benign",
+   "dong goc": 1098191,
+   "giu (keep_mask.npy)": 1093034,
+   "giu (tinh lai)": 1093034,
+   "bo vi trung": 2324,
+   "bo vi mau thuan": 2833,
+   "% giu": 99.53040955535057,
+   "% bo vi trung": 0.21162074721064003,
+   "% bo vi mau thuan": 0.25796969743878795
+  },
+  {
+   "lop": "BruteForce",
+   "dong goc": 13064,
+   "giu (keep_mask.npy)": 13044,
+   "giu (tinh lai)": 13044,
+   "bo vi trung": 0,
+   "bo vi mau thuan": 20,
+   "% giu": 99.84690753214942,
+   "% bo vi trung": 0.0,
+   "% bo vi mau thuan": 0.15309246785058175
+  },
+  {
+   "lop": "DDoS",
+   "dong goc": 33984450,
+   "giu (keep_mask.npy)": 12135975,
+   "giu (tinh lai)": 12135975,
+   "bo vi trung": 11817871,
+   "bo vi mau thuan": 10030604,
+   "% giu": 35.71037636330733,
+   "% bo vi trung": 34.77434826810497,
+   "% bo vi mau thuan": 29.51527536858769
+  },
+  {
+   "lop": "DoS",
+   "dong goc": 7845117,
+   "giu (keep_mask.npy)": 3732157,
+   "giu (tinh lai)": 3732157,
+   "bo vi trung": 364711,
+   "bo vi mau thuan": 3748249,
+   "% giu": 47.57299349391475,
+   "% bo vi trung": 4.6488917883570124,
+   "% bo vi mau thuan": 47.778114717728236
+  },
+  {
+   "lop": "Mirai",
+   "dong goc": 2634054,
+   "giu (keep_mask.npy)": 2460059,
+   "giu (tinh lai)": 2460059,
+   "bo vi trung": 173995,
+   "bo vi mau thuan": 0,
+   "% giu": 93.394402696376,
+   "% bo vi trung": 6.605597303623996,
+   "% bo vi mau thuan": 0.0
+  },
+  {
+   "lop": "Recon",
+   "dong goc": 690534,
+   "giu (keep_mask.npy)": 682318,
+   "giu (tinh lai)": 682318,
+   "bo vi trung": 5578,
+   "bo vi mau thuan": 2638,
+   "% giu": 98.81019616702436,
+   "% bo vi trung": 0.8077806451239186,
+   "% bo vi mau thuan": 0.38202318785172057
+  },
+  {
+   "lop": "Spoofing",
+   "dong goc": 486458,
+   "giu (keep_mask.npy)": 453673,
+   "giu (tinh lai)": 453673,
+   "bo vi trung": 9600,
+   "bo vi mau thuan": 23185,
+   "% giu": 93.26046647398131,
+   "% bo vi trung": 1.973448889729432,
+   "% bo vi mau thuan": 4.766084636289258
+  },
+  {
+   "lop": "Web",
+   "dong goc": 24829,
+   "giu (keep_mask.npy)": 24612,
+   "giu (tinh lai)": 24612,
+   "bo vi trung": 25,
+   "bo vi mau thuan": 192,
+   "% giu": 99.12602199041443,
+   "% bo vi trung": 0.10068871078174715,
+   "% bo vi mau thuan": 0.7732892988038181
+  },
+  {
+   "lop": "TONG",
+   "dong goc": 46776697,
+   "giu (keep_mask.npy)": 20594872,
+   "giu (tinh lai)": 20594872,
+   "bo vi trung": 12374104,
+   "bo vi mau thuan": 13807721,
+   "% giu": 44.02805952716157,
+   "% bo vi trung": 26.45356511598072,
+   "% bo vi mau thuan": 29.51837535685771
+  }
+ ],
+ "tap_lop_mau_thuan": [
+  {
+   "tap lop": "DDoS+DoS",
+   "so vector": 460127,
+   "so dong": 13778853,
+   "Benign": 0,
+   "BruteForce": 0,
+   "DDoS": 10030604,
+   "DoS": 3748249,
+   "Mirai": 0,
+   "Recon": 0,
+   "Spoofing": 0,
+   "Web": 0
+  },
+  {
+   "tap lop": "Benign+Recon+Spoofing+Web",
+   "so vector": 54,
+   "so dong": 8828,
+   "Benign": 768,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 527,
+   "Spoofing": 7424,
+   "Web": 109
+  },
+  {
+   "tap lop": "Benign+Recon+Spoofing",
+   "so vector": 171,
+   "so dong": 7916,
+   "Benign": 616,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 864,
+   "Spoofing": 6436,
+   "Web": 0
+  },
+  {
+   "tap lop": "Benign+Spoofing",
+   "so vector": 468,
+   "so dong": 5486,
+   "Benign": 669,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 0,
+   "Spoofing": 4817,
+   "Web": 0
+  },
+  {
+   "tap lop": "Benign+BruteForce+Recon+Spoofing+Web",
+   "so vector": 9,
+   "so dong": 3544,
+   "Benign": 485,
+   "BruteForce": 11,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 202,
+   "Spoofing": 2816,
+   "Web": 30
+  },
+  {
+   "tap lop": "Recon+Spoofing",
+   "so vector": 304,
+   "so dong": 1850,
+   "Benign": 0,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 692,
+   "Spoofing": 1158,
+   "Web": 0
+  },
+  {
+   "tap lop": "Benign+Recon",
+   "so vector": 180,
+   "so dong": 547,
+   "Benign": 254,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 293,
+   "Spoofing": 0,
+   "Web": 0
+  },
+  {
+   "tap lop": "Benign+Spoofing+Web",
+   "so vector": 9,
+   "so dong": 282,
+   "Benign": 15,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 0,
+   "Spoofing": 257,
+   "Web": 10
+  },
+  {
+   "tap lop": "Recon+Spoofing+Web",
+   "so vector": 10,
+   "so dong": 237,
+   "Benign": 0,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 20,
+   "Spoofing": 207,
+   "Web": 10
+  },
+  {
+   "tap lop": "Spoofing+Web",
+   "so vector": 17,
+   "so dong": 79,
+   "Benign": 0,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 0,
+   "Spoofing": 62,
+   "Web": 17
+  },
+  {
+   "tap lop": "Benign+BruteForce+Recon+Spoofing",
+   "so vector": 1,
+   "so dong": 22,
+   "Benign": 1,
+   "BruteForce": 1,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 18,
+   "Spoofing": 2,
+   "Web": 0
+  },
+  {
+   "tap lop": "Benign+Web",
+   "so vector": 8,
+   "so dong": 20,
+   "Benign": 12,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 0,
+   "Spoofing": 0,
+   "Web": 8
+  },
+  {
+   "tap lop": "BruteForce+Recon",
+   "so vector": 2,
+   "so dong": 17,
+   "Benign": 0,
+   "BruteForce": 2,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 15,
+   "Spoofing": 0,
+   "Web": 0
+  },
+  {
+   "tap lop": "Recon+Web",
+   "so vector": 6,
+   "so dong": 14,
+   "Benign": 0,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 7,
+   "Spoofing": 0,
+   "Web": 7
+  },
+  {
+   "tap lop": "Benign+BruteForce",
+   "so vector": 4,
+   "so dong": 11,
+   "Benign": 7,
+   "BruteForce": 4,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 0,
+   "Spoofing": 0,
+   "Web": 0
+  },
+  {
+   "tap lop": "Benign+BruteForce+Spoofing+Web",
+   "so vector": 1,
+   "so dong": 11,
+   "Benign": 4,
+   "BruteForce": 1,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 0,
+   "Spoofing": 5,
+   "Web": 1
+  },
+  {
+   "tap lop": "Benign+BruteForce+Spoofing",
+   "so vector": 1,
+   "so dong": 4,
+   "Benign": 2,
+   "BruteForce": 1,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 0,
+   "Spoofing": 1,
+   "Web": 0
+  }
+ ],
+ "chi_khac_nhan_chi_tiet": [
+  {
+   "lop": "Benign",
+   "so vector": 0,
+   "so dong": 0,
+   "% dong goc cua lop": 0.0
+  },
+  {
+   "lop": "BruteForce",
+   "so vector": 0,
+   "so dong": 0,
+   "% dong goc cua lop": 0.0
+  },
+  {
+   "lop": "DDoS",
+   "so vector": 80085,
+   "so dong": 506545,
+   "% dong goc cua lop": 1.490519928967513
+  },
+  {
+   "lop": "DoS",
+   "so vector": 26,
+   "so dong": 62,
+   "% dong goc cua lop": 0.0007903005143199267
+  },
+  {
+   "lop": "Mirai",
+   "so vector": 0,
+   "so dong": 0,
+   "% dong goc cua lop": 0.0
+  },
+  {
+   "lop": "Recon",
+   "so vector": 1280,
+   "so dong": 5618,
+   "% dong goc cua lop": 0.813573263590207
+  },
+  {
+   "lop": "Spoofing",
+   "so vector": 165,
+   "so dong": 1089,
+   "% dong goc cua lop": 0.22386310842868243
+  },
+  {
+   "lop": "Web",
+   "so vector": 0,
+   "so dong": 0,
+   "% dong goc cua lop": 0.0
+  }
+ ],
+ "tim_trong_data_report": {
+  "dong_trung_bo": [
+   "/cleaning/duplicates_removed"
+  ],
+  "dong_mau_thuan_bo": [
+   "/cleaning/conflict_rows_removed"
+  ],
+  "vector_mau_thuan": [
+   "/cleaning/conflict_vectors"
+  ],
+  "dong_giu_lai": [
+   "/cleaning/rows_after_cleaning"
+  ]
+ }
+}

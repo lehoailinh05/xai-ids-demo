@@ -1,0 +1,98 @@
+{
+ "features": [
+  "mean_packet_size",
+  "max_packet_size",
+  "inter_arrival_time",
+  "time_to_live",
+  "min_packet_size",
+  "ack_flag_number",
+  "header_length",
+  "std_packet_size",
+  "https",
+  "protocol_type",
+  "psh_flag_number",
+  "tcp",
+  "ssh",
+  "udp",
+  "syn_flag_number",
+  "http",
+  "rst_flag_number",
+  "fin_flag_number"
+ ],
+ "rows": {
+  "train": 1436309,
+  "val": 307780,
+  "test": 307781
+ },
+ "class_counts": {
+  "train": {
+   "DDoS": 846810,
+   "DoS": 258672,
+   "Mirai": 172161,
+   "Benign": 76512,
+   "Recon": 47762,
+   "Spoofing": 31756,
+   "Web": 1723,
+   "BruteForce": 913
+  },
+  "val": {
+   "DDoS": 181459,
+   "DoS": 55429,
+   "Mirai": 36892,
+   "Benign": 16395,
+   "Recon": 10235,
+   "Spoofing": 6805,
+   "Web": 369,
+   "BruteForce": 196
+  },
+  "test": {
+   "DDoS": 181460,
+   "DoS": 55430,
+   "Mirai": 36892,
+   "Benign": 16396,
+   "Recon": 10234,
+   "Spoofing": 6805,
+   "Web": 369,
+   "BruteForce": 195
+  },
+  "tong": {
+   "DDoS": 1209729,
+   "DoS": 369531,
+   "Mirai": 245945,
+   "Benign": 109303,
+   "Recon": 68231,
+   "Spoofing": 45366,
+   "Web": 2461,
+   "BruteForce": 1304
+  }
+ },
+ "dup_within_train": 180981,
+ "dup_within_val": 15503,
+ "dup_within_test": 15597,
+ "overlap_train_val": 56457,
+ "overlap_train_test": 56426,
+ "overlap_val_test": 27083,
+ "label_conflict_train": 16911,
+ "label_conflict_val": 2071,
+ "label_conflict_test": 2005,
+ "single_feature_macro_f1_val": {
+  "mean_packet_size": 0.3042016175005042,
+  "min_packet_size": 0.29826745668321103,
+  "max_packet_size": 0.28739089221707664,
+  "std_packet_size": 0.21973782228459296,
+  "https": 0.21488296768971094,
+  "time_to_live": 0.21323037948498544,
+  "inter_arrival_time": 0.20859079010701237,
+  "header_length": 0.20815821917205746,
+  "protocol_type": 0.1978828838210243,
+  "psh_flag_number": 0.16500833406660997,
+  "syn_flag_number": 0.16344975727863192,
+  "tcp": 0.15572772626405232,
+  "udp": 0.15240445584876103,
+  "http": 0.14643031061358103,
+  "fin_flag_number": 0.13814791377345154,
+  "ack_flag_number": 0.12910462862412636,
+  "ssh": 0.12563456394769368,
+  "rst_flag_number": 0.09272513025331178
+ }
+}

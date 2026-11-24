@@ -1,0 +1,52 @@
+{
+ "HGB_B": {
+  "macro_f1": 0.7039658697338285,
+  "acc": 0.8636786015985444,
+  "far": 0.11655992680695335,
+  "det": 0.9889047136949397,
+  "per_class_f1": {
+   "Benign": 0.8492,
+   "BruteForce": 0.3906,
+   "DDoS": 0.905,
+   "DoS": 0.6213,
+   "Mirai": 0.9979,
+   "Recon": 0.7612,
+   "Spoofing": 0.8984,
+   "Web": 0.2081
+  },
+  "batch_rows_per_s": 22505.250926638684,
+  "lat_ms": {
+   "median": 67.24675000077696,
+   "p95": 85.86819999991349,
+   "p99": 98.27098400011891
+  },
+  "size_mb": 34.130456
+ },
+ "MLP": {
+  "macro_f1": 0.6612821655012187,
+  "acc": 0.8472155435700826,
+  "far": 0.13394327538883807,
+  "det": 0.9860219297493008,
+  "per_class_f1": {
+   "Benign": 0.8192,
+   "BruteForce": 0.3374,
+   "DDoS": 0.8968,
+   "DoS": 0.5474,
+   "Mirai": 0.997,
+   "Recon": 0.733,
+   "Spoofing": 0.8268,
+   "Web": 0.1327
+  },
+  "batch_rows_per_s": 1263362.009165645,
+  "lat_ms": {
+   "median": 0.1627000001462875,
+   "p95": 0.23152499843490656,
+   "p99": 0.3654359992833633
+  },
+  "size_mb": 0.144985,
+  "epochs": 40,
+  "train_seconds": 380.18081619999975,
+  "balanced": false
+ },
+ "note": "Tat ca tren tap validation. Toc do do tren may nay, mot dong moi lan goi predict_proba."
+}

@@ -1,0 +1,32 @@
+{
+ "split": "val",
+ "seen_share": 0.18343297160309313,
+ "table": {
+  "n": {
+   "tat ca": 307780,
+   "da thay trong train": 56457,
+   "chua thay trong train": 251323
+  },
+  "macro_f1": {
+   "tat ca": 0.7039658697338285,
+   "da thay trong train": 0.653762694770923,
+   "chua thay trong train": 0.7064931429931606
+  },
+  "acc": {
+   "tat ca": 0.8636786015985444,
+   "da thay trong train": 0.8918823175159856,
+   "chua thay trong train": 0.8573429411554055
+  },
+  "far": {
+   "tat ca": 0.11655992680695335,
+   "da thay trong train": 0.08928571428571429,
+   "chua thay trong train": 0.11665340596119714
+  },
+  "det": {
+   "tat ca": 0.9889047136949397,
+   "da thay trong train": 0.9997517774507544,
+   "chua thay trong train": 0.986301194974977
+  }
+ },
+ "ceiling": 0.9835902869635667
+}

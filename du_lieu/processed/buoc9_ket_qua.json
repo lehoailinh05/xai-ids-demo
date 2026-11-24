@@ -1,0 +1,165 @@
+{
+ "tong": {
+  "so_file": 309,
+  "file_trong_train": 309,
+  "file_trong_val": 309,
+  "file_trong_ca_hai": 309,
+  "val_co_file_trong_train_pct": 100.0,
+  "val_co_file_cung_lop_trong_train_pct": 100.0,
+  "vi_du_ten": [
+   "Backdoor_Malware/Backdoor_Malware.pcap.csv",
+   "Benign_Final/BenignTraffic.pcap.csv",
+   "Benign_Final/BenignTraffic1.pcap.csv",
+   "Benign_Final/BenignTraffic2.pcap.csv"
+  ],
+  "so_lop_trong_mot_file": {
+   "1": 309
+  },
+  "file_mot_lop_tu_90pct": 309,
+  "file_mot_lop_tu_99pct": 309
+ },
+ "bang_lop": [
+  {
+   "lop": "Benign",
+   "n val": 16395,
+   "so file chua lop (train+val)": 4,
+   "file lon nhat chiem %": 33.09976643309977,
+   "3 file lon nhat chiem %": 88.14298169136879,
+   "val: file co trong train %": 100.0,
+   "val: file co dong cung lop trong train %": 100.0
+  },
+  {
+   "lop": "BruteForce",
+   "n val": 196,
+   "so file chua lop (train+val)": 1,
+   "file lon nhat chiem %": 100.0,
+   "3 file lon nhat chiem %": 100.0,
+   "val: file co trong train %": 100.0,
+   "val: file co dong cung lop trong train %": 100.0
+  },
+  {
+   "lop": "DDoS",
+   "n val": 181459,
+   "so file chua lop (train+val)": 176,
+   "file lon nhat chiem %": 1.5432732096367778,
+   "3 file lon nhat chiem %": 3.8501598317171872,
+   "val: file co trong train %": 100.0,
+   "val: file co dong cung lop trong train %": 100.0
+  },
+  {
+   "lop": "DoS",
+   "n val": 55429,
+   "so file chua lop (train+val)": 38,
+   "file lon nhat chiem %": 5.464802722691109,
+   "3 file lon nhat chiem %": 13.072546728600038,
+   "val: file co trong train %": 100.0,
+   "val: file co dong cung lop trong train %": 100.0
+  },
+  {
+   "lop": "Mirai",
+   "n val": 36892,
+   "so file chua lop (train+val)": 76,
+   "file lon nhat chiem %": 1.5020114516414498,
+   "3 file lon nhat chiem %": 4.389317541484695,
+   "val: file co trong train %": 100.0,
+   "val: file co dong cung lop trong train %": 100.0
+  },
+  {
+   "lop": "Recon",
+   "n val": 10235,
+   "so file chua lop (train+val)": 5,
+   "file lon nhat chiem %": 54.27177267789713,
+   "3 file lon nhat chiem %": 87.96144628170423,
+   "val: file co trong train %": 100.0,
+   "val: file co dong cung lop trong train %": 100.0
+  },
+  {
+   "lop": "Spoofing",
+   "n val": 6805,
+   "so file chua lop (train+val)": 3,
+   "file lon nhat chiem %": 50.242472964912736,
+   "3 file lon nhat chiem %": 100.0,
+   "val: file co trong train %": 100.0,
+   "val: file co dong cung lop trong train %": 100.0
+  },
+  {
+   "lop": "Web",
+   "n val": 369,
+   "so file chua lop (train+val)": 6,
+   "file lon nhat chiem %": 23.183556405353727,
+   "3 file lon nhat chiem %": 65.39196940726578,
+   "val: file co trong train %": 100.0,
+   "val: file co dong cung lop trong train %": 100.0
+  }
+ ],
+ "ban_trung_cung_file": [
+  {
+   "lop": "Benign",
+   "so dong val co ban trung": 56,
+   "co it nhat 1 ban trung cung file %": 21.428571428571427,
+   "ty le ban trung cung file (TB) %": 20.535714285714285,
+   "ky vong neu ngau nhien cung lop %": 29.03498797574237
+  },
+  {
+   "lop": "DDoS",
+   "so dong val co ban trung": 43755,
+   "co it nhat 1 ban trung cung file %": 17.943092218032223,
+   "ty le ban trung cung file (TB) %": 7.24399302402807,
+   "ky vong neu ngau nhien cung lop %": 0.7289386767399871
+  },
+  {
+   "lop": "DoS",
+   "so dong val co ban trung": 6838,
+   "co it nhat 1 ban trung cung file %": 14.068441064638785,
+   "ty le ban trung cung file (TB) %": 6.619824303045661,
+   "ky vong neu ngau nhien cung lop %": 2.8478995706610295
+  },
+  {
+   "lop": "Mirai",
+   "so dong val co ban trung": 5741,
+   "co it nhat 1 ban trung cung file %": 5.9919874586309,
+   "ty le ban trung cung file (TB) %": 4.460798544581857,
+   "ky vong neu ngau nhien cung lop %": 1.327093333452964
+  },
+  {
+   "lop": "Recon",
+   "so dong val co ban trung": 19,
+   "co it nhat 1 ban trung cung file %": 47.368421052631575,
+   "ty le ban trung cung file (TB) %": 47.368421052631575,
+   "ky vong neu ngau nhien cung lop %": 34.73373459191298
+  },
+  {
+   "lop": "Spoofing",
+   "so dong val co ban trung": 47,
+   "co it nhat 1 ban trung cung file %": 70.2127659574468,
+   "ty le ban trung cung file (TB) %": 66.66666666666666,
+   "ky vong neu ngau nhien cung lop %": 36.53777607448283
+  },
+  {
+   "lop": "Web",
+   "so dong val co ban trung": 1,
+   "co it nhat 1 ban trung cung file %": 100.0,
+   "ty le ban trung cung file (TB) %": 100.0,
+   "ky vong neu ngau nhien cung lop %": 23.79570516540917
+  }
+ ],
+ "doi_chieu_data_report": {
+  "rows_before": [
+   2059481,
+   2059481
+  ],
+  "conflict_rows_removed": [
+   3103,
+   3103
+  ],
+  "duplicates_removed": [
+   4508,
+   4508
+  ]
+ },
+ "doi_chieu_audit": {
+  "audit_report": 56457,
+  "tinh lai": 56457
+ },
+ "tai_tao_khop": true
+}

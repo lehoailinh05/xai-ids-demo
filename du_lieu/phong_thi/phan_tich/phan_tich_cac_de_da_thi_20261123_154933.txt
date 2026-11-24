@@ -1,0 +1,53 @@
+PHÂN TÍCH THEO TỆP NGUỒN - kho D:\doan\phong_thi\that - 2026-11-23 15:49:33
+Dùng 10 lần được tính (200,000 dòng); bỏ lần 6, 9. Chỉ mở 12 đề đã bốc. Bootstrap theo tệp: 5000 lần, hạt giống 20261120.
+
+1. Recall theo lớp: khoảng theo dòng (Wilson) và khoảng theo tệp (bootstrap lấy lại tệp)
+lớp     số tệp     dòng  recall     95% theo dòng      95% theo tệp  cả 12 lần
+Benign       1   50,000  0.6199  [0.6157; 0.6242] 1 tệp, không tính     0.6197
+DDoS        18   50,000  0.9465  [0.9445; 0.9484]  [0.8943; 0.9896]     0.9460
+DoS          4   50,000  0.4565  [0.4521; 0.4608]  [0.2025; 0.6887]     0.4555
+Mirai        8   50,000  0.9961  [0.9955; 0.9966]  [0.9936; 0.9983]     0.9960
+DoS bị đoán thành DDoS: 0.5434, 95% theo tệp [0.3112; 0.7974]
+
+2. Từng tệp nguồn (các lần được tính)
+lớp        dòng tỉ trọng  recall  nhầm nhiều nhất  tỉ lệ  tệp
+Benign   50,000   100.0%  0.6199            Recon  34.7%  Benign_Final/BenignTraffic.pcap.csv
+DDoS      3,447     6.9%  0.6896              DoS  31.0%  DDoS-TCP_Flood/DDoS-TCP_Flood1.pcap.csv
+DDoS      3,936     7.9%  0.8097              DoS  19.0%  DDoS-TCP_Flood/DDoS-TCP_Flood9.pcap.csv
+DDoS      3,510     7.0%  0.8359              DoS  16.4%  DDoS-TCP_Flood/DDoS-TCP_Flood4.pcap.csv
+DDoS      4,249     8.5%  0.9553              DoS   4.5%  DDoS-SYN_Flood/DDoS-SYN_Flood3.pcap.csv
+DDoS      6,286    12.6%  0.9919              DoS   0.8%  DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood2.pcap.csv
+DDoS        415     0.8%  0.9952              DoS   0.5%  DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation12.pcap.csv
+DDoS        788     1.6%  0.9962              DoS   0.4%  DDoS-UDP_Flood/DDoS-UDP_Flood20.pcap.csv
+DDoS      4,267     8.5%  0.9977              DoS   0.2%  DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood.pcap.csv
+DDoS      4,366     8.7%  0.9977              DoS   0.1%  DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood12.pcap.csv
+DDoS      4,607     9.2%  0.9985              DoS   0.1%  DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood11.pcap.csv
+DDoS        932     1.9%  0.9989              DoS   0.1%  DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation2.pcap.csv
+DDoS        947     1.9%  0.9989              DoS   0.1%  DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation6.pcap.csv
+DDoS        976     2.0%  0.9990              DoS   0.1%  DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation7.pcap.csv
+DDoS        982     2.0%  0.9990              DoS   0.1%  DDoS-ICMP_Fragmentation/DDoS-ICMP_Fragmentation1.pcap.csv
+DDoS        998     2.0%  0.9990           Benign   0.1%  DDoS-ACK_Fragmentation/DDoS-ACK_Fragmentation3.pcap.csv
+DDoS      2,407     4.8%  0.9996              DoS   0.0%  DDoS-ICMP_Flood/DDoS-ICMP_Flood23.pcap.csv
+DDoS      4,316     8.6%  0.9998            Mirai   0.0%  DDoS-PSHACK_FLOOD/DDoS-PSHACK_Flood3.pcap.csv
+DDoS      2,571     5.1%  1.0000                -   0.0%  DDoS-ICMP_Flood/DDoS-ICMP_Flood18.pcap.csv
+DoS      11,297    22.6%  0.1507             DDoS  84.9%  DoS-UDP_Flood/DoS-UDP_Flood13.pcap.csv
+DoS       7,789    15.6%  0.2777             DDoS  72.2%  DoS-UDP_Flood/DoS-UDP_Flood8.pcap.csv
+DoS      11,414    22.8%  0.3822             DDoS  61.8%  DoS-SYN_Flood/DoS-SYN_Flood5.pcap.csv
+DoS      19,500    39.0%  0.7485             DDoS  25.1%  DoS-SYN_Flood/DoS-SYN_Flood.pcap.csv
+Mirai     5,730    11.5%  0.9909             DDoS   0.7%  Mirai-udpplain/Mirai-udpplain5.pcap.csv
+Mirai     6,579    13.2%  0.9921             DDoS   0.7%  Mirai-greip_flood/Mirai-greip_flood4.pcap.csv
+Mirai     6,422    12.8%  0.9925             DDoS   0.5%  Mirai-greeth_flood/Mirai-greeth_flood1.pcap.csv
+Mirai     6,050    12.1%  0.9965             DDoS   0.3%  Mirai-greeth_flood/Mirai-greeth_flood18.pcap.csv
+Mirai     6,304    12.6%  0.9978         Spoofing   0.1%  Mirai-greip_flood/Mirai-greip_flood3.pcap.csv
+Mirai     6,226    12.5%  0.9995              DoS   0.0%  Mirai-udpplain/Mirai-udpplain20.pcap.csv
+Mirai     6,337    12.7%  0.9995             DDoS   0.0%  Mirai-greip_flood/Mirai-greip_flood14.pcap.csv
+Mirai     6,352    12.7%  0.9995             DDoS   0.0%  Mirai-udpplain/Mirai-udpplain19.pcap.csv
+
+3. Dòng đã thấy (vector 18 đặc trưng trùng một dòng trong train) và chưa thấy
+lớp       đã thấy  recall  chưa thấy  recall
+Benign        101  0.6634     49,899  0.6199
+DDoS        8,172  0.9606     41,828  0.9437
+DoS         3,740  0.0115     46,260  0.4925
+Mirai       5,794  1.0000     44,206  0.9956
+
+Ghi chú: 20 đề trộn từ cùng các tệp nguồn, nên đơn vị độc lập là TỆP chứ không phải lần thi. Lớp có ít tệp thì khoảng theo tệp chỉ là ước lượng thô: với 4 tệp DoS, khoảng này chưa đủ để kết luận cho tệp DoS nói chung.

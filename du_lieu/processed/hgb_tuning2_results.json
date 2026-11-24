@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "config": "A: lr=0.05, 63 lá, dừng sớm",
+      "macro_f1": 0.676812099289161,
+      "false_alarm_rate": 0.12143946325099116,
+      "detection_rate": 0.987960945141308,
+      "size_mb": 8.1,
+      "n_iter": 147,
+      "web_f1": 0.15789473684210525,
+      "brute_f1": 0.2683544303797468,
+      "dos_f1": 0.6035600436447658,
+      "single_row_ms_median_1thread": 5.656600000065737,
+      "fit_seconds": 76
+    },
+    {
+      "config": "B: lr=0.05, 63 lá, l2=1.0, dừng sớm",
+      "macro_f1": 0.7039658697338285,
+      "false_alarm_rate": 0.11655992680695335,
+      "detection_rate": 0.9889047136949397,
+      "size_mb": 32.55,
+      "n_iter": 592,
+      "web_f1": 0.2081447963800905,
+      "brute_f1": 0.390625,
+      "dos_f1": 0.6212697776887642,
+      "single_row_ms_median_1thread": 21.4694999999665,
+      "fit_seconds": 263
+    },
+    {
+      "config": "C: lr=0.05, 31 lá, dừng sớm",
+      "macro_f1": 0.6764226303054116,
+      "false_alarm_rate": 0.1249161329673681,
+      "detection_rate": 0.9876932580606415,
+      "size_mb": 2.59,
+      "n_iter": 93,
+      "web_f1": 0.15966386554621848,
+      "brute_f1": 0.3059490084985836,
+      "dos_f1": 0.583127064955457,
+      "single_row_ms_median_1thread": 3.522950000160563,
+      "fit_seconds": 43
+    },
+    {
+      "config": "D: lr=0.03, 63 lá, dừng sớm",
+      "macro_f1": 0.6933742735999091,
+      "false_alarm_rate": 0.11698688624580665,
+      "detection_rate": 0.9888944180379909,
+      "size_mb": 43.98,
+      "n_iter": 800,
+      "web_f1": 0.1885245901639344,
+      "brute_f1": 0.33098591549295775,
+      "dos_f1": 0.6183931566234561,
+      "single_row_ms_median_1thread": 29.534199999943667,
+      "fit_seconds": 344
+    },
+    {
+      "config": "E: lr=0.05, 63 lá, min_samples_leaf=100",
+      "macro_f1": 0.687640557166942,
+      "false_alarm_rate": 0.1195486428789265,
+      "detection_rate": 0.9887845976972047,
+      "size_mb": 14.69,
+      "n_iter": 267,
+      "web_f1": 0.18683651804670912,
+      "brute_f1": 0.30303030303030304,
+      "dos_f1": 0.6133049946865037,
+      "single_row_ms_median_1thread": 11.941600000000108,
+      "fit_seconds": 128
+    }
+  ],
+  "best_macro_f1_config": "B: lr=0.05, 63 lá, l2=1.0, dừng sớm"
+}
