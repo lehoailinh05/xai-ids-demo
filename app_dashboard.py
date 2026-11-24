@@ -4,6 +4,12 @@ _G = _os.path.dirname(_os.path.abspath(__file__))
 for _k, _v in (("XAIIDS_DIR", "processed"), ("XAIIDS_TEST", "test_moi"), ("XAIIDS_LOCK", "tach_file"),
                ("XAIIDS_PHONG_THI", "phong_thi")):
     _os.environ.setdefault(_k, _os.path.join(_G, "du_lieu", _v))
+if _os.name != "nt":  # (gom_demo_len_web) máy chủ web chạy giờ UTC: đặt giờ Việt Nam cho đồng hồ và nhật ký của demo
+    import time as _time
+    if _time.localtime().tm_gmtoff != 7 * 3600:
+        _os.environ["TZ"] = ("Asia/Ho_Chi_Minh" if _os.path.exists("/usr/share/zoneinfo/Asia/Ho_Chi_Minh")
+                             else "ICT-7")
+        _time.tzset()
 
 import ui_common as ui
 

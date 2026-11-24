@@ -94,6 +94,8 @@ Trong terminal VS Code có `(venv_thu)`:
 Màn hình phải có "Gom vào kho Git trống D:\doan\demo_web" và **XONG**. Script:
 - chép 12 đề đã thi; **không** đọc, **không** chép 8 đề còn niêm phong và thư mục `bi_mat`;
 - vá vài đường dẫn kiểu Windows để chạy được trên máy Linux của Streamlit;
+- đặt giờ Việt Nam cho đồng hồ và nhật ký của demo khi chạy trên máy chủ (máy chủ dùng giờ UTC);
+- bản web không ghi chữ "Nhóm 01" (demo trên máy giữ nguyên); không chép các thư mục sao lưu cũ `sao_luu_*`;
 - viết `requirements.txt` lấy **đúng phiên bản** các gói đang cài trong venv_thu (cả streamlit, starlette, uvicorn);
 - tạo `.gitattributes` để Git giữ nguyên từng byte (không đổi xuống dòng CRLF thành LF). Thiếu tệp này thì mã băm
   của các tệp ghi trên Windows (giấy chứng nhận, `tong_hop.csv` đợt 19/11...) trên web sẽ lệch với máy nhóm.

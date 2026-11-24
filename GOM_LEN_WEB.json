@@ -1,7 +1,7 @@
 {
- "luc": "2026-11-24T15:47:30",
+ "luc": "2026-11-24T22:48:15",
  "may": "DESKTOP-BGFJA8E",
- "tong_byte": 123867108,
+ "tong_byte": 123582801,
  "da_chep": [
   {
    "tep": "app_dashboard.py",
@@ -41,8 +41,8 @@
   },
   {
    "tep": "gom_demo_len_web.py",
-   "byte": 20979,
-   "sha256": "10332c13f731c3a2290a7053ade8c8fdd9675f0df57490d645f1fe9a46c1bdb4",
+   "byte": 22403,
+   "sha256": "8b404e6168814876146907ed1e6660e06aec296326c6b4021250181af87bcbfa",
    "ghi_chu": ""
   },
   {
@@ -53,8 +53,8 @@
   },
   {
    "tep": "HUONG_DAN_PHONG_THI_WEB.md",
-   "byte": 11369,
-   "sha256": "e52f6309c75a6123e2e3ab9f4d91276bbe43e8e3b70ef809da8cdbdda74c9f72",
+   "byte": 11624,
+   "sha256": "293a98b8a81de8fcf214501894ec7ee55ca95e97046ff88746d6a62561e9c6f6",
    "ghi_chu": ""
   },
   {
@@ -451,78 +451,6 @@
    "tep": "phong_thi_web/mo_hinh/HGB_B.joblib.gz",
    "byte": 10124713,
    "sha256": "618afbac2b29f89d97a7088600bd335eb8df8e04ae6060c96ce9b97030adb3d8",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_10_11/0_Tong_quan_SOC.py",
-   "byte": 31998,
-   "sha256": "8d7731a1289e9c821aeabc796285f99b1eee300e2da5c571e729c6b9faa184be",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_10_11/2_Ket_qua_mo_hinh.py",
-   "byte": 32733,
-   "sha256": "4ec4e279f12ff897c851b3f9c9b48d581f6ac258e5f800aa1264117a448266c6",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_10_11/app_dashboard.py",
-   "byte": 1327,
-   "sha256": "1e20166f887670500c660c8f269e130d3efea0099286c76fcb570033b5b99851",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_10_11/ui_common.py",
-   "byte": 31956,
-   "sha256": "07aa1d44d63593907869b1c19dc325c93347d9639385c6c273eefe33d801d171",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_20261110_1629/app_dashboard.py",
-   "byte": 1221,
-   "sha256": "1c4a1829b9ec94a11ca9b64c260f5b8261eda8c96662388d564cffc837c7ff22",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_20261110_1629/ui_common.py",
-   "byte": 32007,
-   "sha256": "ed7cf7d3ce45c0e8c28e382670fc436aa1e8f60d9445cfb356538fc9b48c9599",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_20261110_1629/trang/0_Tong_quan_SOC.py",
-   "byte": 32313,
-   "sha256": "f2ae9192a7ea83b684a4df2507c83cc80b75e7488f2528fb5b7e1a556bbc5050",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_20261110_1629/trang/2_Ket_qua_mo_hinh.py",
-   "byte": 32853,
-   "sha256": "24a7ddca96df21503e9d46a1dab02e7280255b42e54683d0c77c3d8b74541731",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_20261110_1637/README.md",
-   "byte": 12891,
-   "sha256": "e43c04afe81b5ca1203c864cae1bb7eb7ce3e9ff6cd6f0d4aa681c564c7c2dd0",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_20261110_1637/trang/0_Tong_quan_SOC.py",
-   "byte": 32313,
-   "sha256": "f2ae9192a7ea83b684a4df2507c83cc80b75e7488f2528fb5b7e1a556bbc5050",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_20261110_1637/trang/3_Phan_tich_va_dieu_tra.py",
-   "byte": 28693,
-   "sha256": "4e40bb6765d88909c7d1e907938f674e1bd90f86d90e8957bf1d0c134941610a",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "sao_luu_20261110_1637/trang/6_Ket_qua_cuoi.py",
-   "byte": 16038,
-   "sha256": "5a6d92e97d6138a7e6a5d855ea4c108090f64faafb998d2a9ed8a9049e36ed8c",
    "ghi_chu": ""
   },
   {
@@ -1187,8 +1115,8 @@
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/nhat_ky_doc_kho.txt",
-   "byte": 914,
-   "sha256": "853f1f6fa9e19ac6c01eb20716c46cf4bdd86bdf952fae92e772362da2f1f1e4",
+   "byte": 1271,
+   "sha256": "ba624e8c04180c5c7398d071662c191b81d29527ffed8c8b281ea521b84e601e",
    "ghi_chu": ""
   },
   {
@@ -1996,6 +1924,21 @@
    "tep": "gateway_cli.py",
    "ket_qua": "đã vá 6 đường dẫn",
    "mo_ta": "đường dẫn kiểu Windows (D + r\"\\...\") đổi thành os.path.join để chạy được trên Linux"
+  },
+  {
+   "tep": "ui_common.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bỏ chữ Nhóm 01 ở đầu thanh trái"
+  },
+  {
+   "tep": "ui_common.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bỏ ô N01 và chữ Nhóm 01 ở góc phải trên"
+  },
+  {
+   "tep": "ui_common.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bỏ chữ nhóm 01 ở chú thích cuối thanh trái"
   },
   {
    "tep": "trang/6_Ket_qua_cuoi.py",

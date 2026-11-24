@@ -57,7 +57,7 @@ CSS = """
 h1,h2,h3,h4{color:var(--ink);letter-spacing:-.01em}
 /* ---------- thanh bên ---------- */
 [data-testid="stSidebar"]{background:#0A0E15;border-right:1px solid var(--line)}
-[data-testid="stSidebarNav"]::before{content:"XAI-IDS IoT · Nhóm 01";display:block;font-weight:700;font-size:1rem;color:var(--ink);
+[data-testid="stSidebarNav"]::before{content:"XAI-IDS IoT";display:block;font-weight:700;font-size:1rem;color:var(--ink);
  padding:14px 16px 2px 58px;min-height:22px;
  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><rect x='.5' y='.5' width='33' height='33' rx='8' fill='%23111A26' stroke='%233B82F6'/><path d='M17 8l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10v-5z' fill='none' stroke='%2393C5FD' stroke-width='1.6'/><path d='M14 17l2.2 2.2 4-4.2' fill='none' stroke='%2322C55E' stroke-width='1.6'/></svg>") no-repeat 14px 12px}
 [data-testid="stSidebarNavItems"]::before{content:"Phát hiện xâm nhập IoT có giải thích";display:block;font-size:.74rem;color:var(--muted);
@@ -450,7 +450,7 @@ def status_bar():
         f'<span class="sbl">Mô hình</span><span class="lab">{esc(MAIN)}</span><span class="sp"></span>'
         f'<span class="lab" title="Giờ máy chạy demo">{time.strftime("%H:%M:%S")}</span>'
         f'{chuong_html(thap, ds)}'
-        '<span class="who"><span class="av">N01</span><span><div class="t">Nhóm 01</div><div class="s">Đồ án tốt nghiệp</div></span></span></div>',
+        '<span class="who"><span><div class="t">Đồ án tốt nghiệp</div></span></span></div>',
         unsafe_allow_html=True)
 
 
@@ -475,7 +475,7 @@ def sidebar_may():
 
 
 def sidebar_footer():
-    st.sidebar.caption("Đồ án tốt nghiệp, nhóm 01. Dữ liệu CICIoT2023. Mọi số đo lấy trên máy cá nhân, "
+    st.sidebar.caption("Đồ án tốt nghiệp. Dữ liệu CICIoT2023. Mọi số đo lấy trên máy cá nhân, "
                        "không suy ra cho thiết bị biên hay yêu cầu thời gian thực.")
 
 

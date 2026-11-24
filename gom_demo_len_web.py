@@ -6,7 +6,7 @@ Cách chạy (cmd, bật venv của demo):   python gom_demo_len_web.py
     tùy chọn: --demo <thư mục demo> --doan <thư mục doan> --ra <thư mục ra>
 
 Script CHỈ ĐỌC và CHÉP, không sửa tệp nào trong D:\doan. Nó tạo một thư mục mới gồm:
-  - mã demo (bỏ venv, __pycache__, tệp sao lưu, trạng thái phòng thi, secrets);
+  - mã demo (bỏ venv, __pycache__, tệp và thư mục sao lưu, trạng thái phòng thi, secrets);
   - du_lieu\processed, du_lieu\test_moi, du_lieu\tach_file: đúng các tệp các trang demo đọc;
     train.parquet thay bằng đúng 5.000 dòng mà LIME lấy làm nền (cùng cách lấy mẫu), vì bản đầy đủ quá lớn;
   - du_lieu\phong_thi: kết quả thi thật 19/11 để trang Phòng thi kín hiện được. Chỉ chép 12 đề ĐÃ THI (có trong
@@ -14,7 +14,8 @@ Script CHỈ ĐỌC và CHÉP, không sửa tệp nào trong D:\doan. Nó tạo 
   - requirements.txt gọn cho máy Linux của Streamlit (bản của demo có gói chỉ chạy trên Windows);
   - .gitattributes để Git giữ nguyên từng byte (không đổi CRLF/LF), mã băm trên web khớp máy nhóm;
   - vá nhỏ để chạy trên Linux (đường dẫn kiểu Windows trong gateway_cli.py, đường dẫn mô hình ở trang Kết quả cuối),
-    và app_dashboard.py tự trỏ biến XAIIDS_* vào du_lieu\ khi chưa đặt;
+    và app_dashboard.py tự trỏ biến XAIIDS_* vào du_lieu\ khi chưa đặt, đặt giờ Việt Nam trên máy chủ Linux;
+  - bản web không ghi chữ "Nhóm 01" (ui_common.py); demo trên máy giữ nguyên;
   - GOM_LEN_WEB.json: danh sách tệp đã chép (SHA-256), tệp bỏ qua và lý do.
 Mọi lần đọc kho đề đều ghi vào D:\doan\phong_thi\phan_tich\nhat_ky_doc_kho.txt.
 """
@@ -38,7 +39,8 @@ GIOI_HAN_TRINH_DUYET = 25 * 1024 * 1024  # tải lên bằng trình duyệt ch�
 DANH_DAU = "GOM_LEN_WEB.json"
 
 BO_DEMO = ["venv", "venv_*", ".venv", "__pycache__", ".git", "*.pyc", "*.bak*", "*.v1.py", "*.v2_*.py",
-           "trang_thai", "secrets.toml", "gateway_live_stdout.txt", "*.tmp", ".tam_*"]
+           "trang_thai", "secrets.toml", "gateway_live_stdout.txt", "*.tmp", ".tam_*",
+           "sao_luu*"]   # sao_luu*: bản sao lưu cũ của demo (10/11), app không dùng
 PROCESSED_DUOI = ("*.json", "*.jsonl", "*.png", "*.csv", "*.txt", "*.md")
 TEST_MOI = ["test_results_theo_file.json", "test_results_theo_file.txt", "test_per_file_theo_file.csv", "held_out_files.json",
             "test_usage_log.txt", "test_theo_file_info.json", "test_predictions_theo_file_meta.json", "pool_info.json",
@@ -85,6 +87,12 @@ _G = _os.path.dirname(_os.path.abspath(__file__))
 for _k, _v in (("XAIIDS_DIR", "processed"), ("XAIIDS_TEST", "test_moi"), ("XAIIDS_LOCK", "tach_file"),
                ("XAIIDS_PHONG_THI", "phong_thi")):
     _os.environ.setdefault(_k, _os.path.join(_G, "du_lieu", _v))
+if _os.name != "nt":  # (gom_demo_len_web) máy chủ web chạy giờ UTC: đặt giờ Việt Nam cho đồng hồ và nhật ký của demo
+    import time as _time
+    if _time.localtime().tm_gmtoff != 7 * 3600:
+        _os.environ["TZ"] = ("Asia/Ho_Chi_Minh" if _os.path.exists("/usr/share/zoneinfo/Asia/Ho_Chi_Minh")
+                             else "ICT-7")
+        _time.tzset()
 '''
 HAM_TIM = '''
 
@@ -361,6 +369,14 @@ def main():
     print("5) Vá để chạy trên Linux, requirements, .gitignore, .gitattributes")
     va_tep(g, "app_dashboard.py", "import streamlit as st\n", "import streamlit as st\n" + KHOI_ENV, "trỏ XAIIDS_* vào du_lieu/")
     va_gateway(g)
+    # Bản web không ghi "Nhóm 01" (Linh chọn 24/11); demo trên máy giữ nguyên. phong.json đã niêm phong thì không sửa.
+    va_tep(g, "ui_common.py", 'content:"XAI-IDS IoT · Nhóm 01"', 'content:"XAI-IDS IoT"',
+           "bỏ chữ Nhóm 01 ở đầu thanh trái")
+    va_tep(g, "ui_common.py",
+           '<span class="av">N01</span><span><div class="t">Nhóm 01</div><div class="s">Đồ án tốt nghiệp</div></span>',
+           '<span><div class="t">Đồ án tốt nghiệp</div></span>', "bỏ ô N01 và chữ Nhóm 01 ở góc phải trên")
+    va_tep(g, "ui_common.py", '"Đồ án tốt nghiệp, nhóm 01. Dữ liệu CICIoT2023.', '"Đồ án tốt nghiệp. Dữ liệu CICIoT2023.',
+           "bỏ chữ nhóm 01 ở chú thích cuối thanh trái")
     va_tep(g, "trang/6_Ket_qua_cuoi.py", 'LOCK_DIR = os.environ.get("XAIIDS_LOCK", r"D:\\doan\\tach_file")\n',
            'LOCK_DIR = os.environ.get("XAIIDS_LOCK", r"D:\\doan\\tach_file")\n' + HAM_TIM,
            "thêm hàm tìm tệp mô hình trong LOCK_DIR")
