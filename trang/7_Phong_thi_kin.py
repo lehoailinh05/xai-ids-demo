@@ -155,7 +155,7 @@ ui.strip([
     ("DoS bị đoán thành DDoS", vn(d10["dos_thanh_ddos"].mean()), "", "alert"),
     ("Recall DDoS · Mirai", f"{vn(d10['recall_DDoS'].mean(), 3)} · {vn(d10['recall_Mirai'].mean(), 3)}", "", "ok"),
 ])
-ui.note("Kết quả chính thức của đồ án vẫn là test cuối ngày 10/11 (trang Kết quả cuối); phòng thi là thực nghiệm bổ sung trên tệp "
+ui.note("Kết quả chính thức của chuyên đề vẫn là test cuối ngày 10/11 (trang Kết quả cuối); phòng thi là thực nghiệm bổ sung trên tệp "
         "dự phòng. Đề chỉ có bốn lớp tách theo tệp nên Macro-F1 bốn lớp không so trực tiếp được với Macro-F1 tám lớp của test cuối; "
         "so cùng cách chấm ở thẻ So với diễn tập."
         + (f" Lần {', '.join(str(x) for x in sorted(KT))} không tính vào trung bình (lý do ở bảng từng lần)." if KT else ""))

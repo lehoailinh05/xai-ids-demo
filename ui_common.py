@@ -450,7 +450,7 @@ def status_bar():
         f'<span class="sbl">Mô hình</span><span class="lab">{esc(MAIN)}</span><span class="sp"></span>'
         f'<span class="lab" title="Giờ máy chạy demo">{time.strftime("%H:%M:%S")}</span>'
         f'{chuong_html(thap, ds)}'
-        '<span class="who"><span><div class="t">Đồ án tốt nghiệp</div></span></span></div>',
+        '<span class="who"><span><div class="t">Chuyên đề tốt nghiệp</div></span></span></div>',
         unsafe_allow_html=True)
 
 
@@ -475,7 +475,7 @@ def sidebar_may():
 
 
 def sidebar_footer():
-    st.sidebar.caption("Đồ án tốt nghiệp. Dữ liệu CICIoT2023. Mọi số đo lấy trên máy cá nhân, "
+    st.sidebar.caption("Chuyên đề tốt nghiệp. Dữ liệu CICIoT2023. Mọi số đo lấy trên máy cá nhân, "
                        "không suy ra cho thiết bị biên hay yêu cầu thời gian thực.")
 
 

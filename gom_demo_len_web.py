@@ -15,7 +15,7 @@ Script CHỈ ĐỌC và CHÉP, không sửa tệp nào trong D:\doan. Nó tạo 
   - .gitattributes để Git giữ nguyên từng byte (không đổi CRLF/LF), mã băm trên web khớp máy nhóm;
   - vá nhỏ để chạy trên Linux (đường dẫn kiểu Windows trong gateway_cli.py, đường dẫn mô hình ở trang Kết quả cuối),
     và app_dashboard.py tự trỏ biến XAIIDS_* vào du_lieu\ khi chưa đặt, đặt giờ Việt Nam trên máy chủ Linux;
-  - bản web không ghi chữ "Nhóm 01" (ui_common.py); demo trên máy giữ nguyên;
+  - bản web không ghi chữ "Nhóm 01", ghi "Chuyên đề tốt nghiệp" thay cho "Đồ án tốt nghiệp"; demo trên máy giữ nguyên;
   - GOM_LEN_WEB.json: danh sách tệp đã chép (SHA-256), tệp bỏ qua và lý do.
 Mọi lần đọc kho đề đều ghi vào D:\doan\phong_thi\phan_tich\nhat_ky_doc_kho.txt.
 """
@@ -369,14 +369,18 @@ def main():
     print("5) Vá để chạy trên Linux, requirements, .gitignore, .gitattributes")
     va_tep(g, "app_dashboard.py", "import streamlit as st\n", "import streamlit as st\n" + KHOI_ENV, "trỏ XAIIDS_* vào du_lieu/")
     va_gateway(g)
-    # Bản web không ghi "Nhóm 01" (Linh chọn 24/11); demo trên máy giữ nguyên. phong.json đã niêm phong thì không sửa.
+    # Bản web không ghi "Nhóm 01" và ghi "Chuyên đề tốt nghiệp" thay cho "Đồ án tốt nghiệp" (Linh chọn 24/11);
+    # demo trên máy giữ nguyên. phong.json đã niêm phong thì không sửa.
     va_tep(g, "ui_common.py", 'content:"XAI-IDS IoT · Nhóm 01"', 'content:"XAI-IDS IoT"',
            "bỏ chữ Nhóm 01 ở đầu thanh trái")
     va_tep(g, "ui_common.py",
            '<span class="av">N01</span><span><div class="t">Nhóm 01</div><div class="s">Đồ án tốt nghiệp</div></span>',
-           '<span><div class="t">Đồ án tốt nghiệp</div></span>', "bỏ ô N01 và chữ Nhóm 01 ở góc phải trên")
-    va_tep(g, "ui_common.py", '"Đồ án tốt nghiệp, nhóm 01. Dữ liệu CICIoT2023.', '"Đồ án tốt nghiệp. Dữ liệu CICIoT2023.',
-           "bỏ chữ nhóm 01 ở chú thích cuối thanh trái")
+           '<span><div class="t">Chuyên đề tốt nghiệp</div></span>',
+           "góc phải trên: bỏ ô N01 và chữ Nhóm 01, ghi Chuyên đề tốt nghiệp")
+    va_tep(g, "ui_common.py", '"Đồ án tốt nghiệp, nhóm 01. Dữ liệu CICIoT2023.', '"Chuyên đề tốt nghiệp. Dữ liệu CICIoT2023.',
+           "chú thích cuối thanh trái: bỏ nhóm 01, ghi Chuyên đề tốt nghiệp")
+    va_tep(g, "trang/7_Phong_thi_kin.py", "Kết quả chính thức của đồ án vẫn là", "Kết quả chính thức của chuyên đề vẫn là",
+           "ghi chuyên đề thay cho đồ án")
     va_tep(g, "trang/6_Ket_qua_cuoi.py", 'LOCK_DIR = os.environ.get("XAIIDS_LOCK", r"D:\\doan\\tach_file")\n',
            'LOCK_DIR = os.environ.get("XAIIDS_LOCK", r"D:\\doan\\tach_file")\n' + HAM_TIM,
            "thêm hàm tìm tệp mô hình trong LOCK_DIR")

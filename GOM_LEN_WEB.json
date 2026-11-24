@@ -1,7 +1,7 @@
 {
- "luc": "2026-11-24T22:48:15",
+ "luc": "2026-11-24T22:55:34",
  "may": "DESKTOP-BGFJA8E",
- "tong_byte": 123582801,
+ "tong_byte": 123583653,
  "da_chep": [
   {
    "tep": "app_dashboard.py",
@@ -41,8 +41,8 @@
   },
   {
    "tep": "gom_demo_len_web.py",
-   "byte": 22403,
-   "sha256": "8b404e6168814876146907ed1e6660e06aec296326c6b4021250181af87bcbfa",
+   "byte": 22823,
+   "sha256": "e8cfc7dc70cf86a59e25a8bf8de708420720cca2d66ddf686bc3122650a4237c",
    "ghi_chu": ""
   },
   {
@@ -53,8 +53,8 @@
   },
   {
    "tep": "HUONG_DAN_PHONG_THI_WEB.md",
-   "byte": 11624,
-   "sha256": "293a98b8a81de8fcf214501894ec7ee55ca95e97046ff88746d6a62561e9c6f6",
+   "byte": 11699,
+   "sha256": "a8e4d69102b66b0e758cc152bf99e41fa957532a04a8524245ecbe7dd52b3a73",
    "ghi_chu": ""
   },
   {
@@ -1115,8 +1115,8 @@
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/nhat_ky_doc_kho.txt",
-   "byte": 1271,
-   "sha256": "ba624e8c04180c5c7398d071662c191b81d29527ffed8c8b281ea521b84e601e",
+   "byte": 1628,
+   "sha256": "c4a7384f4f401da1c8c0a8b1567c2f94095982af0212f102765ce6ba3f6b7ed3",
    "ghi_chu": ""
   },
   {
@@ -1933,12 +1933,17 @@
   {
    "tep": "ui_common.py",
    "ket_qua": "đã vá",
-   "mo_ta": "bỏ ô N01 và chữ Nhóm 01 ở góc phải trên"
+   "mo_ta": "góc phải trên: bỏ ô N01 và chữ Nhóm 01, ghi Chuyên đề tốt nghiệp"
   },
   {
    "tep": "ui_common.py",
    "ket_qua": "đã vá",
-   "mo_ta": "bỏ chữ nhóm 01 ở chú thích cuối thanh trái"
+   "mo_ta": "chú thích cuối thanh trái: bỏ nhóm 01, ghi Chuyên đề tốt nghiệp"
+  },
+  {
+   "tep": "trang/7_Phong_thi_kin.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "ghi chuyên đề thay cho đồ án"
   },
   {
    "tep": "trang/6_Ket_qua_cuoi.py",
