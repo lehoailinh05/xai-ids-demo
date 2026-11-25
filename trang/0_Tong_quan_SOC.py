@@ -267,6 +267,8 @@ def man_hinh(che_do, dang_chay):
     alerts, n_exp = int(al.sum()), len(exp)
     n_drop = int((det["explain"] == "dropped").sum())
     pend = max(int((det["explain"] == "queued").sum()) - n_exp, 0)
+    dang_gt = 1 if pend else 0   # bộ giải thích làm lần lượt: còn cảnh báo chưa xong thì đúng 1 cái đang được giải thích
+    cho = pend - dang_gt          # số cảnh báo nằm trong hàng đợi (không vượt QMAX)
     muc, tone, k, m = ui.muc_de_doa(det)
     w5 = min(5.0, t)
     r5 = int((tt > t - w5).sum()) / w5 if w5 > 0 else None
@@ -304,7 +306,7 @@ def man_hinh(che_do, dang_chay):
         ("Tốc độ 5 giây qua", f"{r5:.1f} dòng/s" if r5 else "–", f"đặt {rate:g} dòng/s, đồng hồ phiên", ""),
         ("Phát hiện p50", f"{p50:.1f} ms", f"p95 {p95:.1f} ms, 1 luồng CPU", ""),
         ("Cảnh báo", f"{alerts:,}", f"+{moi10} trong 10 giây qua", "alert" if alerts else "ok"),
-        ("Giải thích SHAP", f"{n_exp:,}/{alerts:,}", f"đang chờ {pend} · bị bỏ {n_drop}", "warn" if n_drop else "ok"),
+        ("Giải thích SHAP", f"{n_exp:,}/{alerts:,}", f"chưa xong {pend} · bị bỏ {n_drop}", "warn" if n_drop else "ok"),
     ])
 
     left, right = st.columns([2.15, 1], gap="medium")
@@ -324,8 +326,10 @@ def man_hinh(che_do, dang_chay):
             dict(ten="Phân loại", icon="cpu", phu=f"#{int(last['id'])} → {last['pred']} ({last['p']:.1%})", hang=1, cot=3,
                  noi_phai=True, pct=alerts / n, nhan_pct=f"cảnh báo {alerts / n:.0%}", mau=ui.ALERT if alerts else ui.OK,
                  hot=bool(last["alert"]) and dang_phat, goi_y=f"{ui.MAIN}, {len(FEATS)} đặc trưng. Thanh: tỷ lệ dòng bị báo tấn công"),
-            dict(ten="Hàng đợi", icon="queue", phu=f"tối đa {gw.QMAX}, đang chờ {pend}", hang=1, cot=4, noi_phai=True,
-                 pct=pend / gw.QMAX, nhan_pct=f"{pend}/{gw.QMAX}", mau=ui.WARN if n_drop or pend >= 0.6 * gw.QMAX else ui.OK),
+            dict(ten="Hàng đợi", icon="queue", phu=f"tối đa {gw.QMAX}, đang chờ {cho}{' + 1 đang giải thích' if dang_gt else ''}",
+                 hang=1, cot=4, noi_phai=True, pct=cho / gw.QMAX, nhan_pct=f"{cho}/{gw.QMAX}",
+                 mau=ui.WARN if n_drop or cho >= 0.6 * gw.QMAX else ui.OK,
+                 goi_y=f"Cảnh báo chờ tính SHAP, tối đa {gw.QMAX}. Hàng đợi đầy thì cảnh báo mới vẫn được ghi nhưng không được giải thích (bị bỏ)."),
             dict(ten="Nhật ký", icon="log", phu=os.path.basename(path).replace("gateway_log_", ""), hang=1, cot=5, pct=tien_do,
                  nhan_pct=f"{n + n_exp:,} sự kiện", mau=ui.OK),
             dict(ten="Kiểm chứng", icon="check", phu=f"Macro-F1 test cũ {f4(MM.get('macro_f1'))}", hang=2, cot=3, noi_tren=True,

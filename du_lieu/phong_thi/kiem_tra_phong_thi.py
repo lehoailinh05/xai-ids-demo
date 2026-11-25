@@ -358,7 +358,7 @@ def main():
         tep_mh = tim_mo_hinh(a.mo_hinh, mh.get("tep", ""), K)
         if tep_mh:
             khop = sha_file(tep_mh) == mh["sha256"]
-            ghi = "" if tep_mh == mh.get("tep") else f" (bản sao trên máy này; niêm phong ghi {mh.get('tep', '')})"
+            ghi = "" if tep_mh == mh.get("tep") else f" (bản sao trên máy chạy kiểm tra; niêm phong ghi {mh.get('tep', '')})"
             (dat if khop else sai)(f"mô hình {tep_mh} " + ("khớp niêm phong" if khop else "KHÁC niêm phong") + ghi)
         else:
             luu_y("không có tệp mô hình trên máy này để tính lại mã")

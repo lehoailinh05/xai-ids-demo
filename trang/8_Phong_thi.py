@@ -430,7 +430,7 @@ with tabs["Kết nối"]:
     for m in TT["mo_hinh"]:
         if m["cho_tai"] and m["da_nap"] and st.button(f"Chuẩn bị tệp mô hình {m['ten']} để tải", key=f"pt8_mh_{m['ten']}"):
             b = P.tep_mo_hinh(m["ten"])
-            st.download_button(f"Tải model_{m['ten']}.joblib ({len(b) / 1e6:.1f} MB, SHA-256 {m['sha256'][:12]}…)", b,
+            st.download_button(f"Tải model_{m['ten']}.joblib ({vn(len(b) / 2**20, 1)} MB, SHA-256 {m['sha256'][:12]}…)", b,
                                f"model_{m['ten']}.joblib", "application/octet-stream", key=f"pt8_tmh_{m['ten']}")
     st.caption("Tải mô hình về rồi chạy python kiem_tra_phong_thi_web.py <thư mục> --cham-lai --mo-hinh model_HGB_B.joblib "
                "để tự dự đoán lại từng đề đã bốc và so với tệp dự đoán của phòng thi.")

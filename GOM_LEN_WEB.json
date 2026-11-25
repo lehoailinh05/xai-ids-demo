@@ -1,7 +1,7 @@
 {
- "luc": "2026-11-25T14:59:37",
+ "luc": "2026-11-25T22:40:31",
  "may": "DESKTOP-BGFJA8E",
- "tong_byte": 123366996,
+ "tong_byte": 123378123,
  "da_chep": [
   {
    "tep": "app_dashboard.py",
@@ -47,10 +47,10 @@
   },
   {
    "tep": "gom_demo_len_web.py",
-   "byte": 87285,
-   "sha256": "b64725e7ab95fcb1d5829169e6e6f979cbc7151df19302d8d27c568c7979021c",
+   "byte": 93664,
+   "sha256": "eb8ae51bf60f8faaf0a67eba7371606df5a11e0306d25a3555160a06b7169d6e",
    "ghi_chu": "",
-   "mtime": 1795593526.183
+   "mtime": 1795621196.212
   },
   {
    "tep": "gw_live.py",
@@ -103,10 +103,10 @@
   },
   {
    "tep": "ui_common.py",
-   "byte": 32007,
-   "sha256": "ed7cf7d3ce45c0e8c28e382670fc436aa1e8f60d9445cfb356538fc9b48c9599",
+   "byte": 32148,
+   "sha256": "c8db33514090cc08438fc73e6321dcab7fdf7848a8526b1b30a74198d14f13b8",
    "ghi_chu": "",
-   "mtime": 1794300014.989
+   "mtime": 1795621196.246
   },
   {
    "tep": ".streamlit/config.toml",
@@ -530,10 +530,10 @@
   },
   {
    "tep": "trang/0_Tong_quan_SOC.py",
-   "byte": 31796,
-   "sha256": "c8f0128e64bc72c1127d9fee17e3c4098195c9948455394a92677f87f0cbb177",
+   "byte": 32295,
+   "sha256": "67daa7c63a80f309819786561de26ff5ed16b2ae6b51cc883c78c2cdcd7ff308",
    "ghi_chu": "",
-   "mtime": 1794469004.487
+   "mtime": 1795621196.231
   },
   {
    "tep": "trang/1_Giam_sat_gateway.py",
@@ -551,17 +551,17 @@
   },
   {
    "tep": "trang/3_Phan_tich_va_dieu_tra.py",
-   "byte": 39972,
-   "sha256": "1c2064916a67e85434c6083d2b78c62368571898340e5bbea90ab7453c787734",
+   "byte": 42990,
+   "sha256": "10e1a1007aa393dd2e8ecbb69354ab71695100719cc363654c7c7e1b88c59255",
    "ghi_chu": "",
-   "mtime": 1795592157.602
+   "mtime": 1795621196.212
   },
   {
    "tep": "trang/4_Gateway_truc_tiep.py",
-   "byte": 13603,
-   "sha256": "e992b12c73912382b60b8484fc18f89f74147787ddc368dec2a86a00b8e5df62",
+   "byte": 13974,
+   "sha256": "399f977104bb8a11dcabf1dbe947639da538375004e0b64a3921f55baedbbcb9",
    "ghi_chu": "",
-   "mtime": 1794476842.894
+   "mtime": 1795621196.236
   },
   {
    "tep": "trang/5_Kiem_chung.py",
@@ -586,10 +586,10 @@
   },
   {
    "tep": "trang/8_Phong_thi.py",
-   "byte": 31686,
-   "sha256": "804ee4da183de3d6ad0413dc5b892263af970c7738d5377e6c83b9c1b3a0fee0",
+   "byte": 31691,
+   "sha256": "4d1e4d7a7d41fc110a95c1484f32a7d438d3f09c25b74803caff2a8d88040b6f",
    "ghi_chu": "",
-   "mtime": 1795593526.181
+   "mtime": 1795621196.207
   },
   {
    "tep": "du_lieu/processed/app_analysis_log.jsonl",
@@ -1285,10 +1285,10 @@
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/nhat_ky_doc_kho.txt",
-   "byte": 2699,
-   "sha256": "dc56ec979db5179c57b0e5b1ed573c8fed3682ded80476f66396946292e01f1f",
+   "byte": 3413,
+   "sha256": "b16db58672ecabb85b4d8c55891e5a04fc95feb35adebe066a0252b5728efdf7",
    "ghi_chu": "",
-   "mtime": 1795592613.322
+   "mtime": 1795620571.403
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/phan_tich_cac_de_da_thi_20261123_154933.json",
@@ -2238,6 +2238,11 @@
   },
   {
    "tep": "ui_common.py",
+   "ket_qua": "đã vá từ trước",
+   "mo_ta": "chuột đi xuyên thanh đầu trang trong suốt, chuông thông báo bấm được"
+  },
+  {
+   "tep": "ui_common.py",
    "ket_qua": "đã vá",
    "mo_ta": "chuông cảnh báo: p ghi 3 chữ số (0,595 thay vì 0,60) cho khớp ngưỡng dưới 0,6"
   },
@@ -2342,6 +2347,41 @@
    "mo_ta": "cột phần trăm ở bảng cặp nhầm ghi 2 chữ số thập phân"
   },
   {
+   "tep": "trang/2_Ket_qua_mo_hinh.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "câu lớp có recall thấp ghi số cùng một kiểu"
+  },
+  {
+   "tep": "trang/2_Ket_qua_mo_hinh.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "câu đơn vị MB ghi số cùng một kiểu"
+  },
+  {
+   "tep": "trang/2_Ket_qua_mo_hinh.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "câu đo độ trễ 1 luồng ghi số cùng một kiểu"
+  },
+  {
+   "tep": "trang/2_Ket_qua_mo_hinh.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "dòng đầu trang viết tiếng Việt (chỉ tập train, validation)"
+  },
+  {
+   "tep": "trang/1_Giam_sat_gateway.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "câu luồng 1,000 dòng ghi số cùng một kiểu"
+  },
+  {
+   "tep": "trang/6_Ket_qua_cuoi.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bảng theo lớp ghi số kiểu Việt Nam như các bảng khác cùng trang"
+  },
+  {
+   "tep": "trang/6_Ket_qua_cuoi.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bảng từng tệp ghi số kiểu Việt Nam; lọc ít tệp thì bảng ngắn lại, không để khoảng trống"
+  },
+  {
    "tep": "trang/3_Phan_tich_va_dieu_tra.py",
    "ket_qua": "đã vá",
    "mo_ta": "thẻ tài nguyên đo trên máy chủ web"
@@ -2397,9 +2437,14 @@
    "mo_ta": "câu về lượt hủy trong kết quả kiểm tra"
   },
   {
+   "tep": "du_lieu/phong_thi/kiem_tra_phong_thi.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "dòng kiểm tra mô hình nói rõ bản sao nằm trên máy chạy kiểm tra"
+  },
+  {
    "tep": "trang/7_Phong_thi_kin.py",
    "ket_qua": "đã vá",
-   "mo_ta": "thay cả trang bằng bản web 25/11: không nhắc kênh nhắn tin, thầy hay người ngoài nhóm; thẻ Cách thi và giới hạn viết lại"
+   "mo_ta": "thay cả trang bằng bản web 25/11: không nhắc kênh nhắn tin, thầy hay người ngoài nhóm; thẻ Cách thi và giới hạn viết lại; giấy chứng nhận hiển thị viết gọn câu hướng dẫn gửi mã, tệp gốc không đổi"
   }
  ]
 }

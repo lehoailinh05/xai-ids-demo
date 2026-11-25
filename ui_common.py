@@ -53,7 +53,8 @@ CSS = """
 .stApp, .stApp p, .stApp li, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp button, .stApp input, .stApp textarea,
 .stApp [data-testid="stTab"]{font-family:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif}
 .block-container{padding-top:1rem;padding-bottom:3rem;max-width:1480px}
-[data-testid="stHeader"]{background:transparent}
+[data-testid="stHeader"]{background:transparent;pointer-events:none}
+[data-testid="stHeader"] button,[data-testid="stHeader"] a,[data-testid="stHeader"] [role="button"]{pointer-events:auto}
 h1,h2,h3,h4{color:var(--ink);letter-spacing:-.01em}
 /* ---------- thanh bên ---------- */
 [data-testid="stSidebar"]{background:#0A0E15;border-right:1px solid var(--line)}

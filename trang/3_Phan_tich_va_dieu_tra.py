@@ -177,7 +177,8 @@ def run_pipeline(Xo, n_raw, n_drop, n_shap_req, slow):
         sh[rid] = {"v": v, "ms": ms}
         ems.append(ms)
         left = (k_total - j - 1) * float(np.mean(ems)) / 1000
-        b4.progress((j + 1) / k_total, text=f"4. Giải thích SHAP: {j + 1}/{k_total} cảnh báo, còn khoảng {left:.0f} giây")
+        b4.progress((j + 1) / k_total, text=(f"4. Giải thích SHAP: xong {k_total}/{k_total} cảnh báo" if j + 1 == k_total else
+                                             f"4. Giải thích SHAP: {j + 1}/{k_total} cảnh báo, còn khoảng {left:.0f} giây"))
         top = int(np.argmax(np.abs(v)))
         last.caption(f"Vừa giải thích cảnh báo #{rid}: nghi là {CL[int(pi[pos])]}, đặc trưng ảnh hưởng nhiều nhất là "
                      f"{FEATS[top]} (SHAP {v[top]:+.2f}), tính trong {ms:.0f} ms.")
@@ -329,7 +330,7 @@ st.markdown(f"""
   <div class="chip"><div class="l">Dòng</div><div class="v">{len(res):,}</div></div>
   <div class="chip red"><div class="l">Cảnh báo</div><div class="v">{n_alert:,}</div></div>
   <div class="chip"><div class="l">Cần xem xét</div><div class="v">{n_review:,}</div></div>
-  <div class="chip"><div class="l">Thời gian phân loại (cả lô)</div><div class="v">{batch_ms:.0f} ms</div></div>
+  <div class="chip"><div class="l">Thời gian phân loại (cả lô)</div><div class="v">{batch_ms:,.0f} ms</div></div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -353,7 +354,7 @@ if pipe is not None:
                 (f"trung vị {np.median(sm_):.0f} ms mỗi cảnh báo, tổng {pipe['shap_total_s']:.1f} giây" if sm_ else "—"),
             ]}), hide_index=True)
         st.caption("File được xử lý theo lô trong một tiến trình của trang này; gateway thật chạy ở trang Gateway trực tiếp. "
-                   + ("Khi bật chạy chậm, trang chờ thêm 0,12 giây giữa các lô chỉ để dễ quan sát; thời gian ở bảng là thời gian mô hình thật. "
+                   + ("Khi bật chạy chậm, trang chờ thêm 0.12 giây giữa các lô chỉ để dễ quan sát; thời gian ở bảng là thời gian mô hình thật. "
                       if pipe["slow"] else "")
                    + "Muốn xem lại từng bước, bấm Chạy lại quy trình ở thanh bên.")
 
@@ -378,12 +379,35 @@ if has_label:
         if isb.any():
             msg += f" Benign bị báo là tấn công: {int(res.alert[isb].sum())}/{int(isb.sum())}."
         st.write(msg)
-        rep = pd.DataFrame(classification_report(res.true, res.pred, labels=CL, output_dict=True, zero_division=0)).T
-        rep = rep.loc[CL + ["macro avg"], ["precision", "recall", "f1-score", "support"]]
-        st.dataframe(rep.style.format({"precision": "{:.3f}", "recall": "{:.3f}", "f1-score": "{:.3f}", "support": "{:,.0f}"}))
-        cm = pd.DataFrame(confusion_matrix(res.true, res.pred, labels=CL), index=CL, columns=CL)
-        st.markdown("Ma trận nhầm lẫn (hàng = nhãn trong file, cột = dự đoán)")
-        st.dataframe(cm.style.background_gradient(cmap="Blues", axis=None))
+        # 25/11 tối: chỉ tính các lớp CÓ trong file. Trước đây lớp vắng (ví dụ BruteForce 0 dòng) vẫn hiện 0.000 và bị
+        # tính vào trung bình macro, kéo trung bình xuống sai.
+        labs = [c for c in CL if bool((res.true == c).any())]
+        vang = [c for c in CL if c not in labs]
+        ngoai = sorted(set(res.true) - set(CL))
+        if not labs:
+            st.info("Nhãn trong file không thuộc các lớp của mô hình (" + ", ".join(ngoai[:8]) + "), nên không đối chiếu được.")
+        else:
+            rep = pd.DataFrame(classification_report(res.true, res.pred, labels=labs, output_dict=True, zero_division=0)).T
+            rep = rep.loc[labs + ["macro avg"], ["precision", "recall", "f1-score", "support"]]
+            rep.index = labs + [f"Trung bình macro ({len(labs)} lớp có trong file)"]
+            rep.columns = ["Precision", "Recall", "F1", "Số dòng"]
+            st.dataframe(rep.style.format({"Precision": "{:.3f}", "Recall": "{:.3f}", "F1": "{:.3f}", "Số dòng": "{:,.0f}"}))
+            ghi = []
+            if vang:
+                ghi.append("Lớp không có dòng nào trong file nên không có trong bảng và không tính vào trung bình: "
+                           + ", ".join(vang) + ".")
+                n_vang = int(res.pred.isin(vang).sum())
+                if n_vang:
+                    ghi.append(f"Có {n_vang:,} dòng bị đoán là lớp không có trong file; các dòng này đã tính là sai "
+                               "ở cột Recall của lớp thật.")
+            if ngoai:
+                ghi.append(f"Có {int(res.true.isin(ngoai).sum()):,} dòng mang nhãn không thuộc các lớp của mô hình ("
+                           + ", ".join(ngoai[:8]) + "), không có trong bảng.")
+            if ghi:
+                st.caption(" ".join(ghi))
+            cm = pd.DataFrame(confusion_matrix(res.true, res.pred, labels=CL), index=CL, columns=CL)
+            st.markdown("Ma trận nhầm lẫn (hàng = nhãn trong file, cột = dự đoán)")
+            st.dataframe(cm.style.background_gradient(cmap="Blues", axis=None))
         st.caption("Lớp có ít dòng cho số đo rất nhiễu. File mẫu 'by_class' có phân bố nhân tạo nên không dùng để tính Macro-F1 chính thức.")
 
 # ---------- Biểu đồ theo loại tấn công (bấm vào cột để lọc hàng đợi) ----------
@@ -432,8 +456,8 @@ with left:
         dem = f"{len(q):,} cảnh báo, chưa cảnh báo nào có quyết định"
     st.caption(dem + ". Độ tin cậy thấp xếp trước. Bấm vào một dòng để điều tra.")
     # 25/11: bỏ ba con số 62/82/99% viết cố định (không có tệp kết quả nào chứng minh); khi file có nhãn thì tính ngay trên file.
-    cap_mtc = ("Mức tin cậy lấy từ xác suất của mô hình: Cần xem xét khi xác suất cao nhất dưới 0,6 hoặc lớp đứng thứ hai "
-               "trên 0,25 (mô hình phân vân giữa hai loại); Khá chắc từ 0,6 đến dưới 0,9; Rất chắc từ 0,9.")
+    cap_mtc = ("Mức tin cậy lấy từ xác suất của mô hình: Cần xem xét khi xác suất cao nhất dưới 0.6 hoặc lớp đứng thứ hai "
+               "trên 0.25 (mô hình phân vân giữa hai loại); Khá chắc từ 0.6 đến dưới 0.9; Rất chắc từ 0.9.")
     if has_label:
         tl = []
         for lv in LEVELS:
@@ -543,11 +567,11 @@ with right:
                     tooltip=["feature", "shap"]).properties(height=max(180, 34 * len(tb))),
                 width="stretch")
             st.caption("Đỏ: đẩy dự đoán về nhãn này. Xanh: kéo ngược khỏi nhãn này.")
-            st.dataframe(t)
+            st.dataframe(t, column_config={"SHAP": st.column_config.NumberColumn("SHAP", format="%.4f")})
 
         # ---------- LIME (tính khi bấm nút) ----------
         with st.expander("Đối chiếu với LIME (phương pháp phụ)"):
-            st.caption("LIME dựng một mô hình tuyến tính cục bộ quanh cảnh báo này từ 2.000 điểm nhiễu loạn ngẫu nhiên, "
+            st.caption("LIME dựng một mô hình tuyến tính cục bộ quanh cảnh báo này từ 2,000 điểm nhiễu loạn ngẫu nhiên, "
                        "nên kết quả thay đổi theo seed. Chỉ dùng để đối chiếu với SHAP, không dùng để kết luận. "
                        "Chậm hơn SHAP nên chỉ tính khi bạn bấm nút.")
             lkey = f"lime|{fname}|{sel}"
@@ -572,10 +596,11 @@ with right:
                     "Đặc trưng": [FEATS[i] for i in l5],
                     "Quy tắc LIME": lr["rule"][:5],
                     "Trọng số": lr["w"][:5],
-                    "Có trong top 5 SHAP": ["Có" if i in s5 else "Không" for i in l5]}), hide_index=True)
+                    "Có trong top 5 SHAP": ["Có" if i in s5 else "Không" for i in l5]}), hide_index=True,
+                    column_config={"Trọng số": st.column_config.NumberColumn("Trọng số", format="%.4f")})
                 st.markdown(f"Độ trùng top 5 giữa SHAP và LIME (Jaccard@5): **{jac:.2f}**. "
                             f"Thời gian tính: LIME {lr['ms']:.0f} ms, SHAP {ex_ms:.0f} ms.")
-                cap = ("Trọng số dương nghĩa là đặc trưng đẩy về nhãn dự đoán. Cấu hình: 2.000 mẫu, dữ liệu nền 5.000 dòng "
+                cap = ("Trọng số dương nghĩa là đặc trưng đẩy về nhãn dự đoán. Cấu hình: 2,000 mẫu, dữ liệu nền 5,000 dòng "
                        "của tập train, seed 42, tham số mặc định của thư viện lime. Độ trùng thấp không cho biết phương pháp nào đúng.")
                 try:
                     jm = json.load(open(ui.p("lime_jaccard_results.json"), encoding="utf-8"))["summary"]["j5_mean"]
@@ -637,7 +662,8 @@ with right:
                     f"SHAP #{sel} ({r0.pred})": v[oo],
                     f"SHAP #{other} ({r1.pred})": v1[oo],
                 })
-                st.dataframe(cmp_df, hide_index=True)
+                st.dataframe(cmp_df, hide_index=True, column_config={
+                    c_: st.column_config.NumberColumn(c_, format="%.4f") for c_ in cmp_df.columns if c_.startswith("SHAP")})
                 st.caption("Hai cảnh báo " + ("cùng" if r0.pred == r1.pred else "khác") + " loại dự đoán. "
                            "SHAP mỗi cảnh báo tính cho lớp mà mô hình dự đoán; chỉ so sánh độ lớn giữa hai cảnh báo khi cùng lớp.")
 
@@ -668,17 +694,28 @@ with right:
 st.divider()
 with st.expander("Nhật ký quyết định đã lưu"):
     if WEB:
-        st.caption("Bản web: 'nhật ký có sẵn' là các quyết định nhóm lưu khi thử trên máy; 'phiên này' là quyết định bạn "
-                   "lưu, chỉ bạn thấy và mất khi tải lại trang.")
+        st.caption("Bản web: 'nhật ký có sẵn' là các quyết định đã lưu khi chạy thử trên máy cá nhân, đưa lên cùng bản web; "
+                   "'phiên này' là quyết định bạn lưu, chỉ bạn thấy và mất khi tải lại trang.")
     dd = pd.DataFrame(dec_all)
     if dd.empty:
         st.info("Chưa có quyết định nào được lưu.")
     else:
         st.write(f"Tổng số quyết định: **{len(dd)}**")
-        st.dataframe(dd["decision"].value_counts().rename_axis("Quyết định").reset_index(name="Số cảnh báo"), hide_index=True)
+        st.dataframe(dd["decision"].value_counts().rename_axis("Quyết định").reset_index(name="Số quyết định"), hide_index=True)
         cols = [c_ for c_ in ["time", "file", "row_id", "pred", "level", "p", "decision", "note"] + (["nguon"] if WEB else [])
                 if c_ in dd.columns]
-        st.dataframe(dd[cols].iloc[::-1].head(200), hide_index=True)
+        # 25/11 tối: bảng hiển thị dùng tên cột tiếng Việt, giờ dạng ngày/tháng/năm; tệp tải về vẫn giữ nguyên tên trường.
+        bang_nk = dd[cols].iloc[::-1].head(200).copy()
+        if "time" in bang_nk.columns:
+            bang_nk["time"] = bang_nk["time"].map(gio_ngan)
+        if "p" in bang_nk.columns:
+            bang_nk["p"] = pd.to_numeric(bang_nk["p"], errors="coerce") * 100
+        bang_nk = bang_nk.rename(columns={"time": "Thời điểm", "file": "File", "row_id": "Mã cảnh báo", "pred": "Dự đoán",
+                                          "level": "Mức", "p": "Tin cậy (%)", "decision": "Quyết định", "note": "Ghi chú",
+                                          "nguon": "Nguồn"})
+        st.dataframe(bang_nk, hide_index=True, column_config={
+            "Mã cảnh báo": st.column_config.NumberColumn("Mã cảnh báo", format="%d"),
+            "Tin cậy (%)": st.column_config.NumberColumn("Tin cậy (%)", format="%.1f")})
         if WEB:
             data_nk = "".join(json.dumps({k_: v_ for k_, v_ in e_.items() if k_ != "nguon"}, ensure_ascii=False) + "\n"
                               for e_ in dec_all).encode("utf-8")

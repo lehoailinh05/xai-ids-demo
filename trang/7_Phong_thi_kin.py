@@ -170,8 +170,13 @@ with tabs["Kết quả từng lần"]:
     v = df.rename(columns=TEN_COT)
     v.insert(2, "Tính", ["có" if t else "không*" for t in tinh])
     so = [c for c in TEN_COT.values() if c not in ("Lần", "Đề") and c in v.columns]
-    st.dataframe(v[["Lần", "Đề", "Tính"] + so], hide_index=True, width="stretch", height=cao_bang(len(v)),
-                 column_config={c: st.column_config.NumberColumn(format="%.4f") for c in so})
+    def _vn_o(x):
+        try:
+            return vn(None if x is None else float(x))
+        except (TypeError, ValueError):
+            return x
+    st.dataframe(v[["Lần", "Đề", "Tính"] + so].style.format({c: _vn_o for c in so}),
+                 hide_index=True, width="stretch", height=cao_bang(len(v)))
     if KT:
         st.caption("* Không tính vào trung bình: " + "; ".join(f"lần {l} ({KT[l]})" for l in sorted(KT)) + ".")
     gcn = sorted(glob.glob(os.path.join(KHO, "ket_qua", "giay_chung_nhan_lan_*.txt")))
@@ -180,9 +185,12 @@ with tabs["Kết quả từng lần"]:
             chon = st.selectbox("Lần thi", gcn, key="pt_gcn",
                                 format_func=lambda q: "Lần " + str(int(os.path.basename(q)[20:23])))
             with open(chon, encoding="utf-8", errors="replace") as f:
-                st.code(f.read(), language="text")
-            st.caption("Giấy chứng nhận hiển thị nguyên văn như lúc in sau mỗi lần thi; script kiểm tra đối chiếu từng dòng "
-                       "của giấy với nhật ký và tệp kết quả.")
+                gcn_txt = f.read()
+            st.code(gcn_txt.replace("Gửi mã dòng cuối này cho thầy. Thầy kiểm tra bằng:",
+                                    "Mã dòng cuối dùng để đối chiếu. Kiểm tra bằng:"), language="text")
+            st.caption("Giấy chứng nhận do chương trình thi in sau mỗi lần thi. Bản hiển thị giữ nguyên mọi số liệu và mã, "
+                       "chỉ viết gọn câu hướng dẫn ở cuối giấy; script kiểm tra đối chiếu từng dòng của tệp giấy gốc "
+                       "với nhật ký và tệp kết quả.")
     ui.section("Tổng hợp", f"Trung bình ± độ lệch chuẩn: {len(d10)} lần đúng quy trình và cả {n_lan} lần.")
     hang = []
     for nhan, c in CHI_SO:
@@ -349,7 +357,7 @@ with tabs["Thử sửa nhật ký"]:
     nhan = [f"Dòng {e.get('i')}: {e.get('loai')}"
             + (f" lần {e['noi_dung']['lan']}" if isinstance(e.get("noi_dung"), dict) and "lan" in e["noi_dung"] else "") for e in E]
     mac_dinh = next((k for k, e in enumerate(E) if e.get("loai") == "ket_qua"), 0)
-    chon = st.selectbox("Dòng sẽ sửa (dòng kết quả: tăng điểm Macro-F1)", list(range(len(E))), index=mac_dinh,
+    chon = st.selectbox("Dòng sẽ sửa (dòng kết quả thì tăng điểm Macro-F1, dòng khác thì đổi một chữ số)", list(range(len(E))), index=mac_dinh,
                         format_func=lambda k: nhan[k], key="pt_dong")
     if st.button("Sửa bản sao và kiểm tra", key="pt_pha"):
         with open(NHAT_KY, encoding="utf-8") as f:
@@ -405,7 +413,8 @@ with tabs["Cách thi và giới hạn"]:
         "3. **Số ngẫu nhiên công khai.** Đúng phút đã báo, NIST Randomness Beacon phát một số ngẫu nhiên 512 bit; số này là "
         "chuỗi bốc đề.\n"
         "4. **Bốc đề.** Hạt giống = SHA-256(mã bảng kê, số lần thi, mã niêm phong, r, chuỗi NIST). Đề được bốc là đề thứ "
-        "(hạt giống mod n) trong n đề chưa dùng, xếp theo tên; đề đã bốc không dùng lại.\n"
+        "(hạt giống mod n) + 1 trong n đề chưa dùng xếp theo tên, đúng số thứ tự in trên giấy chứng nhận (ví dụ thứ 14/20); "
+        "đề đã bốc không dùng lại.\n"
         "5. **Chấm và ghi nhận.** Module chấm, lưu dự đoán, ghi nhật ký móc xích và in giấy chứng nhận.")
     ui.section("Cơ chế bảo đảm")
     st.markdown(

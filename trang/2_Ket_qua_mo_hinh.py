@@ -22,7 +22,7 @@ ui.header("Kết quả mô hình trên tập test cũ (thăm dò)",
           [("Mô hình chính", main), ("Dòng test", f"{R['test_rows']:,}"),
            ("Python", env.get("python", "?")), ("scikit-learn", env.get("sklearn", "?"))])
 
-ui.note(f"Huấn luyện trên: {R['trained_on']}. Tập test giữ phân bố thật, không cân bằng lại, "
+ui.note(f"Huấn luyện trên: {str(R['trained_on']).replace('train only', 'chỉ tập train').replace('trên val)', 'trên validation)')}. Tập test giữ phân bố thật, không cân bằng lại, "
         "mô hình chính được chọn trên validation. "
         + R.get("test_opening_note", "Test cũ (chia theo dòng) đã được chấm hai lần (28/10 và 31/10) nên chỉ là số thăm dò; số chính thức ở trang Kết quả cuối.")
         + " Trang Giám sát Gateway phát lại một mẫu dòng test chỉ để đo hiệu năng.")
@@ -119,7 +119,7 @@ with tabs[1]:
     if "recall" in pcd.columns:
         weak = [c for c in pcd.index if float(pcd.loc[c, "recall"]) < 0.5]
         if weak:
-            ui.note("Lớp có recall dưới 0,5: " + ", ".join(f"{c} ({float(pcd.loc[c, 'recall']):.3f})" for c in weak), "warn")
+            ui.note("Lớp có recall dưới 0.5: " + ", ".join(f"{c} ({float(pcd.loc[c, 'recall']):.3f})" for c in weak), "warn")
     tc = m.get("top_confusions", [])
     if tc:
         ui.section("Các cặp nhầm nhiều nhất")
@@ -169,7 +169,7 @@ if os.path.exists(mlp_path):
                                        "Detection (%)": "{:.2f}", "Dung lượng (MB)": "{:,.2f}",
                                        "Trễ 1 dòng p50 (ms)": "{:.3f}", "p95 (ms)": "{:.3f}", "p99 (ms)": "{:.3f}",
                                        "Thông lượng cả lô (dòng/s)": "{:,.0f}"}))
-        ui.note("Cột Dung lượng ở bảng trên tính 1 MB = 1.000.000 byte, còn các tab khác tính 1 MB = 1.048.576 byte, "
+        ui.note("Cột Dung lượng ở bảng trên tính 1 MB = 1,000,000 byte, còn các tab khác tính 1 MB = 1,048,576 byte, "
                 f"nên cùng một tệp mô hình hiện ra hai con số hơi khác nhau ({mk}: {M[mk]['size_mb']:,.2f} so với "
                 f"{models[mk]['file_mb'] if mk in models else mm['file_mb']:,.1f}).")
         ui.section("F1 theo từng lớp (validation)")
@@ -184,7 +184,7 @@ if os.path.exists(mlp_path):
         if os.path.exists(lat1_path):
             L1 = json.load(open(lat1_path, encoding="utf-8"))
             ui.section("Độ trễ 1 dòng, 1 luồng CPU",
-                       f"Đo trên 1.000 dòng validation, bỏ 50 lần đầu. {mk} được đo lại cùng điều kiện để đối chiếu.")
+                       f"Đo trên 1,000 dòng validation, bỏ 50 lần đầu. {mk} được đo lại cùng điều kiện để đối chiếu.")
             lk = L1.get("main_model", "HGB_B")
             ldf = pd.DataFrame({k: {"p50 (ms)": L1[k]["p50_ms"], "p95 (ms)": L1[k]["p95_ms"],
                                     "p99 (ms)": L1[k]["p99_ms"]} for k in (lk, "MLP")}).T

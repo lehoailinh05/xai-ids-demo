@@ -108,10 +108,17 @@ with tabs["Theo lớp"]:
     df = pd.DataFrame(rows)
     dv = df.copy()
     for k in ("Recall đã thấy", "Recall chưa thấy"):
-        dv[k] = ["–" if pd.isna(x) else f"{x:.4f}" for x in df[k]]
-    st.dataframe(dv, hide_index=True, width="stretch", column_config={
-        k: st.column_config.NumberColumn(format="%.4f") for k in ["Precision", "Recall", "Wilson thấp", "Wilson cao", "F1",
-                                                                  "Recall cw_sqrt", "F1 cw_sqrt"]})
+        dv[k] = ["–" if pd.isna(x) else vn(float(x)) for x in df[k]]
+    def _o(k=4):
+        def f(x):
+            try:
+                return "–" if x is None or pd.isna(x) else (nghin(x) if k == 0 else vn(float(x), k))
+            except (TypeError, ValueError):
+                return x
+        return f
+    _dd = {k: _o() for k in ["Precision", "Recall", "Wilson thấp", "Wilson cao", "F1", "Recall cw_sqrt", "F1 cw_sqrt"]}
+    _dd["Dòng"] = _o(0)
+    st.dataframe(dv.style.format(_dd), hide_index=True, width="stretch")
     import altair as alt
     bd = pd.concat([pd.DataFrame({"Lớp": df["Lớp"], "Mô hình": "HGB_B", "Giá trị": df["Recall"]}),
                     pd.DataFrame({"Lớp": df["Lớp"], "Mô hình": "cw_sqrt", "Giá trị": df["Recall cw_sqrt"]})], ignore_index=True)
@@ -175,9 +182,16 @@ with tabs["Từng tệp nguồn"]:
                               "recall_cw_sqrt": "Recall cw_sqrt"})
         v["Nhầm nhiều nhất"] = v["Nhầm nhiều nhất"].fillna("–")
         cot = ["Tệp", "Lớp", "Tách theo", "Dòng", "Recall HGB_B", "Nhầm nhiều nhất", "Tỷ lệ nhầm", "Recall cw_sqrt"]
-        st.dataframe(v[cot].sort_values(["Lớp", "Recall HGB_B"]), hide_index=True, width="stretch", height=520, column_config={
-            "Recall HGB_B": st.column_config.NumberColumn(format="%.4f"), "Recall cw_sqrt": st.column_config.NumberColumn(format="%.4f"),
-            "Tỷ lệ nhầm": st.column_config.NumberColumn(format="%.3f")})
+        def _o(k=4):
+            def f(x):
+                try:
+                    return "–" if x is None or pd.isna(x) else (nghin(x) if k == 0 else vn(float(x), k))
+                except (TypeError, ValueError):
+                    return x
+            return f
+        st.dataframe(v[cot].sort_values(["Lớp", "Recall HGB_B"]).style.format(
+            {"Recall HGB_B": _o(4), "Recall cw_sqrt": _o(4), "Tỷ lệ nhầm": _o(3), "Dòng": _o(0)}),
+            hide_index=True, width="stretch", height=min(520, 35 * (len(v) + 1) + 3))
         ui.note("UDP flood (DoS) bị nhầm thành DDoS 78–91%; các tệp Web bị nhầm thành Recon 47–81%; tệp Benign duy nhất bị nhầm thành Recon 35%.")
 
 # ------------------------------------------------------------------ so sánh hai mô hình

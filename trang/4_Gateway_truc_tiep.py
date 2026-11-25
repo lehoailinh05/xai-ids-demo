@@ -181,6 +181,8 @@ def live_panel():
     if S_.get("nguon") == "file":
         st.caption(f"Nguồn: file tải lên “{S_.get('ten', '')}”, phát {n_:,} dòng đúng thứ tự trong file.")
     pend = prog["pending"]
+    dang_gt = 1 if pend else 0   # bộ giải thích làm lần lượt: còn cảnh báo chưa xong thì đúng 1 cái đang được giải thích
+    cho = pend - dang_gt          # số cảnh báo nằm trong hàng đợi (không vượt QMAX)
     la = prog.get("last_alert")
     if prog["alerts"]:
         msg = f"PHÁT HIỆN TẤN CÔNG: {prog['alerts']:,} dòng bị báo là tấn công"
@@ -190,16 +192,17 @@ def live_panel():
     ui.strip([
         ("Đã phát", f"{prog['processed']:,}/{n_:,}", f"{prog['processed'] / n_ * 100:.0f}%", "info"),
         ("Cảnh báo", f"{prog['alerts']:,}", "dòng bị báo là tấn công", "alert"),
-        ("Chờ giải thích", f"{pend}", f"tối đa {gw.QMAX}", "warn" if pend >= 0.6 * gw.QMAX else ""),
+        ("Chờ giải thích", f"{cho}", f"tối đa {gw.QMAX}" + (", 1 đang giải thích" if dang_gt else ""),
+         "warn" if cho >= 0.6 * gw.QMAX else ""),
         ("Đã giải thích", f"{prog['explained']:,}", "", "ok"),
         ("Bị bỏ giải thích", f"{prog['dropped']:,}", "hàng đợi đầy" if prog["dropped"] else "", "warn" if prog["dropped"] else ""),
     ], title=("Đang chạy" if alive else ("Đã dừng" if S_.get("stopped") else "Đã xong")))
 
-    w = min(pend / gw.QMAX, 1.0) * 100
-    color = ui.ALERT if pend >= gw.QMAX else (ui.WARN if pend >= 0.6 * gw.QMAX else ui.TEAL)
+    w = min(cho / gw.QMAX, 1.0) * 100
+    color = ui.ALERT if cho >= gw.QMAX else (ui.WARN if cho >= 0.6 * gw.QMAX else ui.TEAL)
     st.markdown(
         f'<div style="margin:2px 0 14px 0"><div style="font-size:.8rem;color:{ui.MUTED};margin-bottom:4px">'
-        f'Hàng đợi giải thích: {pend}/{gw.QMAX}</div><div style="height:10px;background:{ui.LINE};border-radius:5px;'
+        f'Hàng đợi giải thích: {cho}/{gw.QMAX}{" · 1 cảnh báo đang được giải thích" if dang_gt else ""}</div><div style="height:10px;background:{ui.LINE};border-radius:5px;'
         f'overflow:hidden"><div style="height:10px;width:{w:.0f}%;background:{color}"></div></div></div>',
         unsafe_allow_html=True)
 

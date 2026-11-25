@@ -226,5 +226,5 @@ with tab_cmp:
                 "như khả năng chịu tải ở tốc độ đặt. Trên bản web, phiên 'chạy từ ứng dụng' đo trên máy chủ web dùng "
                 "chung, các phiên còn lại đo trên máy cá nhân của nhóm: không so trực tiếp hai loại với nhau.", "warn")
         ui.note("Phiên có ghi 'thử tải giả lập' thêm độ trễ nhân tạo cho bước giải thích để kiểm tra hàng đợi; "
-                "đó không phải số đo thật. Luồng 1.000 dòng có rất ít dòng Benign, nên không dùng tỷ lệ báo động "
+                "đó không phải số đo thật. Luồng 1,000 dòng có rất ít dòng Benign, nên không dùng tỷ lệ báo động "
                 "giả của luồng để kết luận; dùng số trên toàn bộ tập test.")
