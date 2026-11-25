@@ -94,7 +94,21 @@ Trong terminal VS Code có `(venv_thu)`:
 Màn hình phải có "Gom vào kho Git trống D:\doan\demo_web" và **XONG**. Script:
 - chép 12 đề đã thi; **không** đọc, **không** chép 8 đề còn niêm phong và thư mục `bi_mat`;
 - vá vài đường dẫn kiểu Windows để chạy được trên máy Linux của Streamlit;
-- đặt giờ Việt Nam cho đồng hồ và nhật ký của demo khi chạy trên máy chủ (máy chủ dùng giờ UTC);
+- đặt giờ Việt Nam cho đồng hồ và nhật ký của demo khi chạy trên máy chủ (máy chủ dùng giờ UTC), và trả lại giờ sửa gốc
+  của tệp dữ liệu (Git không giữ giờ sửa tệp), để "ghi lúc" và thứ tự các phiên gateway giống bản trên máy;
+- thẻ "Máy chạy demo" ghi `Streamlit Cloud`; các câu nói số đo lấy ở đâu (thanh trái, trang Tổng quan SOC, trang Giám sát
+  Gateway) nói rõ: phiên ghi sẵn đo trên máy cá nhân, phiên chạy trên web đo trên máy chủ web dùng chung;
+- các câu "trên máy này" (người xem web hiểu là máy của họ) ghi rõ ở đâu: độ trễ trong bảng Hiệu năng mô hình đo trên máy
+  nhóm; thẻ tài nguyên ở Điều tra cảnh báo đo trên máy chủ web; Kết quả cuối và Phòng thi kín tính mã băm trên bản sao đã
+  đưa lên; trang Phòng thi kín chỉ sang trang Phòng thi: tự thi cho người muốn thi thử;
+- không nhắc thầy, tên kênh nhắn tin (Zalo) hay "người ngoài nhóm": bỏ câu "Cỡ test… chưa có ý kiến khác của thầy" ở Kết
+  quả cuối; trang Phòng thi kín thay bằng bản web (thẻ Cách thi và giới hạn viết lại: quy trình, cơ chế bảo đảm, sai lệch,
+  giới hạn; "mã lưu giữ độc lập" thay cho "mã người ngoài nhóm giữ"); ghi chú buổi thi 19/11, kết quả thử phá và câu giới
+  hạn của script kiểm tra viết lại theo cùng cách. Sự việc giữ nguyên. Giấy chứng nhận và tệp khóa có mã băm nên giữ nguyên
+  chữ gốc;
+- không đưa lên các phiên "chạy từ ứng dụng" ghi trên máy nhóm (`gateway_*_live.*`), để trên web nhãn này chỉ là phiên chạy
+  trên máy chủ web;
+- xác suất của cảnh báo gateway ghi thống nhất 1 chữ số thập phân (vd 64.5%) ở mọi trang; chuông cảnh báo ghi 3 chữ số;
 - bản web không ghi chữ "Nhóm 01" và ghi "Chuyên đề tốt nghiệp" thay cho "Đồ án tốt nghiệp" (demo trên máy giữ nguyên); không chép các thư mục sao lưu cũ `sao_luu_*`;
 - viết `requirements.txt` lấy **đúng phiên bản** các gói đang cài trong venv_thu (cả streamlit, starlette, uvicorn);
 - tạo `.gitattributes` để Git giữ nguyên từng byte (không đổi xuống dòng CRLF thành LF). Thiếu tệp này thì mã băm
@@ -161,6 +175,18 @@ Bấm **Deploy**, chờ 5 đến 10 phút. Đóng Notepad, **không lưu**. Khi 
 
 ### B10. Mở cho mọi người xem
 
+Trước khi mở (khuyên dùng): đặt **mã vào** cho hai việc ghi vào sổ công khai (nộp dữ liệu, bốc đề). Sổ chỉ ghi thêm,
+không xóa được: không có mã thì người lạ có link cũng ghi được tên, ghi chú tùy ý vào sổ, và bốc hết các đề còn lại của
+kho diễn tập (mỗi địa chỉ được 10 lượt bốc một giờ). Xem các trang, tải tệp và kiểm tra sổ thì không cần mã.
+- Nghĩ một mã 6–12 ký tự, chỉ chữ và số, không dấu cách. Mã này gửi cho thầy và hội đồng kèm đường link (khác với khóa
+  và token: hai thứ đó không gửi cho ai).
+- Trong app: **Manage app** → **⋮** → **Settings** → **Secrets**, thêm một dòng rồi **Save**:
+
+        PHONG_THI_MA_VAO = "mã của nhóm"
+
+- **Manage app** → **⋮** → **Reboot app**. Trang **Phòng thi: tự thi** hiện ô "Mã vào (nhóm cấp kèm đường link)".
+  Mã vào không nằm trong niêm phong, nên đặt, đổi hay bỏ mã không đổi mã niêm phong.
+
 Kho demo là Private nên app mặc định chỉ chủ tài khoản xem được (mỗi tài khoản được 1 app riêng tư). Trong app, bấm
 **Share** (góc phải trên) → **Make this app public**. Sau đó ai có link cũng mở được.
 
@@ -180,6 +206,11 @@ Kho demo là Private nên app mặc định chỉ chủ tài khoản xem đượ
 - App ngủ sau một thời gian không ai vào. Người vào đầu tiên chờ khoảng 1 phút; sổ tự lấy lại từ GitHub.
 - Tệp người khác nộp mà không chọn "cho mọi người tải" sẽ mất khi app khởi động lại. Kết quả và mã băm vẫn còn trong sổ.
 - Trang Phòng thi kín trên web báo khoảng 8 LƯU Ý "không có tệp đề", vì 8 đề còn niêm phong cố ý không đưa lên. Không có SAI là đúng.
+- Máy chủ web dùng chung cho mọi người xem:
+  - trang Điều tra cảnh báo: quyết định và ghi chú của mỗi người chỉ lưu trong phiên của người đó (người khác không thấy,
+    tải lại trang thì mất; bấm Tải nhật ký để giữ). Các quyết định nhóm lưu khi thử trên máy hiện là "nhật ký có sẵn";
+  - mỗi lúc chỉ chạy được một gateway (trang Tổng quan SOC và Gateway trực tiếp). Người bấm sau được báo chờ vài phút.
+    Lý do: các phiên không ghi đè nhật ký của nhau, và máy chủ miễn phí không hết bộ nhớ (mỗi gateway khoảng 0,5 GB).
 - Muốn cập nhật web sau khi sửa demo: chạy lại `gom_demo_len_web.py` (xóa bản gom cũ, giữ nguyên `.git`), rồi trong
   GitHub Desktop bấm Commit → Push origin. App tự cập nhật.
 - Không sửa thư mục `phong_thi_web` và các tệp lõi trong `phong_thi_kin` sau khi niêm phong; phòng sẽ tự khóa thi.

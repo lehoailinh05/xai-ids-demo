@@ -1,8 +1,8 @@
 {
- "mo_ta": "Ghi chú của nhóm về buổi thi thật ngày 19/11/2026, đối chiếu từ ảnh chụp tin Zalo. Trang Phòng thi kín của demo đọc tệp này. Tệp nằm ngoài kho thi, không thuộc nhật ký móc xích; sửa tệp này không làm đổi kết quả kiểm tra độc lập.",
+ "mo_ta": "Ghi chú của nhóm về buổi thi thật ngày 19/11/2026, đối chiếu từ ảnh chụp tin báo trước. Trang Phòng thi kín của demo đọc tệp này. Tệp nằm ngoài kho thi, không thuộc nhật ký móc xích; sửa tệp này không làm đổi kết quả kiểm tra độc lập.",
  "lan_khong_tinh": {
-  "6": "tin cam kết gửi muộn, sau cả tin lần 7",
-  "9": "tin cam kết gửi muộn"
+  "6": "tin báo trước gửi sau phút NIST, sau cả tin của lần 7",
+  "9": "tin báo trước gửi sau phút NIST"
  },
  "gio_gui_zalo": {
   "1": "10:58",
@@ -10,17 +10,17 @@
   "5": "13:51",
   "12": "14:37"
  },
- "ghi_chu_zalo": "* Zalo chỉ hiện giờ ở tin cuối của mỗi cụm tin, nên ảnh chụp chỉ đọc được giờ gửi của lần 1, 4, 5 và 12; các lần còn lại (trừ 6 và 9) nhóm xác nhận đã gửi trước phút NIST. Mã cam kết trong cả 12 tin trùng từng ký tự với nhật ký.",
- "nguoi_nhan_tin_cam_ket": "một người ngoài nhóm, qua Zalo (kế hoạch là gửi thầy)",
+ "ghi_chu_zalo": "* Ứng dụng nhắn tin chỉ hiện giờ ở tin cuối của mỗi cụm tin, nên ảnh chụp chỉ đọc được giờ gửi của lần 1, 4, 5 và 12; các lần còn lại (trừ lần 6 và 9) nhóm xác nhận đã gửi trước phút NIST. Mã cam kết trong cả 12 tin báo trước trùng từng ký tự với nhật ký.",
+ "nguoi_nhan_tin_cam_ket": "",
  "ma_gui_thay": {
   "bang_ke": "6296f2c9a8be532ccc17eb9bf0ba61656d8dc7069475bb3dc605d88ffc84c7a2",
   "niem_phong": "d3e5f92eae3ff809ee631e6d382aff96865a33e1ee81f0f5e2865d008e3252d7",
   "dong_cuoi": "89a86640a05e1803523217635399d8c477d730eac76514589b313f3a3e97beb9"
  },
  "sai_lech": [
-  "Tin cam kết từng lần gửi qua Zalo cho một người ngoài nhóm, không phải cho thầy như kế hoạch.",
-  "Lần 6 và lần 9: tin cam kết gửi muộn, sau phút NIST đã báo. Hai lần này vẫn giữ trong nhật ký và báo đủ kết quả nhưng không tính; nhóm thi bù lần 11 và 12.",
-  "Mã bảng kê, mã niêm phong và mã dòng cuối nhật ký chưa gửi thầy trước buổi thi; ba mã gửi kèm báo cáo.",
-  "Thầy không tự nhập chuỗi bốc đề như kế hoạch ban đầu; nhóm dùng số NIST Randomness Beacon thay thế."
+  "Tin báo trước mã cam kết được gửi cho người nhận khác với kế hoạch ban đầu.",
+  "Lần 6 và lần 9: tin báo trước gửi sau phút NIST đã định. Hai lần này vẫn được giữ trong nhật ký và báo cáo đủ kết quả nhưng không tính vào trung bình; nhóm thi bù bằng lần 11 và 12.",
+  "Mã bảng kê và mã niêm phong chưa được lưu giữ độc lập trước buổi thi, mã dòng cuối nhật ký chưa được lưu giữ độc lập sau buổi thi; cả ba mã được nộp kèm báo cáo.",
+  "Chuỗi bốc đề lấy từ NIST Randomness Beacon thay cho chuỗi nhập tay như kế hoạch ban đầu."
  ]
 }

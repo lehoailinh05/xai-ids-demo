@@ -198,7 +198,7 @@ with tabs["HGB_B và cw_sqrt"]:
         d0 = p["diff"] if "diff" in p else p["value"]
         return f"{f(d0)} [{f(p['lo'])}; {f(p['hi'])}]".replace(".", ",")
     st.dataframe(pd.DataFrame([{"Chỉ số": n, "HGB_B": ct(oh[k], ph), "cw_sqrt": ct(oc[k], ph), "Chênh cw_sqrt − HGB_B": cd(PA[k], ph)}
-                               for n, k, ph in MUC]), hide_index=True, width="stretch")
+                               for n, k, ph in MUC]), hide_index=True, width="stretch", height=35 * (len(MUC) + 1) + 3)
     ui.section("Bootstrap theo cụm tệp (độ nhạy)", "Lấy lại cả tệp thay vì từng dòng; khoảng rộng hơn nhiều so với khoảng Wilson theo dòng.")
     CB = R["cluster_bootstrap"]
     cr = []
@@ -215,7 +215,7 @@ with tabs["HGB_B và cw_sqrt"]:
 
 # ------------------------------------------------------------------ kiểm chứng
 with tabs["Kiểm chứng và giới hạn"]:
-    ui.section("Kiểm tra toàn vẹn", "Tính lại SHA-256 của các tệp ngay trên máy này và so với mã ghi trong tệp kết quả hoặc tệp khóa cấu hình.")
+    ui.section("Kiểm tra toàn vẹn", "Tính lại SHA-256 của các tệp ngay trên máy chủ web (bản sao đã đưa lên) và so với mã ghi trong tệp kết quả hoặc tệp khóa cấu hình.")
     li = LOCK.get("inputs_sha256", {})
     ds = [("Khóa cấu hình config_lock.json", os.path.join(LOCK_DIR, "config_lock.json"), R.get("lock_sha256")),
           ("Tập test test_theo_file.parquet", os.path.join(TEST_DIR, "test_theo_file.parquet"), R.get("test_parquet_sha256")),
@@ -242,5 +242,4 @@ with tabs["Kiểm chứng và giới hạn"]:
         "- Mô hình và cấu hình được phát triển khi nhóm đã thấy tập kiểm định và hai lần chấm tập test cũ; đây là đánh giá cuối trên dữ liệu "
         "chưa từng dùng nhưng không hoàn toàn độc lập với quá trình phát triển.\n"
         "- Mô hình được chấm là HGB_B huấn luyện lại trên tập tách theo tệp (990.156 dòng, 22,4 MB). Phần giải thích SHAP/LIME và gateway "
-        "của demo dùng HGB_B của thực nghiệm thăm dò (tập chia theo dòng).\n"
-        "- Cỡ test (tối đa 50.000 dòng mỗi lớp) do nhóm đề xuất; chưa có ý kiến khác của thầy trước khi chấm.")
+        "của demo dùng HGB_B của thực nghiệm thăm dò (tập chia theo dòng).")

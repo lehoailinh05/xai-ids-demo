@@ -409,7 +409,7 @@ def chuong_html(thap, ds):
     if thap:
         dong = "".join(
             f'<div class="bi"><span class="bd"></span><span class="bt"><b>{esc(pred)}</b> · dòng #{i}</span>'
-            f'<span class="bp">p = {p:.2f}</span></div>'.replace("p = 0.", "p = 0,").replace("p = 1.", "p = 1,")
+            f'<span class="bp">p = {p:.3f}</span></div>'.replace("p = 0.", "p = 0,").replace("p = 1.", "p = 1,")
             for i, pred, p in ds)
         them = (f'<div class="bm">… và {thap - len(ds)} cảnh báo khác</div>' if thap > len(ds) else "")
         than = dong + them
@@ -475,7 +475,7 @@ def sidebar_may():
 
 
 def sidebar_footer():
-    st.sidebar.caption("Chuyên đề tốt nghiệp. Dữ liệu CICIoT2023. Mọi số đo lấy trên máy cá nhân, "
+    st.sidebar.caption("Chuyên đề tốt nghiệp. Dữ liệu CICIoT2023. Số đo có sẵn (phiên đã ghi, bảng kết quả) lấy trên máy cá nhân; chạy trực tiếp trên web thì đo trên máy chủ web dùng chung, "
                        "không suy ra cho thiết bị biên hay yêu cầu thời gian thực.")
 
 

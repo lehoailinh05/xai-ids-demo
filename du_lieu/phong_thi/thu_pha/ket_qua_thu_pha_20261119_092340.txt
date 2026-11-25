@@ -1,7 +1,7 @@
 THỬ PHÁ TRÊN BẢN SAO KHO DIỄN TẬP - 20261119_092340
 Python: C:\Users\Lenovo\AppData\Local\Programs\Python\Python314\python.exe
 Kho gốc: D:\doan\phong_thi\dien_tap
-Số lần thi: 10 | mã dòng cuối (đóng vai mã thầy giữ): ffc68f6a7287abaa43bc5bddbd4436883d6a75e633cffb0b3c9ccf859e7ea8b3
+Số lần thi: 10 | mã dòng cuối (đóng vai mã lưu giữ độc lập): ffc68f6a7287abaa43bc5bddbd4436883d6a75e633cffb0b3c9ccf859e7ea8b3
 
 ========================================================================
 PHÉP THỬ 0: Bản sao nguyên vẹn (đối chứng)
@@ -124,9 +124,9 @@ CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi gi�
 
 ========================================================================
 PHÉP THỬ 4: Đổi đề đã bốc của lần 1 rồi tính lại TOÀN BỘ mã móc xích
-Mong đợi: báo SAI, cả khi có mã thầy giữ
+Mong đợi: báo SAI, cả khi có mã lưu giữ độc lập
 Thực tế: [SAI] lần 1: tính lại ra đề de_001, nhật ký ghi de_002
-         kèm mã thầy giữ: [SAI] mã thầy đã nhận KHÔNG có trong nhật ký: nhật ký đã bị viết lại
+         kèm mã lưu giữ độc lập: [SAI] mã đối chiếu KHÔNG có trong nhật ký: nhật ký đã bị viết lại
 Kết luận: ĐÚNG như mong đợi
 
 KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t04_doi_de_viet_lai_chuoi
@@ -206,7 +206,7 @@ KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t0
 
 1. Nhật ký móc xích
   [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối 66e2079943ad87eac5929dd89ac669c357b9f554e0a6c81110174c5ab90709e8
-  [SAI] mã thầy đã nhận KHÔNG có trong nhật ký: nhật ký đã bị viết lại
+  [SAI] mã đối chiếu KHÔNG có trong nhật ký: nhật ký đã bị viết lại
 
 2. Niêm phong và bảng kê
   [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd
@@ -664,9 +664,9 @@ CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi gi�
 
 ========================================================================
 PHÉP THỬ 10: Viết lại trọn vẹn lần thi cuối bằng số bí mật mới (giới hạn đã biết)
-Mong đợi: không có mã thầy giữ: KHỚP; có mã thầy giữ: báo SAI
-Thực tế: không có mã thầy giữ: KHỚP TOÀN BỘ (không phát hiện được)
-         kèm mã thầy giữ: [SAI] mã thầy đã nhận KHÔNG có trong nhật ký: nhật ký đã bị viết lại
+Mong đợi: không có mã lưu giữ độc lập: KHỚP; có mã lưu giữ độc lập: báo SAI
+Thực tế: không có mã lưu giữ độc lập: KHỚP TOÀN BỘ (không phát hiện được)
+         kèm mã lưu giữ độc lập: [SAI] mã đối chiếu KHÔNG có trong nhật ký: nhật ký đã bị viết lại
 Kết luận: ĐÚNG như mong đợi
 
 KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t10_viet_lai_nhat_quan
@@ -745,7 +745,7 @@ KIỂM TRA ĐỘC LẬP PHÒNG THI: D:\doan\phong_thi\thu_pha\20261119_092340\t1
 
 1. Nhật ký móc xích
   [ĐẠT] 42 dòng, móc xích liền mạch, mã dòng cuối c60d7dcd8ff89ec95273dbb20f3b297462930f865d04c7bf8e2b1d1caf408fe1
-  [SAI] mã thầy đã nhận KHÔNG có trong nhật ký: nhật ký đã bị viết lại
+  [SAI] mã đối chiếu KHÔNG có trong nhật ký: nhật ký đã bị viết lại
 
 2. Niêm phong và bảng kê
   [ĐẠT] niêm phong dòng 2: nội dung khớp mã 88849d12e16eff5f356a7b070a4e843fbb85d08e08b3e17cef4a7e5883c2dedd

@@ -3,6 +3,7 @@ dữ liệu có nhãn để ra một bài thi cho mô hình đã niêm phong, ho
 Mọi bước ghi vào sổ công khai móc xích; ai cũng kiểm tra lại được (script kiểm tra viết riêng, không gọi mã module).
 Kho thật của đợt thi 19/11 KHÔNG nằm ở đây (xem trang Phòng thi kín)."""
 import datetime
+import hmac
 import json
 import os
 import sys
@@ -26,6 +27,14 @@ MAU = os.path.join(GOC, "data_sample", "sample_demo_by_class_with_label.csv")
 
 def vn(x, k=4):
     return "-" if x is None else f"{x:.{k}f}".replace(".", ",")
+
+
+def nghin(n):
+    return f"{int(n):,}".replace(",", ".")
+
+
+def pt1(x):
+    return f"{x:.1%}".replace(".", ",")
 
 
 def gio(s):
@@ -52,7 +61,7 @@ def bang_ket_qua(kq):
     """Bảng chỉ số chính, từng lớp và ma trận nhầm lẫn của từng mô hình."""
     dc = kq.get("doi_chieu_train")
     if dc:
-        ui.note(f"Đối chiếu với train: {dc['so_dong_da_thay']:,}/{dc['so_dong']:,} dòng ({dc['ti_le_da_thay']:.1%}) có "
+        ui.note(f"Đối chiếu với train: {nghin(dc['so_dong_da_thay'])}/{nghin(dc['so_dong'])} dòng ({pt1(dc['ti_le_da_thay'])}) có "
                 "vector đặc trưng trùng y hệt một dòng train. Điểm trên các dòng này không nói lên khả năng gặp dữ liệu "
                 "mới; xem thêm dòng 'chỉ dòng chưa thấy'.", "warn" if dc["ti_le_da_thay"] > 0.05 else "info")
     hang = []
@@ -60,7 +69,7 @@ def bang_ket_qua(kq):
         for nhan, cs in (("tất cả dòng", v["chi_so"]), ("chỉ dòng chưa thấy", v.get("chi_so_chua_thay"))):
             if not cs:
                 continue
-            r = {"Mô hình": ten, "Trên": nhan, "Số dòng": f"{cs['so_dong']:,}", "Macro-F1": vn(cs["macro_f1"]),
+            r = {"Mô hình": ten, "Trên": nhan, "Số dòng": nghin(cs["so_dong"]), "Macro-F1": vn(cs["macro_f1"]),
                  "Accuracy": vn(cs["accuracy"]), "Báo động giả": vn(cs.get("bao_dong_gia")),
                  "Phát hiện tấn công": vn(cs.get("ty_le_phat_hien"))}
             for k, x in (cs.get("nham_cap") or {}).items():
@@ -72,7 +81,7 @@ def bang_ket_qua(kq):
         a, b = st.columns([1, 1])
         with a:
             st.caption(f"{ten}: từng lớp (Macro-F1 lấy trung bình trên {len(cs['lop'])} lớp có trong đề)")
-            st.dataframe(pd.DataFrame([{"Lớp": c, "Số dòng": f"{x['n']:,}", "Recall": vn(x["recall"]),
+            st.dataframe(pd.DataFrame([{"Lớp": c, "Số dòng": nghin(x["n"]), "Recall": vn(x["recall"]),
                                         "Precision": vn(x["precision"]), "F1": vn(x["f1"])}
                                        for c, x in cs["theo_lop"].items()]), hide_index=True, width="stretch")
         with b:
@@ -118,7 +127,7 @@ def hien_giay(P, g, khoa):
             ui.note(f"Lượt đã hủy: {g['huy']['ly_do']}. Số bí mật công bố: {g['huy'].get('r') or 'không có'}", "warn")
     else:
         nd = g["nop_de"]
-        st.markdown(f"**Tệp nộp:** {nd['ten_tep'] or '(không tên)'}, {nd['so_dong']:,} dòng, lúc "
+        st.markdown(f"**Tệp nộp:** {nd['ten_tep'] or '(không tên)'}, {nghin(nd['so_dong'])} dòng, lúc "
                     f"{gio(g['cac_dong']['nop_de']['luc'])}" + (f", người nộp: {nd['nguoi_nop']}" if nd.get("nguoi_nop") else ""))
         st.markdown("**SHA-256 của tệp** (tự băm tệp trên máy bạn, phải ra đúng mã này):")
         st.code(nd["du_lieu_sha256"], language=None)
@@ -142,7 +151,7 @@ def hien_giay(P, g, khoa):
     dau = g["dau_so_luc_cap"]
     st.markdown(f"**Mã đầu sổ lúc cấp giấy** (mã dòng {dau['dong']}, dòng cuối của sổ lúc giấy này được in):")
     st.code(dau["ma"], language=None)
-    st.caption("Lưu mã này lại. Sau này dán vào thẻ Kiểm tra sổ: nếu sổ bị cắt bớt đuôi hoặc bị thay thì mã sẽ không "
+    st.caption("Lưu mã này lại. Sau này dán vào thẻ Kiểm tra sổ: nếu sổ bị cắt bớt phần cuối hoặc bị thay thì mã sẽ không "
                "còn trong sổ. Mỗi lần mở lại giấy, mã này là dòng cuối của sổ lúc đó; mã cũ vẫn kiểm được.")
 
 
@@ -159,13 +168,29 @@ TT = P.thong_tin()
 mh0 = TT["mo_hinh"][0]
 kho = TT["kho"]
 ui.header("Phòng thi: tự thi",
-          "Ai cũng thi được cho mô hình đã niêm phong: nộp dữ liệu có nhãn, hoặc tự bốc một đề bằng chuỗi của mình. "
-          "Mọi bước ghi vào sổ công khai móc xích.",
+          ("Người có mã vào (nhóm cấp kèm đường link) thi được cho mô hình đã niêm phong: nộp dữ liệu có nhãn, hoặc tự "
+           "bốc một đề bằng chuỗi của mình. Mọi bước ghi vào sổ công khai móc xích; ai cũng xem và kiểm tra được sổ."
+           if TT["can_ma_vao"] else
+           "Ai cũng thi được cho mô hình đã niêm phong: nộp dữ liệu có nhãn, hoặc tự bốc một đề bằng chuỗi của mình. "
+           "Mọi bước ghi vào sổ công khai móc xích."),
           facts=[("Mô hình", f"{mh0['ten']} {mh0['sha256'][:8]}…"), ("Niêm phong", TT["ma_niem_phong"][:12] + "…"),
                  ("Sổ", f"{TT['so']['so_dong']} dòng"),
                  ("Kho", f"còn {kho['con_lai']}/{kho['so_de']} đề" if kho else "không có")])
 for x in TT["canh_bao"]:
     ui.note(x, "alert" if x.startswith("KHÓA") else "warn")
+
+CAN_MA = bool(TT["can_ma_vao"])
+NHAN_MA = "Mã vào (nhóm cấp kèm đường link)"
+GHI_CHU_MA = ("Nộp dữ liệu và bốc đề được ghi vĩnh viễn vào sổ công khai (sổ chỉ ghi thêm, không xóa được), nên cần mã vào "
+              "do nhóm cấp. Xem sổ, tải tệp và kiểm tra sổ thì không cần mã.")
+
+
+def dung_ma(nhap):
+    """So mã vào với bí mật của phòng (so trong thời gian không đổi). Phòng không đặt mã thì luôn đúng."""
+    if not CAN_MA:
+        return True
+    return hmac.compare_digest(str(nhap or "").strip().encode("utf-8"), str(P.ma_vao).encode("utf-8"))
+
 
 TEN = ["Thi bằng dữ liệu của bạn", "Bốc đề trong kho", "Sổ công khai", "Kiểm tra sổ", "Kết nối", "Cách hoạt động"]
 tabs = dict(zip(TEN, st.tabs(TEN)))
@@ -177,7 +202,7 @@ with tabs["Thi bằng dữ liệu của bạn"]:
                "được mô hình theo dữ liệu của bạn. Bạn giữ tệp gốc nên tự kiểm được mã băm.")
     gh = TT["gioi_han"]
     st.markdown(f"Tệp CSV (UTF-8, có thể nén .gz) hoặc Parquet, tối đa {gh['dung_luong_mb']} MB và "
-                f"{gh['so_dong_toi_da']:,} dòng. Cần đủ **{len(TT['dac_trung'])} cột đặc trưng** và cột nhãn "
+                f"{nghin(gh['so_dong_toi_da'])} dòng. Cần đủ **{len(TT['dac_trung'])} cột đặc trưng** và cột nhãn "
                 f"**{TT['cot_nhan']}** (một trong: {', '.join(TT['lop'])}). Thừa cột thì bỏ qua.")
     with st.expander("Danh sách cột cần có"):
         st.code(", ".join(TT["dac_trung"] + [TT["cot_nhan"]]), language=None)
@@ -190,12 +215,19 @@ with tabs["Thi bằng dữ liệu của bạn"]:
     ten_nop = a.text_input("Tên hoặc nhóm của bạn (tùy chọn, hiện công khai)", key="pt8_ten_nop", max_chars=60)
     ghi_chu = b.text_input("Ghi chú về dữ liệu (tùy chọn, hiện công khai)", key="pt8_ghi_chu", max_chars=300)
     cong_khai = st.checkbox("Cho mọi người tải tệp này về để tự kiểm tra lại", key="pt8_cong_khai")
+    ma_nop = None
+    if CAN_MA:
+        ma_nop = st.text_input(NHAN_MA, key="pt8_ma_vao_nop", type="password", max_chars=80)
+        st.caption(GHI_CHU_MA)
     if st.button("Nộp và chấm", key="pt8_nop", type="primary", disabled=f is None):
         try:
             HAN_NOP.dung(ai_dang_dung())
+            if not dung_ma(ma_nop):
+                raise LoiPhong("Mã vào không đúng.", 403)
             with st.spinner("Đang kiểm tệp và chấm..."):
                 g = P.nop_de(f.getvalue(), f.name, ghi_chu, ten_nop, cong_khai)
             st.session_state["pt8_giay_nop"] = g["ma_thi"]
+            st.session_state["pt8_ma_dung"] = True
         except LoiPhong as e:
             ui.note(e.thong_bao, "alert")
     if st.session_state.get("pt8_giay_nop"):
@@ -222,20 +254,31 @@ with tabs["Bốc đề trong kho"]:
         if g is None:
             a, b = st.columns(2)
             ten_boc = a.text_input("Tên của bạn (tùy chọn, hiện công khai)", key="pt8_ten_boc", max_chars=60)
-            ma_vao = b.text_input("Mã vào kho (do nhóm đưa)", key="pt8_ma_vao", type="password") if TT["can_ma_vao"] else None
+            ma_vao = b.text_input(NHAN_MA, key="pt8_ma_vao", type="password", max_chars=80) if CAN_MA else None
+            if CAN_MA:
+                st.caption(GHI_CHU_MA)
             if st.button("Bước 1: nhận mã cam kết", key="pt8_bat_dau", type="primary", disabled=kho["con_lai"] == 0):
                 try:
                     HAN_BOC.dung(ai_dang_dung())
-                    r = P.bat_dau_boc(ma_vao, ten_boc)
+                    r = P.bat_dau_boc((ma_vao or "").strip() or None, ten_boc)
                     st.session_state["pt8_luot"] = r["ma_thi"]
+                    st.session_state["pt8_ma_dung"] = True
                     st.rerun()
                 except LoiPhong as e:
                     ui.note(e.thong_bao, "alert")
-            with st.expander("Mở lại một lượt bốc theo mã (ví dụ B0007)"):
+            ds_boc = sorted(x["ma_thi"] for x in P.danh_sach() if x["loai"] == "Bốc đề")
+            with st.expander("Mở lại một lượt bốc đã có theo mã" + (f" (ví dụ {ds_boc[-1]})" if ds_boc else "")):
                 ma_cu = st.text_input("Mã lượt", key="pt8_ma_cu", max_chars=8)
                 if st.button("Mở", key="pt8_mo_cu") and ma_cu:
-                    st.session_state["pt8_luot"] = ma_cu.strip().upper()
-                    st.rerun()
+                    ma = ma_cu.strip().upper()
+                    if ma in ds_boc:
+                        st.session_state["pt8_luot"] = ma
+                        st.rerun()
+                    ui.note(f"Không có lượt bốc {ma} trong sổ. "
+                            + (f"Các lượt bốc đã có: {', '.join(ds_boc)}. " if ds_boc else "Chưa có lượt bốc nào. ")
+                            + ("Mã bắt đầu bằng N là bài nộp dữ liệu, xem ở thẻ Sổ công khai. " if ma.startswith("N") else "")
+                            + "Mã lượt do module cấp lần lượt khi có người bấm Bước 1, nên mã chưa cấp thì chưa mở được.",
+                            "warn")
         elif g["trang_thai"] == "cho_chuoi":
             ck = g["cam_ket"]
             ui.section(f"Lượt {g['ma_thi']}: mã cam kết đã công bố",
@@ -246,9 +289,21 @@ with tabs["Bốc đề trong kho"]:
                     "mật trước khi biết chuỗi của bạn.", "warn")
             t = st.text_input("Bước 2: gõ một chuỗi bất kỳ của bạn (4-200 ký tự), ví dụ tên bạn và vài số tùy ý",
                               key=f"pt8_t_{g['ma_thi']}", max_chars=200)
+            hoi_ma = CAN_MA and not st.session_state.get("pt8_ma_dung")
+            ma_tiep = st.text_input(NHAN_MA + ": nhập lại vì lượt này được mở lại theo mã", key="pt8_ma_vao_tiep",
+                                    type="password", max_chars=80) if hoi_ma else None
+
+            def kiem_ma_tiep():
+                if hoi_ma:
+                    HAN_BOC.dung(ai_dang_dung())
+                    if not dung_ma(ma_tiep):
+                        raise LoiPhong("Mã vào không đúng.", 403)
+                    st.session_state["pt8_ma_dung"] = True
+
             a, b = st.columns([1, 1])
             if a.button("Gửi chuỗi và bốc đề", key="pt8_gui", type="primary"):
                 try:
+                    kiem_ma_tiep()
                     with st.spinner("Đang mở cam kết, bốc đề và chấm..."):
                         P.nhan_chuoi(g["ma_thi"], t)
                     st.rerun()
@@ -256,6 +311,7 @@ with tabs["Bốc đề trong kho"]:
                     ui.note(e.thong_bao, "alert")
             if b.button("Hủy lượt này", key="pt8_huy"):
                 try:
+                    kiem_ma_tiep()
                     P.huy_luot(g["ma_thi"])
                     st.rerun()
                 except LoiPhong as e:
@@ -277,18 +333,18 @@ with tabs["Sổ công khai"]:
         hang = []
         for x in ds:
             r = {"Mã": x["ma_thi"], "Kiểu": x["loai"], "Lúc (giờ VN)": gio(x["luc"]), "Người": x.get("nguoi") or "",
-                 "Đề / tệp": x.get("de") or "", "Số dòng": f"{x['so_dong']:,}" if x.get("so_dong") else "",
+                 "Đề / tệp": x.get("de") or "", "Số dòng": nghin(x["so_dong"]) if x.get("so_dong") else "",
                  "Trạng thái": TRANG_THAI.get(x["trang_thai"], x["trang_thai"])}
             for m in ten_mh:
                 r[f"Macro-F1 {m}"] = vn((x.get("tom_tat") or {}).get(m, {}).get("macro_f1"))
-            r["Trùng train"] = f"{x['ti_le_da_thay']:.1%}" if x.get("ti_le_da_thay") is not None else ""
+            r["Trùng train"] = pt1(x["ti_le_da_thay"]) if x.get("ti_le_da_thay") is not None else ""
             hang.append(r)
         st.dataframe(pd.DataFrame(hang), hide_index=True, width="stretch", height=cao(len(hang)))
         chon = st.selectbox("Xem giấy chứng nhận của lần thi", [x["ma_thi"] for x in ds], key="pt8_xem")
         if chon:
             hien_giay(P, P.giay(chon), "so")
-    ui.section("Tải sổ và các tệp niêm phong", "Đủ để người ngoài tự chạy script kiểm tra trên máy của họ.")
-    st.markdown("**Mã đầu sổ hiện tại** (mã dòng cuối; lưu lại để sau này kiểm tra sổ có bị cắt đuôi không):")
+    ui.section("Tải sổ và các tệp niêm phong", "Đủ để bất kỳ ai tự chạy script kiểm tra trên máy của mình.")
+    st.markdown("**Mã đầu sổ hiện tại** (mã dòng cuối; lưu lại để sau này kiểm tra sổ có bị cắt bớt phần cuối hay không):")
     st.code(TT["so"]["dau_so"], language=None)
     c = st.columns(4)
     c[0].download_button("nhat_ky.jsonl (sổ)", P.so.van_ban(), "nhat_ky.jsonl", "application/x-ndjson", key="pt8_t_so")
@@ -308,18 +364,33 @@ with tabs["Kiểm tra sổ"]:
                "Script kiem_tra_phong_thi_web.py viết riêng, không gọi mã của module. Nó băm lại từng dòng sổ, tính lại "
                "từng hạt giống, từng đề, từng chỉ số từ ma trận nhầm lẫn, và so tệp đề, tệp dự đoán với mã trong sổ.")
     ma_dau = st.text_input("Mã đầu sổ bạn đã lưu trước đây (tùy chọn)", key="pt8_ma_dau", max_chars=80)
-    st.caption("Là mã của một dòng sổ, 64 ký tự: lấy ở 'Mã đầu sổ hiện tại' (thẻ Sổ công khai) hoặc 'Mã đầu sổ lúc "
-               "cấp giấy' trong giấy chứng nhận. Không phải mã cam kết c hay mã niêm phong. Để trống cũng được.")
-    so_cu = st.file_uploader("Hoặc nộp bản sổ (nhat_ky.jsonl) bạn đã tải về trước đây (tùy chọn)", key="pt8_so_cu")
+    st.caption("Dùng để kiểm tra sổ không bị cắt bớt hay thay thế kể từ lúc bạn lưu mã. Dán mã 64 ký tự bạn đã lưu: "
+               "'Mã đầu sổ lúc cấp giấy' trong giấy chứng nhận (tệp .txt có dòng 'Đầu sổ lúc cấp giấy'), hoặc 'Mã đầu sổ "
+               "hiện tại' ở cuối thẻ Sổ công khai. Không phải mã cam kết c hay mã niêm phong. Để trống cũng được.")
+    so_cu = st.file_uploader("Hoặc nộp bản sổ nhat_ky.jsonl bạn đã tải ở thẻ Sổ công khai trước đây (tùy chọn)",
+                             type=["jsonl"], key="pt8_so_cu")
     if st.button("Chạy kiểm tra", key="pt8_kt", type="primary"):
         from phong_thi_kin.kiem import chay_kiem_tra
         with st.spinner("Đang kiểm tra..."):
             kq = chay_kiem_tra(P, ma_dau.strip() or None)
         if so_cu is not None:
             cu, nay = so_cu.getvalue(), P.so.van_ban()
-            kq.them("Bản sổ bạn giữ", "ĐẠT" if nay.startswith(cu) else "SAI",
-                    "là phần đầu của sổ hiện tại (không dòng cũ nào bị sửa hay xóa)" if nay.startswith(cu)
-                    else "KHÔNG phải phần đầu của sổ hiện tại: sổ đã bị viết lại")
+            loi_dang = None
+            try:
+                dong_cu = [json.loads(x) for x in cu.decode("utf-8").splitlines() if x.strip()]
+                if not dong_cu:
+                    loi_dang = "tệp rỗng"
+                elif not all(isinstance(e, dict) and {"i", "loai", "truoc"} <= set(e) for e in dong_cu):
+                    loi_dang = "có dòng không đúng dạng một dòng sổ"
+            except (UnicodeDecodeError, ValueError):
+                loi_dang = "không đọc được thành các dòng JSON"
+            if loi_dang:
+                kq.them("Bản sổ bạn giữ", "LƯU Ý", f"tệp {so_cu.name} không phải sổ nhat_ky.jsonl ({loi_dang}), nên chưa "
+                        "kiểm. Tải sổ ở thẻ Sổ công khai, nút 'nhat_ky.jsonl (sổ)', giữ lại, rồi nộp tệp đó ở đây.")
+            else:
+                kq.them("Bản sổ bạn giữ", "ĐẠT" if nay.startswith(cu) else "SAI",
+                        f"{len(dong_cu)} dòng, là phần đầu của sổ hiện tại (không dòng cũ nào bị sửa hay xóa)"
+                        if nay.startswith(cu) else "KHÔNG phải phần đầu của sổ hiện tại: sổ đã bị viết lại")
         st.dataframe(pd.DataFrame([{"Mục": m, "Kết quả": k, "Chi tiết": c} for m, k, c in kq.dong]),
                      hide_index=True, width="stretch", height=cao(len(kq.dong)))
         n_sai = kq.dem("SAI")
@@ -353,6 +424,9 @@ with tabs["Kết nối"]:
             "GET  /exam/kiem-tra                     chạy script kiểm tra độc lập\n\n"
             "Ví dụ:  curl -X POST --data-binary @de_cua_toi.csv \"<địa chỉ demo>/exam/nop-de?ten_tep=de_cua_toi.csv\"",
             language=None)
+    if os.environ.get("XAIIDS_WEB") == "1":
+        st.caption("Bản web này chạy app_dashboard.py trên Streamlit Community Cloud nên không bật API; API dùng khi chạy demo "
+                   "trên máy bằng python app_web.py.")
     for m in TT["mo_hinh"]:
         if m["cho_tai"] and m["da_nap"] and st.button(f"Chuẩn bị tệp mô hình {m['ten']} để tải", key=f"pt8_mh_{m['ten']}"):
             b = P.tep_mo_hinh(m["ten"])
@@ -369,19 +443,26 @@ with tabs["Cách hoạt động"]:
                 "phòng tự khóa thi. Dòng đầu của sổ ghi mã niêm phong, nên sổ nào cũng gắn với đúng một niêm phong.")
     ui.section("Sổ công khai móc xích")
     st.markdown("Mỗi dòng sổ có trường `truoc` là SHA-256 của các byte dòng trước. Sửa, chèn hay xóa một dòng ở giữa là "
-                "đứt móc xích. Giấy chứng nhận ghi mã đầu sổ lúc cấp; ai giữ mã đó thì phát hiện được sổ bị cắt đuôi."
+                "đứt móc xích. Giấy chứng nhận ghi mã đầu sổ lúc cấp; người giữ mã này phát hiện được nếu sổ bị cắt bớt phần cuối."
                 + (" Sổ còn được đẩy lên GitHub sau mỗi bước, nên lịch sử commit là bản sao có giờ do GitHub ghi."
                    if TT.get("github") else ""))
-    ui.section("Giới hạn (nói thẳng)")
+    if CAN_MA:
+        ui.section("Mã vào")
+        st.markdown("Bản web này đặt mã vào cho hai việc ghi vào sổ: nộp dữ liệu và bốc đề. Sổ chỉ ghi thêm, không xóa "
+                    "được, nên mã vào giữ cho tên, ghi chú và lượt bốc trong sổ đều do người được cấp mã tạo ra, và giữ các "
+                    "đề còn lại của kho cho người được mời thi. Mã vào không thay đổi cách chấm, cách bốc đề hay cách kiểm "
+                    "tra sổ.")
+    ui.section("Giới hạn")
     st.markdown(
-        "- Lượt bốc chỉ kín đối với **chính người gõ chuỗi**: người đó biết mình gõ sau khi thấy mã cam kết. Nhóm vận "
-        "hành máy chủ nên biết số bí mật r; nếu nhóm tự giả làm người bốc thì chọn được chuỗi cho ra đề mong muốn. Vì vậy "
-        "chỉ lượt do người ngoài nhóm tự bấm mới có giá trị chứng minh, và người thứ ba muốn tin thì tự bốc một lượt.\n"
+        "- Lượt bốc chỉ kín đối với **chính người gõ chuỗi**: người đó gõ chuỗi sau khi đã thấy mã cam kết. Bên vận hành "
+        "máy chủ biết số bí mật r, nên nếu tự đóng vai người bốc thì có thể chọn chuỗi cho ra đề mong muốn. Vì vậy một "
+        "lượt bốc chỉ có giá trị chứng minh với chính người tự gõ chuỗi; ai muốn kiểm chứng thì tự bốc một lượt.\n"
         "- Kho đề trên web là **kho đề diễn tập** lấy từ test cuối đã chấm ngày 10/11, không tính điểm, nên điểm ở đây không phải kết quả "
         "mới. Kết quả thi thật trên tệp mới là đợt ngày 19/11 (trang Phòng thi kín); 8 đề còn lại của kho thật không đưa "
         "lên web.\n"
-        "- Bài thi bằng dữ liệu nộp lên chỉ nói lên mô hình làm thế nào trên **đúng dữ liệu đó**. Nếu dữ liệu trùng train "
-        "thì điểm cao giả; phòng thi báo tỉ lệ dòng trùng train khi có tệp đối chiếu.\n"
-        "- Mô hình cố định: cùng một tệp nộp lại sẽ ra đúng kết quả cũ. Phòng thi không sửa được overfitting đã có.\n"
+        "- Bài thi bằng dữ liệu nộp lên chỉ phản ánh kết quả của mô hình trên **đúng dữ liệu đó**. Nếu dữ liệu trùng với "
+        "tập huấn luyện thì điểm sẽ cao hơn thực tế; phòng thi báo tỉ lệ dòng trùng tập huấn luyện khi có tệp đối chiếu.\n"
+        "- Mô hình cố định: nộp lại cùng một tệp sẽ cho đúng kết quả cũ. Phòng thi chỉ đánh giá mô hình, không khắc phục "
+        "hiện tượng quá khớp (overfitting) nếu có.\n"
         "- Trên gói web miễn phí, máy chủ có thể khởi động lại; sổ khôi phục từ bản sao GitHub (nếu đã cấu hình), "
         "còn tệp dữ liệu nộp không công khai thì không giữ được qua lần khởi động lại.")

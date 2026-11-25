@@ -100,7 +100,9 @@ with tab_ov:
             ("Hàng đợi tối đa", f"{S['queue_max']}", "cảnh báo chờ giải thích", ""),
             ("Thời gian phát", f"{S['stream_seconds']} s", "", ""),
         ], title="Tài nguyên")
-    ui.note("Số đo lấy trên máy cá nhân, giới hạn 1 luồng CPU. Không suy ra cho thiết bị biên hay yêu cầu thời gian thực.")
+    ui.note(("Phiên này chạy trên máy chủ web dùng chung (Streamlit Cloud), số đo là của máy chủ đó"
+             if "_live" in name else "Số đo lấy trên máy cá nhân của nhóm")
+            + ", giới hạn 1 luồng CPU. Không suy ra cho thiết bị biên hay yêu cầu thời gian thực.")
 
     a, b = st.columns(2)
     vc = df.pred.value_counts().rename_axis("label").reset_index(name="n")
@@ -134,7 +136,7 @@ with tab_al:
         view, hide_index=True, height=340, on_select="rerun", selection_mode="single-row",
         column_config={
             "Mã": st.column_config.NumberColumn("Mã", format="%d", width="small"),
-            "Xác suất (%)": st.column_config.ProgressColumn("Xác suất (%)", min_value=0, max_value=100, format="%.0f"),
+            "Xác suất (%)": st.column_config.ProgressColumn("Xác suất (%)", min_value=0, max_value=100, format="%.1f"),
             "Phát hiện (ms)": st.column_config.NumberColumn("Phát hiện (ms)", format="%.1f"),
         })
     st.caption("Hiện tối đa 300 cảnh báo mới nhất. Trạng thái 'Bị bỏ' nghĩa là cảnh báo vẫn được ghi, "
@@ -158,7 +160,7 @@ with tab_al:
         row = df[df.id == sel].iloc[0]
         ui.strip([
             ("Cảnh báo", f"#{sel}", "", "alert"),
-            ("Nghi là", str(row.pred), f"xác suất {row.p:.0%}", "info"),
+            ("Nghi là", str(row.pred), f"xác suất {row.p:.1%}", "info"),
             ("Thời gian tính giải thích", f"{e['explain_ms']} ms", "", ""),
             ("Trễ từ lúc cảnh báo", f"{e['delay_ms']:,.0f} ms", "gồm cả thời gian chờ trong hàng đợi", ""),
         ])
@@ -221,7 +223,8 @@ with tab_cmp:
         st.download_button("Tải bảng so sánh (CSV)", cmp_df.to_csv().encode("utf-8-sig"),
                            file_name="so_sanh_cac_phien_gateway.csv")
         ui.note("Khi tốc độ thực thấp hơn tốc độ đặt, hệ thống đã bão hòa. Không ghi kết quả của phiên đó "
-                "như khả năng chịu tải ở tốc độ đặt.", "warn")
+                "như khả năng chịu tải ở tốc độ đặt. Trên bản web, phiên 'chạy từ ứng dụng' đo trên máy chủ web dùng "
+                "chung, các phiên còn lại đo trên máy cá nhân của nhóm: không so trực tiếp hai loại với nhau.", "warn")
         ui.note("Phiên có ghi 'thử tải giả lập' thêm độ trễ nhân tạo cho bước giải thích để kiểm tra hàng đợi; "
                 "đó không phải số đo thật. Luồng 1.000 dòng có rất ít dòng Benign, nên không dùng tỷ lệ báo động "
                 "giả của luồng để kết luận; dùng số trên toàn bộ tập test.")

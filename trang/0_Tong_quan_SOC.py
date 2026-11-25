@@ -45,7 +45,7 @@ CUA_SO = 60              # cửa sổ biểu đồ lưu lượng (giây của đ
 
 ui.header("Trung tâm giám sát",
           "Gateway phát lại vector đặc trưng đã trích sẵn của tập test cũ (chia theo dòng), phân loại từng dòng bằng ML và giải thích cảnh báo bằng SHAP. "
-          "Chạy gateway ngay tại đây, hoặc chiếu lại một phiên đã ghi đúng nhịp thời gian. Độ trễ là thời gian suy luận trên PC, "
+          "Chạy gateway ngay tại đây, hoặc chiếu lại một phiên đã ghi đúng nhịp thời gian. Độ trễ là thời gian suy luận trên máy chạy gateway (phiên ghi sẵn: PC của nhóm; chạy trên web: máy chủ web dùng chung), "
           "một luồng CPU; chưa gồm bắt gói và trích đặc trưng.",
           [("Mô hình", ui.MAIN), ("Dòng test", f"{TR.get('test_rows', 0):,}"), ("Macro-F1 test cũ", f4(MM.get("macro_f1")))])
 ui.note("Trang này minh họa chuỗi phát hiện và giải thích, chạy trên HGB_B và tập test cũ (chia theo dòng) của thực nghiệm thăm dò. "
@@ -112,6 +112,10 @@ def toi_cuoi():
 
 def bat_gateway():
     rate, n = int(st.session_state.get("lv_rate", 10)), int(st.session_state.get("lv_n", 1000))
+    _ban = gw.ban_khac(ui.DATA_DIR) if hasattr(gw, "ban_khac") else None   # (gom_demo_len_web) bản web
+    if _ban:
+        st.session_state["lv_loi"] = _ban
+        return
     lg, sm = gw.log_names(rate, 0)
     for f in (lg, sm):
         try:
@@ -317,7 +321,7 @@ def man_hinh(che_do, dang_chay):
             dict(ten="Gateway", icon="router", phu=f"đặt {rate:g} dòng/s", hang=1, cot=2, noi_phai=True,
                  pct=(r5 / rate) if r5 else None, nhan_pct=f"{r5:.1f} dòng/s" if r5 else "",
                  mau=ui.OK if not r5 or r5 >= 0.9 * rate else ui.WARN),
-            dict(ten="Phân loại", icon="cpu", phu=f"#{int(last['id'])} → {last['pred']} ({last['p']:.0%})", hang=1, cot=3,
+            dict(ten="Phân loại", icon="cpu", phu=f"#{int(last['id'])} → {last['pred']} ({last['p']:.1%})", hang=1, cot=3,
                  noi_phai=True, pct=alerts / n, nhan_pct=f"cảnh báo {alerts / n:.0%}", mau=ui.ALERT if alerts else ui.OK,
                  hot=bool(last["alert"]) and dang_phat, goi_y=f"{ui.MAIN}, {len(FEATS)} đặc trưng. Thanh: tỷ lệ dòng bị báo tấn công"),
             dict(ten="Hàng đợi", icon="queue", phu=f"tối đa {gw.QMAX}, đang chờ {pend}", hang=1, cot=4, noi_phai=True,

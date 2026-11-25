@@ -46,6 +46,8 @@ mode_file = nguon == NG_FILE
 KEY = "gw_file" if mode_file else "gw_live"
 S = S_FILE if mode_file else S_TEST
 UP_DIR = os.path.join(tempfile.gettempdir(), "xaiids_gateway_file")   # nhật ký của phiên file ghi ở đây, không vào thư mục dữ liệu
+if os.environ.get("XAIIDS_WEB") == "1":   # (gom_demo_len_web) bản web: mỗi người xem một thư mục riêng
+    UP_DIR = os.path.join(UP_DIR, st.session_state.setdefault("_ma_phien_gw", os.urandom(6).hex()))
 
 ui.section("Tham số phiên chạy",
            ("Phát lại từng dòng của file đã tải lên, đúng thứ tự trong file. File chỉ để minh họa chuỗi xử lý, không dùng để chọn hay chấm mô hình."
@@ -107,6 +109,11 @@ if n:
 if stress:
     ui.note("Thử tải giả lập thêm độ trễ nhân tạo cho bước giải thích để kiểm tra hàng đợi. Không phải số đo thật.", "warn")
 
+if go and not running and hasattr(gw, "ban_khac"):   # (gom_demo_len_web) bản web: gateway khác đang chạy
+    _ban = gw.ban_khac(ui.DATA_DIR)
+    if _ban:
+        ui.note(_ban, "warn")
+        go = False
 if go and not running and mode_file:
     extra = 300 if stress else 0
     lg, sm = gw.log_names_file(rate)
@@ -178,7 +185,7 @@ def live_panel():
     if prog["alerts"]:
         msg = f"PHÁT HIỆN TẤN CÔNG: {prog['alerts']:,} dòng bị báo là tấn công"
         if la:
-            msg += f". Mới nhất: dòng #{la['id']}, nghi là {la['pred']} (xác suất {la['p'] * 100:.0f}%)"
+            msg += f". Mới nhất: dòng #{la['id']}, nghi là {la['pred']} (xác suất {la['p'] * 100:.1f}%)"
         ui.alert_bar(msg, blink=alive)
     ui.strip([
         ("Đã phát", f"{prog['processed']:,}/{n_:,}", f"{prog['processed'] / n_ * 100:.0f}%", "info"),

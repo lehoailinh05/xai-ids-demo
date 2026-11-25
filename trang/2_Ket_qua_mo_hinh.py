@@ -89,7 +89,7 @@ with tabs[0]:
                                       "Trễ 1 dòng p50 (ms)": "{:.1f}", "p95 (ms)": "{:.1f}", "p99 (ms)": "{:.1f}"}))
     st.download_button("Tải bảng so sánh (CSV)", cmp_df.to_csv().encode("utf-8-sig"), file_name="so_sanh_mo_hinh.csv")
     st.caption("FAR = tỷ lệ Benign bị báo là tấn công. Detection = tỷ lệ tấn công không bị đoán là Benign. "
-               "Độ trễ đo 1 luồng trên máy này, không suy ra cho thiết bị khác. "
+               "Độ trễ đo 1 luồng trên máy cá nhân của nhóm (không phải máy chủ web), không suy ra cho thiết bị khác. "
                "Đuôi p95 và p99 thay đổi theo tải máy giữa các lần đo nên p50 là số tham chiếu chính "
                f"(xem tab 'Đối chứng MLP', nơi {main} được đo lại).")
 
@@ -115,7 +115,7 @@ with tabs[1]:
     pcd = pd.DataFrame(m["per_class"]).T
     for c in pcd.columns:
         pcd[c] = pcd[c].apply(lambda v: f"[{v[0]:.3f}, {v[1]:.3f}]" if isinstance(v, (list, tuple)) else v)
-    st.dataframe(pcd.style.format(precision=4))
+    st.dataframe(pcd.rename(columns={"precision": "Precision", "recall": "Recall", "f1": "F1", "support": "Số dòng", "recall_ci95": "Recall (CI 95%)"}).style.format(precision=4))
     if "recall" in pcd.columns:
         weak = [c for c in pcd.index if float(pcd.loc[c, "recall"]) < 0.5]
         if weak:
@@ -126,7 +126,8 @@ with tabs[1]:
         names_by_len = {4: ["Thật", "Đoán", "Số dòng", "% lớp thật"],
                         5: ["Thật", "Đoán", "Số dòng", "% lớp thật", "% tổng lỗi"]}
         cols = names_by_len.get(len(tc[0]))
-        st.dataframe(pd.DataFrame(tc, columns=cols) if cols else pd.DataFrame(tc), hide_index=True)
+        st.dataframe(pd.DataFrame(tc, columns=cols) if cols else pd.DataFrame(tc), hide_index=True,
+                     column_config={c: st.column_config.NumberColumn(format="%.2f") for c in ("% lớp thật", "% tổng lỗi") if cols and c in cols})
     L = m["latency"]
     st.caption(f"Độ trễ {name}: p50 {L['single_row_p50_ms']:.1f} ms | p95 {L['single_row_p95_ms']:.1f} ms | "
                f"p99 {L['single_row_p99_ms']:.1f} ms | theo lô {L['batch_ms_per_row']:.4f} ms/dòng | "

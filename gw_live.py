@@ -3,6 +3,55 @@ import json, os, subprocess, sys
 QMAX = 50   # phải bằng QMAX trong gateway_cli.py
 
 
+# ---- (gom_demo_len_web) Bản web: mỗi lúc chỉ một gateway trên máy chủ dùng chung. Trên máy nhóm các hàm này không làm gì.
+import time as _time_gw
+
+
+def _web():
+    return os.environ.get("XAIIDS_WEB") == "1"
+
+
+def _tep_khoa(data_dir):
+    return os.path.join(data_dir, ".gateway_web_dang_chay.json")
+
+
+def _ghi_khoa(data_dir, pid, rate, n):
+    if not _web():
+        return
+    du_kien = float(n) / max(float(rate), 1.0) * 1.6 + 30.0      # máy chủ web chạy chậm hơn tốc độ đặt
+    try:
+        with open(_tep_khoa(data_dir), "w", encoding="utf-8") as f:
+            json.dump({"pid": int(pid), "t0": _time_gw.time(), "du_kien_giay": du_kien}, f)
+    except OSError:
+        pass
+
+
+def ban_khac(data_dir):
+    """Bản web: trả lời nhắn nếu một gateway khác còn đang chạy trên máy chủ; ngược lại trả None."""
+    if not _web():
+        return None
+    try:
+        with open(_tep_khoa(data_dir), encoding="utf-8") as f:
+            k = json.load(f)
+        pid, t0, du_kien = int(k["pid"]), float(k["t0"]), float(k.get("du_kien_giay", 600))
+    except Exception:
+        return None
+    da_chay = _time_gw.time() - t0
+    if da_chay > max(1800.0, 3 * du_kien):          # khóa quá cũ: coi như đã hết
+        return None
+    try:
+        import psutil
+        pr = psutil.Process(pid)
+        if pr.status() == psutil.STATUS_ZOMBIE or not any("gateway_cli" in str(a) for a in pr.cmdline()):
+            return None
+    except Exception:
+        return None
+    con = max(0.0, du_kien - da_chay)
+    return ("Máy chủ web đang chạy một gateway khác (có người xem khác vừa bấm chạy). Bản web chỉ cho chạy một gateway "
+            "mỗi lúc để các phiên không ghi đè nhật ký của nhau và máy chủ miễn phí không quá tải. "
+            + (f"Thử lại sau khoảng {int(con // 60) + 1} phút." if con > 0 else "Thử lại sau ít phút."))
+
+
 def log_names(rate, extra_ms):
     """Tên file nhật ký và tóm tắt của phiên chạy từ ứng dụng (khác tên phiên chạy bằng dòng lệnh)."""
     tag = (f"_x{int(extra_ms)}" if extra_ms else "") + "_live"
@@ -16,6 +65,9 @@ def log_names_file(rate):
 
 
 def start(cli_path, data_dir, rate, n, extra_ms, input_path=None, out_dir=None):
+    _ban = ban_khac(data_dir)
+    if _ban:
+        raise RuntimeError(_ban)
     env = dict(os.environ)
     env["XAIIDS_DIR"] = data_dir
     env["GW_TAG"] = "_live"
@@ -29,6 +81,7 @@ def start(cli_path, data_dir, rate, n, extra_ms, input_path=None, out_dir=None):
     out = open(out_path, "w", encoding="utf-8")
     p = subprocess.Popen([sys.executable, cli_path, str(rate), str(n), str(extra_ms)],
                          cwd=os.path.dirname(cli_path), env=env, stdout=out, stderr=subprocess.STDOUT)
+    _ghi_khoa(data_dir, p.pid, rate, n)
     return p, out, out_path
 
 

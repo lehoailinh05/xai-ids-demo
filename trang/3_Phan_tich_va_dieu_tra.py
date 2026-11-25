@@ -1,4 +1,4 @@
-import datetime, json, os, time
+import datetime, hashlib, json, os, time
 import numpy as np, pandas as pd, joblib, shap, streamlit as st
 import altair as alt
 import ui_common as ui
@@ -7,6 +7,9 @@ from sklearn.metrics import classification_report, confusion_matrix
 D = ui.DATA_DIR
 SAMPLE_DIR = ui.SAMPLE_DIR
 LOG = ui.p("app_analysis_log.jsonl")
+# Bản web (công cụ gom đặt XAIIDS_WEB=1): máy chủ dùng chung cho mọi người xem, nên quyết định và ghi chú của mỗi người chỉ
+# giữ trong phiên của người đó, không ghi vào tệp nhật ký chung. Trên máy nhóm: ghi nối vào tệp như trước.
+WEB = os.environ.get("XAIIDS_WEB") == "1"
 MAX_ROWS, TOPK = 100000, 8
 LEVELS = ["Cần xem xét", "Khá chắc", "Rất chắc"]
 LCOL = {"Cần xem xét": ui.WARN, "Khá chắc": ui.TEAL, "Rất chắc": "#3B4A5A"}
@@ -41,10 +44,43 @@ VI = {
     "http": "tỷ lệ gói HTTP", "https": "tỷ lệ gói HTTPS", "ssh": "tỷ lệ gói SSH",
 }
 
+def doc_nhat_ky_tep():
+    """Các sự kiện trong tệp nhật ký (bỏ qua dòng hỏng)."""
+    evs = []
+    if os.path.exists(LOG):
+        with open(LOG, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    evs.append(json.loads(line))
+                except Exception:
+                    pass
+    return evs
+
+
 def write_log(events):
+    if WEB:
+        st.session_state.setdefault("nk_phien", []).extend(events)
+        return
     with open(LOG, "a", encoding="utf-8") as f:
         for e in events:
             f.write(json.dumps(e, ensure_ascii=False) + "\n")
+
+
+def cac_quyet_dinh():
+    """Mọi quyết định đã lưu, cũ trước mới sau: trong tệp nhật ký, cộng (bản web) các quyết định lưu trong phiên này."""
+    evs = [dict(e, nguon="nhật ký có sẵn" if WEB else "nhật ký") for e in doc_nhat_ky_tep() if e.get("type") == "decision"]
+    if WEB:
+        evs += [dict(e, nguon="phiên này") for e in st.session_state.get("nk_phien", [])]
+    return evs
+
+
+def gio_ngan(t):
+    try:
+        return datetime.datetime.fromisoformat(str(t)).strftime("%d/%m/%Y %H:%M")
+    except Exception:
+        return str(t)
+
+
 now = lambda: datetime.datetime.now().isoformat(timespec="seconds")
 
 @st.cache_resource
@@ -164,11 +200,14 @@ with st.sidebar:
         fname = st.selectbox("Chọn file", files, index=next((i for i, f_ in enumerate(files) if "with_label" in f_), 0))
         path = os.path.join(SAMPLE_DIR, fname)
         raw = pd.read_parquet(path) if fname.endswith(".parquet") else pd.read_csv(path)
+        with open(path, "rb") as fh_:
+            fsha = hashlib.sha256(fh_.read()).hexdigest()
     else:
         up = st.file_uploader("CSV hoặc Parquet", type=["csv", "parquet"])
         if up is None:
             st.info("Chọn một file để bắt đầu."); st.stop()
         fname = up.name
+        fsha = hashlib.sha256(up.getvalue()).hexdigest()
         up.seek(0)
         raw = pd.read_parquet(up) if fname.endswith(".parquet") else pd.read_csv(up)
 
@@ -249,8 +288,18 @@ if has_label:
 
 n_alert = int(res.alert.sum())
 n_review = int((res.alert & (res.level == "Cần xem xét")).sum())
-dec = st.session_state.setdefault("dec", {})
-n_done = sum(1 for k in dec if k.startswith(fname + "|"))
+# Cảnh báo "đã xử lý" = có quyết định trong nhật ký cho đúng file này (cùng tên; quyết định mới còn ghi mã băm của file, nên
+# file khác nội dung trùng tên không bị tính). Một cảnh báo có nhiều quyết định thì lấy quyết định mới nhất.
+dec_all = cac_quyet_dinh()
+xl = {}
+for e_ in dec_all:
+    if e_.get("file") != fname or ("file_sha256" in e_ and e_["file_sha256"] != fsha):
+        continue
+    try:
+        xl[int(e_["row_id"])] = e_
+    except (KeyError, TypeError, ValueError):
+        pass
+n_done = int(res.alert[res.row_id.astype(int).isin(set(xl))].sum())
 
 # ---------- Thông số hệ thống (thanh bên) ----------
 with st.sidebar:
@@ -266,7 +315,7 @@ with st.sidebar:
     except Exception:
         st.caption("Chưa cài psutil nên chưa đo được RAM (pip install psutil).")
     st.write(f"Phân loại cả lô: **{batch_ms:.0f} ms** ({batch_ms / len(res):.3f} ms/dòng)")
-    st.caption("Đo trên máy này tại thời điểm hiện tại. RAM gồm cả Streamlit, SHAP và dữ liệu đang nạp, "
+    st.caption("Đo trên máy chủ web (dùng chung cho mọi người xem) tại thời điểm hiện tại. RAM gồm cả Streamlit, SHAP và dữ liệu đang nạp, "
                "không phải mức tối thiểu để chạy mô hình.")
 
 # ---------- Thanh trạng thái ----------
@@ -369,36 +418,60 @@ with left:
     if picked:
         q = q[q.pred.isin(picked)]
         st.caption("Đang lọc theo biểu đồ: " + ", ".join(picked) + " (bấm lại cột để bỏ lọc).")
-    q["done"] = q.row_id.map(lambda r: f"{fname}|{int(r)}" in dec)
+    q["done"] = q.row_id.map(lambda r: int(r) in xl)
+    n_xl_q = int(q.done.sum())
     if only_todo:
         q = q[~q.done]
     q = q.sort_values(["done", "p_max"], ascending=[True, True]).reset_index(drop=True)
 
-    st.caption(f"{len(q):,} cảnh báo. Độ tin cậy thấp xếp trước. Bấm vào một dòng để điều tra.")
-    st.caption("Trên tập validation, tỷ lệ đoán đúng loại tấn công: Cần xem xét 62%, Khá chắc 82%, Rất chắc 99%. "
-               "'Cần xem xét' nghĩa là mô hình phân vân về loại tấn công, hầu hết vẫn là tấn công thật.")
+    if only_todo:
+        dem = f"{len(q):,} cảnh báo chưa xử lý (đã ẩn {n_xl_q:,} cảnh báo đã có quyết định)"
+    elif n_xl_q:
+        dem = f"{len(q):,} cảnh báo, trong đó {n_xl_q:,} đã có quyết định (dấu ✓ ở cột Xử lý, xếp cuối hàng đợi)"
+    else:
+        dem = f"{len(q):,} cảnh báo, chưa cảnh báo nào có quyết định"
+    st.caption(dem + ". Độ tin cậy thấp xếp trước. Bấm vào một dòng để điều tra.")
+    # 25/11: bỏ ba con số 62/82/99% viết cố định (không có tệp kết quả nào chứng minh); khi file có nhãn thì tính ngay trên file.
+    cap_mtc = ("Mức tin cậy lấy từ xác suất của mô hình: Cần xem xét khi xác suất cao nhất dưới 0,6 hoặc lớp đứng thứ hai "
+               "trên 0,25 (mô hình phân vân giữa hai loại); Khá chắc từ 0,6 đến dưới 0,9; Rất chắc từ 0,9.")
+    if has_label:
+        tl = []
+        for lv in LEVELS:
+            m_lv = res.alert & (res.level == lv)
+            if int(m_lv.sum()):
+                tl.append(f"{lv} {float((res.true[m_lv] == res.pred[m_lv]).mean()) * 100:.0f}% "
+                          f"({int(m_lv.sum()):,} cảnh báo)")
+        m_xx = res.alert & (res.level == "Cần xem xét")
+        if tl:
+            cap_mtc += " Trên file này, tỷ lệ đoán đúng loại theo từng mức: " + ", ".join(tl) + "."
+        if int(m_xx.sum()):
+            cap_mtc += (f" Trong các cảnh báo Cần xem xét, {float((res.true[m_xx] != 'Benign').mean()) * 100:.0f}% "
+                        "là tấn công thật.")
+    st.caption(cap_mtc)
     view = pd.DataFrame({
         "Mã": q.row_id.to_numpy(),
+        "Xử lý": np.where(q.done, "✓", ""),
         "Loại": q.pred.to_numpy(),
         "Tin cậy (%)": (q.p_max * 100).to_numpy(),
         "Mức": q.level.to_numpy(),
-        "Xử lý": np.where(q.done, "Đã xử lý", "—"),
     })
     if pipe is not None:
-        view.insert(4, "SHAP", np.where(q.row_id.map(lambda r_: int(r_) in shap_pre).to_numpy(), "Đã giải thích", "—"))
+        view["SHAP"] = np.where(q.row_id.map(lambda r_: int(r_) in shap_pre).to_numpy(), "Đã giải thích", "—")
     ev = st.dataframe(
         view, hide_index=True, height=520,
         on_select="rerun", selection_mode="single-row",
         column_config={
             "Mã": st.column_config.NumberColumn("Mã", format="%d", width="small"),
+            "Xử lý": st.column_config.TextColumn("Xử lý", width="small",
+                                                 help="✓: cảnh báo đã có quyết định trong nhật ký (xem cuối trang)"),
             "Tin cậy (%)": st.column_config.ProgressColumn("Tin cậy (%)", min_value=0, max_value=100, format="%.0f"),
         },
     )
     rows = ev.selection.rows
-    if rows and not st.session_state.pop("skip_sel", False):
+    if rows and not st.session_state.pop("skip_sel", False) and rows[0] < len(q):
         st.session_state["sel_id"] = (fname, int(q.row_id.iloc[rows[0]]))
     cur = st.session_state.get("sel_id")
-    sel = cur[1] if cur and cur[0] == fname else None
+    sel = cur[1] if cur and cur[0] == fname and bool((res.row_id == cur[1]).any()) else None
 
 with right:
     st.subheader("Khu điều tra")
@@ -571,15 +644,19 @@ with right:
         # ---------- Quyết định (Bước 4) ----------
         st.markdown("#### Quyết định của bạn")
         key = f"{fname}|{sel}"
-        if key in dec:
-            st.info(f"Đã lưu quyết định cho cảnh báo này: {dec[key]}")
+        e_xl = xl.get(int(sel))
+        if e_xl is not None:
+            st.info(f"Cảnh báo này đã có quyết định: **{e_xl.get('decision', '')}** (lúc {gio_ngan(e_xl.get('time'))}, "
+                    f"{e_xl.get('nguon', 'nhật ký')}). Lưu quyết định mới thì quyết định mới nhất được tính.")
         choice = st.radio("Chọn cách xử lý", DECISIONS, key=f"ch_{key}")
         note = st.text_input("Ghi chú (tùy chọn)", key=f"nt_{key}")
+        if WEB:
+            st.caption("Bản web: quyết định và ghi chú chỉ lưu trong phiên của bạn, người xem khác không thấy; "
+                       "tải lại trang (F5) thì mất. Muốn giữ, bấm Tải nhật ký ở cuối trang.")
         if st.button("Lưu quyết định vào nhật ký", key=f"sv_{key}", type="primary"):
-            write_log([{"type": "decision", "time": now(), "file": fname, "row_id": int(sel),
+            write_log([{"type": "decision", "time": now(), "file": fname, "file_sha256": fsha, "row_id": int(sel),
                         "pred": r0.pred, "p": round(float(r0.p_max), 4), "level": r0.level,
                         "decision": choice, "note": note, "explain_ms": round(ex_ms, 1), "top": top}])
-            dec[key] = choice
             nxt = q[(~q.done) & (q.row_id != sel)]
             if len(nxt):
                 st.session_state["sel_id"] = (fname, int(nxt.row_id.iloc[0]))
@@ -590,23 +667,22 @@ with right:
 # ---------- Nhật ký quyết định ----------
 st.divider()
 with st.expander("Nhật ký quyết định đã lưu"):
-    if not os.path.exists(LOG):
-        st.info("Chưa có nhật ký.")
+    if WEB:
+        st.caption("Bản web: 'nhật ký có sẵn' là các quyết định nhóm lưu khi thử trên máy; 'phiên này' là quyết định bạn "
+                   "lưu, chỉ bạn thấy và mất khi tải lại trang.")
+    dd = pd.DataFrame(dec_all)
+    if dd.empty:
+        st.info("Chưa có quyết định nào được lưu.")
     else:
-        evs = []
-        with open(LOG, encoding="utf-8") as f:
-            for line in f:
-                try:
-                    evs.append(json.loads(line))
-                except Exception:
-                    pass
-        dd = pd.DataFrame([e for e in evs if e.get("type") == "decision"])
-        if dd.empty:
-            st.info("Chưa có quyết định nào được lưu.")
+        st.write(f"Tổng số quyết định: **{len(dd)}**")
+        st.dataframe(dd["decision"].value_counts().rename_axis("Quyết định").reset_index(name="Số cảnh báo"), hide_index=True)
+        cols = [c_ for c_ in ["time", "file", "row_id", "pred", "level", "p", "decision", "note"] + (["nguon"] if WEB else [])
+                if c_ in dd.columns]
+        st.dataframe(dd[cols].iloc[::-1].head(200), hide_index=True)
+        if WEB:
+            data_nk = "".join(json.dumps({k_: v_ for k_, v_ in e_.items() if k_ != "nguon"}, ensure_ascii=False) + "\n"
+                              for e_ in dec_all).encode("utf-8")
         else:
-            st.write(f"Tổng số quyết định: **{len(dd)}**")
-            st.dataframe(dd["decision"].value_counts().rename_axis("Quyết định").reset_index(name="Số cảnh báo"), hide_index=True)
-            cols = [c_ for c_ in ["time", "file", "row_id", "pred", "level", "p", "decision", "note"] if c_ in dd.columns]
-            st.dataframe(dd[cols].iloc[::-1].head(200), hide_index=True)
             with open(LOG, "rb") as fh:
-                st.download_button("Tải nhật ký (JSONL)", fh.read(), file_name="app_analysis_log.jsonl")
+                data_nk = fh.read()
+        st.download_button("Tải nhật ký (JSONL)", data_nk, file_name="app_analysis_log.jsonl")

@@ -1,805 +1,924 @@
 {
- "luc": "2026-11-24T22:55:34",
+ "luc": "2026-11-25T14:59:37",
  "may": "DESKTOP-BGFJA8E",
- "tong_byte": 123583653,
+ "tong_byte": 123366996,
  "da_chep": [
   {
    "tep": "app_dashboard.py",
    "byte": 1419,
    "sha256": "a9c20f6a009c9e2d47314b65030fc5203a402971ebed65d3503f01b5c7b8a0d6",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.476
   },
   {
    "tep": "app_web.py",
    "byte": 1018,
    "sha256": "c156130e4ff68910e3cf06bb1ae5b6eceb9ea1f5c002dc39eaa99bde0c189699",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.473
   },
   {
    "tep": "chay_gateway.bat",
    "byte": 281,
    "sha256": "4cb1a9bf0059a081dfc1bfada4631ea5dde65042e6f853e29554e8850eeb66e6",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794282977.309
   },
   {
    "tep": "chay_ung_dung.bat",
    "byte": 202,
    "sha256": "c964f68a58f3f8627fb8cf5fe3015b29fef7299ed87f3c6568fa5ece4fc015cf",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794282977.312
   },
   {
    "tep": "dung_phong_thi_web.bat",
    "byte": 1728,
    "sha256": "8f08efa4772c69795ecdca3232a4072524cb61161a32eae3a023c3e62bbeab7a",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.476
   },
   {
    "tep": "gateway_cli.py",
    "byte": 8634,
    "sha256": "50d0513f47c260d75c4d822ee4d8e6528f7ed4b529c5fc7cfd420cf40b22b079",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794476841.767
   },
   {
    "tep": "gom_demo_len_web.py",
-   "byte": 22823,
-   "sha256": "e8cfc7dc70cf86a59e25a8bf8de708420720cca2d66ddf686bc3122650a4237c",
-   "ghi_chu": ""
+   "byte": 87285,
+   "sha256": "b64725e7ab95fcb1d5829169e6e6f979cbc7151df19302d8d27c568c7979021c",
+   "ghi_chu": "",
+   "mtime": 1795593526.183
   },
   {
    "tep": "gw_live.py",
    "byte": 2808,
    "sha256": "2d552bc6beb171950f86f7de30eb96cdd5003e1880ae29d59735edfe81ac2a36",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794476842.27
   },
   {
    "tep": "HUONG_DAN_PHONG_THI_WEB.md",
-   "byte": 11699,
-   "sha256": "a8e4d69102b66b0e758cc152bf99e41fa957532a04a8524245ecbe7dd52b3a73",
-   "ghi_chu": ""
+   "byte": 15279,
+   "sha256": "293012c8f7cfaeca5cacc40432ce17e1c5f879c02cacec04171103d3a16a8713",
+   "ghi_chu": "",
+   "mtime": 1795593526.183
   },
   {
    "tep": "kiem_tra_cong_tinh_shap.py",
    "byte": 2266,
    "sha256": "3fb6e04c1b9e58a04d8ced23538b737e0c636f2596c99f3fc781177db162e931",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794305491.012
   },
   {
    "tep": "kiem_tra_phong_thi_web.py",
    "byte": 23407,
    "sha256": "2c66372f66c2a8645ae1054e7c4b65f178c6cbc5db45de51defe8ce93c05798c",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795423082.127
   },
   {
    "tep": "quan_tri_phong_thi.py",
    "byte": 19031,
    "sha256": "f737458a4076aada433f00462ae31fe087ed4601d24bb21b7be8abca1dcc347c",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.473
   },
   {
    "tep": "README.md",
    "byte": 14838,
    "sha256": "86627e8fe59049c6ec3e5618a6d3ee96a04e13abeabcf3c0b8c0d6c7c6c88871",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795082208.232
   },
   {
    "tep": "requirements.txt",
    "byte": 2298,
    "sha256": "4e0d74ba120393abea8e69e06ba466ad7a035d5bb7582b2c20becc9e4e92ae09",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794282977.338
   },
   {
    "tep": "ui_common.py",
    "byte": 32007,
    "sha256": "ed7cf7d3ce45c0e8c28e382670fc436aa1e8f60d9445cfb356538fc9b48c9599",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794300014.989
   },
   {
    "tep": ".streamlit/config.toml",
    "byte": 224,
    "sha256": "5bc79c3e2c8395842636f2cfd8493c117cec9cd3104e6b7e06d5d34e688e0588",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794282977.351
   },
   {
    "tep": "data_sample/sample_500_real_no_label.csv",
    "byte": 44077,
    "sha256": "4762e112500f22f145a5d2e2f55bb669e9ab85be9907857a2e2a39815e3425e8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794282977.365
   },
   {
    "tep": "data_sample/sample_500_real_with_label.csv",
    "byte": 46670,
    "sha256": "0f15435a7eecb8e502b20b24ab3fb091e162f91bcab6de84a9337042677adf14",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794282977.371
   },
   {
    "tep": "data_sample/sample_demo_by_class_with_label.csv",
    "byte": 19074,
    "sha256": "a267861097a75ac0ff23f68d09b946fc1ed6493ab0004a2191a887344cb47713",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794282977.378
   },
   {
    "tep": "phong_thi_kin/api.py",
    "byte": 8495,
    "sha256": "e7cbb3414d266938ab6b59c108627076ccc7109f0e54a93fdc1699b7883934d5",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.469
   },
   {
    "tep": "phong_thi_kin/cham.py",
    "byte": 2886,
    "sha256": "87820e2a5d545341dbfcd901a5c94e96bf8df576db7edfb500f65939fdf310b5",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.466
   },
   {
    "tep": "phong_thi_kin/chung.py",
    "byte": 4786,
    "sha256": "5b009022e8a57c3811bfa755251f06758c221d4c8dd32f051d858fc96b13dcde",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.466
   },
   {
    "tep": "phong_thi_kin/du_lieu.py",
    "byte": 8071,
    "sha256": "5a0f9b8ecd03099aa763b655d7afe37fa509b9ddb60e775d83cce12a54cf9434",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.466
   },
   {
    "tep": "phong_thi_kin/guong_github.py",
    "byte": 9298,
    "sha256": "5ee599b21c7b9deebe7957cea2ab2cbe6f5c8e697b0ee89c8035830393c465c8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.469
   },
   {
    "tep": "phong_thi_kin/kiem.py",
    "byte": 1357,
    "sha256": "f38bfc827a07ef5a4fe8bf5fedb8119a5550bf11dd2fb401cd70fbafe8eb30ff",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.469
   },
   {
    "tep": "phong_thi_kin/mo_hinh.py",
    "byte": 3206,
    "sha256": "c2287ea5512e0378fd22734897ef3439ba515ade4f4d609bb22fb34dce54bc41",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.466
   },
   {
    "tep": "phong_thi_kin/phong.py",
    "byte": 41614,
    "sha256": "46531231cb4aa37ef5404c75e7320f391477d5391de9d1051804b940d83610e4",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.466
   },
   {
    "tep": "phong_thi_kin/so.py",
    "byte": 3685,
    "sha256": "b86ca742e14f4f88c4b08aebf5bb3f1af0f719374c03ef28742c239c92f14930",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.466
   },
   {
    "tep": "phong_thi_kin/__init__.py",
    "byte": 772,
    "sha256": "5cb894ae10ee3048e3e433789d1c495daa79063eaece001ed2857da213ba226a",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420826.464
   },
   {
    "tep": "phong_thi_web/nhat_ky_doc_nguon.txt",
    "byte": 422,
    "sha256": "bfe259e73ef1a6d95aeefd605e98b6a000ccf107f5a1e58257ffe7e32579cacf",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420997.371
   },
   {
    "tep": "phong_thi_web/niem_phong.json",
    "byte": 3524,
    "sha256": "9030eebf1f7f69ff1539b1572e8e25e0de8a1e37a2842151f355425c7e992fbc",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795421001.222
   },
   {
    "tep": "phong_thi_web/phong.json",
    "byte": 1978,
    "sha256": "f743bfb5a64d9b2181a9f139b53bb79b033b47226fc19fe34f448991ceb94c23",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420998.972
   },
   {
    "tep": "phong_thi_web/doi_chieu/train_bam.npy",
    "byte": 7036024,
    "sha256": "caf8377256f49da50e9fccac5d2da568bfa3da0213b90a6f6dcd42d807b79c66",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420998.922
   },
   {
    "tep": "phong_thi_web/kho/bang_ke.json",
    "byte": 12221,
    "sha256": "bb8cd67a0eff428c1cd4da604a2e5d90bdba6c4dd9a67b01af46070b6dca2689",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.66
   },
   {
    "tep": "phong_thi_web/kho/de/de_001.csv.gz",
    "byte": 96753,
    "sha256": "b2fc393777bda33a15fe165dcc8e052180a9af3905716b2b9b9c6ee479508b04",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.247
   },
   {
    "tep": "phong_thi_web/kho/de/de_002.csv.gz",
    "byte": 97135,
    "sha256": "f0f1095b6b92a3f3fece0fa06c4d5c3aff6c3180a85dc7c1da07c3be6eee5af4",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.294
   },
   {
    "tep": "phong_thi_web/kho/de/de_003.csv.gz",
    "byte": 97324,
    "sha256": "6dea88208dd3c6da8e29b44ea5f1a96eaeb0024dba0f65e14a0c74f5d4cf93a8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.331
   },
   {
    "tep": "phong_thi_web/kho/de/de_004.csv.gz",
    "byte": 96405,
    "sha256": "1f72625b54bcbd91f482f6d5fe9546b4e854e4d544d33a226b4ca83fbd688373",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.375
   },
   {
    "tep": "phong_thi_web/kho/de/de_005.csv.gz",
    "byte": 96636,
    "sha256": "871fbcfcdd6078a0be4693fc5fb7f32dea5e341b5511cc2e6a36735b3b80abdd",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.407
   },
   {
    "tep": "phong_thi_web/kho/de/de_006.csv.gz",
    "byte": 97325,
    "sha256": "58a7b030a51b4e5aa04563e65dc3d32eab3e5c6ea4bff4746293c1dca89186e1",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.439
   },
   {
    "tep": "phong_thi_web/kho/de/de_007.csv.gz",
    "byte": 97396,
    "sha256": "5de47dd16961477cc4d7c6e8cbf8db5249e92fa852c655cc3457166056776853",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.488
   },
   {
    "tep": "phong_thi_web/kho/de/de_008.csv.gz",
    "byte": 96186,
    "sha256": "9c8531a3534f26f561dcbaf226bcf6c24cb29792ba85c80741311d592d3afdff",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.526
   },
   {
    "tep": "phong_thi_web/kho/de/de_009.csv.gz",
    "byte": 96672,
    "sha256": "464eb371040e0bb0b8ac1e79ad3b8cf8cbe77f9e7850467c75a5bb3b0116fe05",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.56
   },
   {
    "tep": "phong_thi_web/kho/de/de_010.csv.gz",
    "byte": 97265,
    "sha256": "8350abe563d01a63b79795f6377037928489675a4d63a7f785072f3a1f12afc7",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.594
   },
   {
    "tep": "phong_thi_web/kho/de/de_011.csv.gz",
    "byte": 96671,
    "sha256": "cf17f8f6aa2184952e93ca0fd006981ab472a4b80fd746f32065c8ba0646cc65",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.614
   },
   {
    "tep": "phong_thi_web/kho/de/de_012.csv.gz",
    "byte": 96828,
    "sha256": "12dca973a588f9b70b29d4598ae13ba7bf85d1fa45f820d828daa06fa1f1a7ba",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.662
   },
   {
    "tep": "phong_thi_web/kho/de/de_013.csv.gz",
    "byte": 97467,
    "sha256": "87ad4a4480b167f9e344984a60489044c1c0d32fad5f85dd875d9db754b82984",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.694
   },
   {
    "tep": "phong_thi_web/kho/de/de_014.csv.gz",
    "byte": 95966,
    "sha256": "ad0d6bb49236bc69f6f3ff6151c10ab33a0d09b9f04097bc044467e9e1dbc146",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.729
   },
   {
    "tep": "phong_thi_web/kho/de/de_015.csv.gz",
    "byte": 96692,
    "sha256": "84d00693066b5afc655a4d96a42508a259ced6b4721fb7fb37d9e6893bdf1eaa",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.765
   },
   {
    "tep": "phong_thi_web/kho/de/de_016.csv.gz",
    "byte": 96227,
    "sha256": "5e8c44d87efaa282b8160a3b476131526faf978cf10f72625ac1f273d4364cd8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.794
   },
   {
    "tep": "phong_thi_web/kho/de/de_017.csv.gz",
    "byte": 97890,
    "sha256": "73656747f76ed8eb276327519f924db811497213615e2c4b7941e834f2df377b",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.84
   },
   {
    "tep": "phong_thi_web/kho/de/de_018.csv.gz",
    "byte": 96366,
    "sha256": "2dd9538445bdda296c12dbf92584ca9f6f4c1ab1faba807975de4f22f990b1b4",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.863
   },
   {
    "tep": "phong_thi_web/kho/de/de_019.csv.gz",
    "byte": 97003,
    "sha256": "cf651a2874f519f913cd8e7159a2ba1a492d548a5755d7cc5782e193f9557a62",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.914
   },
   {
    "tep": "phong_thi_web/kho/de/de_020.csv.gz",
    "byte": 96368,
    "sha256": "0a1f09a37462179b9b4e2b2fe9f6122bb0b59eb78fb0e192dc62c3de3bc75c5b",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.949
   },
   {
    "tep": "phong_thi_web/kho/de/de_021.csv.gz",
    "byte": 96980,
    "sha256": "bfd9ca3046c8645ed95ba62230e456df4cee3540b47123d65944fa5640d38700",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420995.981
   },
   {
    "tep": "phong_thi_web/kho/de/de_022.csv.gz",
    "byte": 96967,
    "sha256": "0ab5975d9fb03dde85f6bae16a5511f0be8c0cd548897fa3150cc31816d417f0",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.021
   },
   {
    "tep": "phong_thi_web/kho/de/de_023.csv.gz",
    "byte": 97327,
    "sha256": "eddacfaae9e62980d96808fee1b30b5806c60f7ce6c7d62dcb2fb02adb5da9b3",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.046
   },
   {
    "tep": "phong_thi_web/kho/de/de_024.csv.gz",
    "byte": 96611,
    "sha256": "c6811b23d9899aa7f43353a4b26bd1c630c0db2e3d68e63f2997d13aea1198e4",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.092
   },
   {
    "tep": "phong_thi_web/kho/de/de_025.csv.gz",
    "byte": 97330,
    "sha256": "fde4ebf45c30da82edacd2526ff5543e2bb9c1b10b0e7f499607d30cde568b1b",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.129
   },
   {
    "tep": "phong_thi_web/kho/de/de_026.csv.gz",
    "byte": 97490,
    "sha256": "21d49c7f6c1f22f684f8e21b05deaaf70ce7a4ac00cea37f0ff084dcdd072d3d",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.163
   },
   {
    "tep": "phong_thi_web/kho/de/de_027.csv.gz",
    "byte": 96813,
    "sha256": "72df48d7b5e607fa5ac2c106d27381faa0c40eb653dcde3519774e384843751d",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.197
   },
   {
    "tep": "phong_thi_web/kho/de/de_028.csv.gz",
    "byte": 97331,
    "sha256": "cd92a3f1522987efc0cc2cba2f5537a670f4b614b26757b9693ddd541bf81985",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.24
   },
   {
    "tep": "phong_thi_web/kho/de/de_029.csv.gz",
    "byte": 97563,
    "sha256": "6c13462a0d960d3bdd86ed80283f9143a69238d8d146d71375c2a52ea8225526",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.267
   },
   {
    "tep": "phong_thi_web/kho/de/de_030.csv.gz",
    "byte": 96696,
    "sha256": "2d18275a4b372d9dbf5c724834c4f341fb88d7afa405f839132f3c9149561f63",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.303
   },
   {
    "tep": "phong_thi_web/kho/de/de_031.csv.gz",
    "byte": 96906,
    "sha256": "af0ebb0765d3e36229e105a589ff2a7dacee8c6af46c376b23108e0908319650",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.343
   },
   {
    "tep": "phong_thi_web/kho/de/de_032.csv.gz",
    "byte": 96858,
    "sha256": "4588d62e224a168b0f3a817e18913a992dcce6977552a5e299e4b3a49f568a09",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.375
   },
   {
    "tep": "phong_thi_web/kho/de/de_033.csv.gz",
    "byte": 96144,
    "sha256": "03c0b243c016271524ad29626c736e01814e6f80c31c843493b5a778eb4c691c",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.408
   },
   {
    "tep": "phong_thi_web/kho/de/de_034.csv.gz",
    "byte": 96610,
    "sha256": "b9d8a8b30b2600620456d885b6f60e74980b45c7e7055f8e3d1ac452d7124654",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.438
   },
   {
    "tep": "phong_thi_web/kho/de/de_035.csv.gz",
    "byte": 96901,
    "sha256": "3b2e6cd43d1553688a8dd340f05da43b9d71bc650e668a76a31aa11582c9cf35",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.47
   },
   {
    "tep": "phong_thi_web/kho/de/de_036.csv.gz",
    "byte": 96748,
    "sha256": "a69814432a6f1355c883d5c5e3988ff5fcf82c3e464fa49271bd3a5395a27ed2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.518
   },
   {
    "tep": "phong_thi_web/kho/de/de_037.csv.gz",
    "byte": 96904,
    "sha256": "26782a1bc3f19ba5d1c58bb26f9e8fd39d8fc4b05a397526c37d1ecdf81f745a",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.549
   },
   {
    "tep": "phong_thi_web/kho/de/de_038.csv.gz",
    "byte": 96574,
    "sha256": "55a9627aa31cc7c5476fe3908cde0e52aada825ce53ec9e89efbdba1e8929d69",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.581
   },
   {
    "tep": "phong_thi_web/kho/de/de_039.csv.gz",
    "byte": 97835,
    "sha256": "6d404e6fe0315978c429f29969ff4f76d650a71284da82ef08a8e7f35e1a3c9e",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.618
   },
   {
    "tep": "phong_thi_web/kho/de/de_040.csv.gz",
    "byte": 97260,
    "sha256": "64e201b6dd592e6d7f413342fe19b7768dab70c7d08976a1710519ef7e5f8837",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420996.646
   },
   {
    "tep": "phong_thi_web/mo_hinh/HGB_B.joblib.gz",
    "byte": 10124713,
    "sha256": "618afbac2b29f89d97a7088600bd335eb8df8e04ae6060c96ce9b97030adb3d8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420994.04
   },
   {
    "tep": "trang/0_Tong_quan_SOC.py",
    "byte": 31796,
    "sha256": "c8f0128e64bc72c1127d9fee17e3c4098195c9948455394a92677f87f0cbb177",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794469004.487
   },
   {
    "tep": "trang/1_Giam_sat_gateway.py",
    "byte": 12223,
    "sha256": "a782ab7f9ee71035712aca9c12444fcccc7c5c4a44749b1e1e12a6a980398efc",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794282977.397
   },
   {
    "tep": "trang/2_Ket_qua_mo_hinh.py",
    "byte": 32853,
    "sha256": "24a7ddca96df21503e9d46a1dab02e7280255b42e54683d0c77c3d8b74541731",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794300015.371
   },
   {
    "tep": "trang/3_Phan_tich_va_dieu_tra.py",
-   "byte": 35724,
-   "sha256": "2081e23d59628f630374f75085ca348043fdc60d0cad3320b946087ca680f2ca",
-   "ghi_chu": ""
+   "byte": 39972,
+   "sha256": "1c2064916a67e85434c6083d2b78c62368571898340e5bbea90ab7453c787734",
+   "ghi_chu": "",
+   "mtime": 1795592157.602
   },
   {
    "tep": "trang/4_Gateway_truc_tiep.py",
    "byte": 13603,
    "sha256": "e992b12c73912382b60b8484fc18f89f74147787ddc368dec2a86a00b8e5df62",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794476842.894
   },
   {
    "tep": "trang/5_Kiem_chung.py",
    "byte": 13410,
    "sha256": "d09bcae3dd5ec95189396ae31b867bd1e8a6dc64a74cdd50e6047c7afe4aeeba",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794298140.729
   },
   {
    "tep": "trang/6_Ket_qua_cuoi.py",
    "byte": 16217,
    "sha256": "6bec7ffbc327ed355e5ea3d00c40ce5e1fa5627c265928729ac273a246baa626",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420765.253
   },
   {
    "tep": "trang/7_Phong_thi_kin.py",
    "byte": 27672,
    "sha256": "3be5deaa9c2fdc9298a0d29d29d9f35f7a4819e00bf487159e02a75f886babc0",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420765.26
   },
   {
    "tep": "trang/8_Phong_thi.py",
-   "byte": 26630,
-   "sha256": "bdf93e019980eb66799d8b167062e64f9f51acd75405a794e5058ecd59dc187b",
-   "ghi_chu": ""
+   "byte": 31686,
+   "sha256": "804ee4da183de3d6ad0413dc5b892263af970c7738d5377e6c83b9c1b3a0fee0",
+   "ghi_chu": "",
+   "mtime": 1795593526.181
   },
   {
    "tep": "du_lieu/processed/app_analysis_log.jsonl",
    "byte": 5313,
    "sha256": "cd6b85e5811057a129534aef9c2eb8734328e3b6d3b750f36be111ed4efa87aa",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795140821.617
   },
   {
    "tep": "du_lieu/processed/app_analysis_log_test.jsonl",
    "byte": 5361,
    "sha256": "8401958a0428d356277f96b172d39e1a8f83fe3b4d1eaadb67ae7b6c4cf69001",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793439121.938
   },
   {
    "tep": "du_lieu/processed/app_analysis_log_thu_20261102.jsonl",
    "byte": 1770,
    "sha256": "73a0b8a9200d7b679e2f007a8fe95e90923389ec58323192ad794a573f1eda5e",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793586813.494
   },
   {
    "tep": "du_lieu/processed/buoc10_ket_qua.json",
    "byte": 8303,
    "sha256": "d655097abe6bd10bb0cb8e6af2056afc4159a69dec50147fd60b37fa52edc808",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793766981.689
   },
   {
    "tep": "du_lieu/processed/buoc6_ket_qua.json",
    "byte": 17155,
    "sha256": "eaba4ed9dae78a9874175cbe26e436d21a965033ad3eb1e7970ef53877e430c8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793679571.746
   },
   {
    "tep": "du_lieu/processed/buoc6d_ket_qua.json",
    "byte": 4740,
    "sha256": "f4c91544425952912fc1837492e37f5444f19da190c5540d6dda57510d7ecac2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793690987.962
   },
   {
    "tep": "du_lieu/processed/buoc6e_ket_qua.json",
    "byte": 4981,
    "sha256": "e3ca6069ce15e2809a1cdea8f7590e44021253f1d258b44f0c80526efd0d9f34",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793692203.863
   },
   {
    "tep": "du_lieu/processed/buoc7_ket_qua.json",
    "byte": 5116,
    "sha256": "058957a25da3403702addf7356404d8b8e96c00a833716de016d6ae45db9d53b",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793696343.611
   },
   {
    "tep": "du_lieu/processed/buoc9_ket_qua.json",
    "byte": 4817,
    "sha256": "81ef6b1198191be5ead2d5f8b086bb76c877ca0b4edc0b636a3bad7f4d2ef27e",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793700121.625
   },
   {
    "tep": "du_lieu/processed/data_report.json",
    "byte": 2083,
    "sha256": "68768fef4e1177d6650c0b8b02d8039f498f157941f74bc648105ac8acf1c16a",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793196650.571
   },
   {
    "tep": "du_lieu/processed/gateway_log_rate10.jsonl",
    "byte": 584202,
    "sha256": "226fdfb4c3a71639638f7776621ee68a39887168215977d4515a88281b2a804b",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "du_lieu/processed/gateway_log_rate10_live.jsonl",
-   "byte": 294354,
-   "sha256": "0e1687fb1d9419d6cd62fa70ac05ecefbc46799cc5314bc5f0dbcb91db728600",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794056932.21
   },
   {
    "tep": "du_lieu/processed/gateway_log_rate20.jsonl",
    "byte": 582972,
    "sha256": "35f8fbb596ecbb6f5c6ac7181e7c3ef3a74ac6b1fca48f4a1d9908be93d227d1",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793431879.091
   },
   {
    "tep": "du_lieu/processed/gateway_log_rate20_x300.jsonl",
    "byte": 222818,
    "sha256": "82f4c9e2368b53f55f2b0dc3743db12c7d18c266f88e4bb8fc0502c8f2ecfcbf",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793432592.265
   },
   {
    "tep": "du_lieu/processed/gateway_log_rate5.jsonl",
    "byte": 582927,
    "sha256": "0cca25321ac1c12a0e7310d7aaa77a85cb4adea9db106ca683f81cc45ee58156",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793431633.433
   },
   {
    "tep": "du_lieu/processed/gateway_log_rate50.jsonl",
    "byte": 582934,
    "sha256": "84e7a6b0f5b05a4959404780f7f1f0a9da2c6829aaa248b59f322cc53dda4e31",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793431975.961
   },
   {
    "tep": "du_lieu/processed/gateway_summary_rate10.json",
    "byte": 723,
    "sha256": "4f2396fd00ccfeb138e55649b92ed0ae3514df7f60ec919f4d95a1765ba55cd3",
-   "ghi_chu": ""
-  },
-  {
-   "tep": "du_lieu/processed/gateway_summary_rate10_live.json",
-   "byte": 720,
-   "sha256": "39876e9d2a8668dcd708b7e1f2f7d50b683d32da2d66d1ecfc1dd1258e31e61c",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794056932.223
   },
   {
    "tep": "du_lieu/processed/gateway_summary_rate20.json",
    "byte": 685,
    "sha256": "a9d1a6459d9f9f782bb375a61ef921a044c0109115255b61d47ea43d774dbf03",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793431879.099
   },
   {
    "tep": "du_lieu/processed/gateway_summary_rate20_x300.json",
    "byte": 728,
    "sha256": "50789554a7e35bf8114e1aa98fb1ae1774b3033755f043ab20e80ba5d85ab588",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793432592.268
   },
   {
    "tep": "du_lieu/processed/gateway_summary_rate5.json",
    "byte": 687,
    "sha256": "42c1356cca276063958db9bf27ff905e066d8c3838d4fd5d0c83237da2919540",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793431633.436
   },
   {
    "tep": "du_lieu/processed/gateway_summary_rate50.json",
    "byte": 681,
    "sha256": "ef37260819a8e8da72b162355c5119f437dd764a8646b816000d20a11c21693f",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793431975.961
   },
   {
    "tep": "du_lieu/processed/hgb_tuning2_results.json",
    "byte": 2312,
    "sha256": "ccfe0f0c0a77ee03d502b8a3ac9947e5e446cdee7982e28e277a79a432e79fe4",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793413839.063
   },
   {
    "tep": "du_lieu/processed/hgb_tuning_results.json",
    "byte": 2700,
    "sha256": "8828884fc69e907f0c6a097c79f4d4a5635f75c826650e8c6fe300bad331a08b",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793412846.122
   },
   {
    "tep": "du_lieu/processed/imb_val_base.json",
    "byte": 1715,
    "sha256": "fe0a703250eafb91e36ccf991e071af69c2f7f279005ff42c6fc698aaaf5a252",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793613029.652
   },
   {
    "tep": "du_lieu/processed/imb_val_cw_balanced.json",
    "byte": 2010,
    "sha256": "9b192a0fa3871e90c17a3c9d115e78ab92dd6b4200cb3ec8273cb8973a9d999a",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793608082.362
   },
   {
    "tep": "du_lieu/processed/imb_val_cw_cap10.json",
    "byte": 1978,
    "sha256": "2246986f61f9acb63b9333ea0747328b41b784cb621da67c7bcc3ca5db23b2e1",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793608427.621
   },
   {
    "tep": "du_lieu/processed/imb_val_cw_sqrt.json",
    "byte": 2010,
    "sha256": "f9a57d5d2348e425f284f5516ed89c71e24c671f28a489736e9e642343fe5ec3",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793608245.902
   },
   {
    "tep": "du_lieu/processed/imb_val_focal_g0.json",
    "byte": 1772,
    "sha256": "4c59b7cee6165abc45542bc61d47232069043735bb8bea0cdd874530797e8f1f",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793609140.489
   },
   {
    "tep": "du_lieu/processed/imb_val_focal_g2.json",
    "byte": 1771,
    "sha256": "60932910019ef12627325d041bcdfbd73cb40983d8e4d9a3f720da4c9cece09d",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793609559.288
   },
   {
    "tep": "du_lieu/processed/imb_val_smote.json",
    "byte": 1760,
    "sha256": "df4ff179353fdc6b81143e582904522958ae7f7d1626a421ca91c62e920470a6",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793608744.212
   },
   {
    "tep": "du_lieu/processed/khai_bao_truoc_khi_mo_test.txt",
    "byte": 627,
    "sha256": "f0e697fb2cd2784558972e020efd157a8e6ec53ee2b4aeed7be0e565361a8a00",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793414245.724
   },
   {
    "tep": "du_lieu/processed/lime_jaccard_results.json",
    "byte": 43679,
    "sha256": "8d8fe0a922ba20bb7650d68d4fe41aeb98639edbb06fd7d1dedcbeb73a71e30f",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793430738.977
   },
   {
    "tep": "du_lieu/processed/mlp_latency_1thread.json",
    "byte": 456,
    "sha256": "26901857815baadaab9bea61f7e090f88c27a3354ca9e638a68d4a5f5118e240",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793587363.799
   },
   {
    "tep": "du_lieu/processed/mlp_val_results.json",
    "byte": 1224,
    "sha256": "0515c49606819b181816376d738f2ff04fe384979a5d0cfa6dd1f388ee05137f",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793540880.626
   },
   {
    "tep": "du_lieu/processed/model_HGB_B.joblib",
    "byte": 34130456,
    "sha256": "23622a9fda02950f2cc264e2cc87e7ea957f25a172a297882d76ec5076ae637d",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793414539.59
   },
   {
    "tep": "du_lieu/processed/ro_ri_kiem_tra.json",
    "byte": 2538,
    "sha256": "ffd1cff879489528903918038bfa4d798576a2c429af3aaf77d755ddc8fa0633",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793616223.481
   },
   {
    "tep": "du_lieu/processed/sample_info.json",
    "byte": 234,
    "sha256": "ea5a3a6e48bb28bdcafa8d208ee4eaf144cb88a1f83e6689300566857c654d90",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793181465.296
   },
   {
    "tep": "du_lieu/processed/selected_features.json",
    "byte": 1013,
    "sha256": "d71d58498244eaac760c5c6abb93c81f84a80b152de7faed385c44a392a278ac",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793351123.188
   },
   {
    "tep": "du_lieu/processed/shap_global_hgb.png",
    "byte": 54593,
    "sha256": "f9098108fb9318a76bcad4694789f1e5eecf8349995b099c11da5d34d0788efd",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793430226.58
   },
   {
    "tep": "du_lieu/processed/shap_hgb_results.json",
    "byte": 69265,
    "sha256": "9f7f44b32040535df7c8cbbc20a91a5f137a45edaf0ea54fc0f012fffe884aa1",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793430227.957
   },
   {
    "tep": "du_lieu/processed/so_sanh_phan_bo.csv",
    "byte": 534,
    "sha256": "7bfa31a72c5caa41ae23ec662823bc2c224a71f050a90964a28a48d2f9d75fed",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793548493.016
   },
   {
    "tep": "du_lieu/processed/test.parquet",
    "byte": 9562612,
    "sha256": "f50e6c365260cf8088f69103b841658685dc0c196dd9edf81d2075d10deab4a0",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793196646.244
   },
   {
    "tep": "du_lieu/processed/test_results.json",
    "byte": 21725,
    "sha256": "58b6096b369f02ce9ed32ed9eccc2c80cf0bb367eb26ec7340d7f5cbbf11add4",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793414876.781
   },
   {
    "tep": "du_lieu/processed/tuning_results.json",
    "byte": 2624,
    "sha256": "93b88ef85e5f2cfd634e1a32b3e79cb177e5d48065f435fd2d2697b6098fd8b8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793352269.418
   },
   {
    "tep": "du_lieu/processed/val_results.json",
    "byte": 14354,
    "sha256": "e872f49ea6cd2c19c4aeb8dfc075a2069403309c845c2de271a1c353e4fd8365",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793351541.227
   },
   {
    "tep": "du_lieu/processed/verify_data_report.json",
    "byte": 2200,
    "sha256": "e51f5fc309cab6f821fcf4fb0f3184aa49514d9bb22e5ac54c697c31ef3779b8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793532423.306
   },
   {
    "tep": "du_lieu/processed/verify_levels_val.json",
    "byte": 1268,
    "sha256": "3bb2dbc197abc352c49ffe23ad9c45c2e19f6708ceb551937017674af7df9d61",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793538082.811
   },
   {
    "tep": "du_lieu/processed/verify_overlap_val.json",
    "byte": 810,
    "sha256": "968876ffa924b9a57b9cdcf1348a7ff0b3511fe4ee444ff1e43146445fb9ca86",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1793537870.602
   },
   {
    "tep": "du_lieu/processed/train.parquet",
@@ -811,985 +930,1149 @@
    "tep": "du_lieu/test_moi/test_results_theo_file.json",
    "byte": 22030,
    "sha256": "6eda74bccd271ba2aac4602b67d7cc9c2ead9bc6d80e310e9753c4b0eb1a0acf",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794295953.916
   },
   {
    "tep": "du_lieu/test_moi/test_results_theo_file.txt",
    "byte": 16463,
    "sha256": "3cf153620613d7fd466175cb93e690af831ee35421170d66ef3657d53024cf8e",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794295953.912
   },
   {
    "tep": "du_lieu/test_moi/test_per_file_theo_file.csv",
    "byte": 10669,
    "sha256": "cad953c8cae12b8d8d91e5caafecbd4f3e893b6cca0622b49334ac2a69925500",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794295953.915
   },
   {
    "tep": "du_lieu/test_moi/held_out_files.json",
    "byte": 7489,
    "sha256": "9e673916730c76fbbd877c80d3d67576dc06b514ef8646f69cafaa18d8fc2187",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794146384.037
   },
   {
    "tep": "du_lieu/test_moi/test_usage_log.txt",
    "byte": 528,
    "sha256": "b70a8185e5e627f4d92de6fcffec486868be723564ebb6ad63f66c5cce1de4c9",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794295953.916
   },
   {
    "tep": "du_lieu/test_moi/test_theo_file_info.json",
    "byte": 9188,
    "sha256": "d69e01669ca869382277e6dbe04b6487f99c9f812f22f6a145d67eb347acfbd1",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794151980.73
   },
   {
    "tep": "du_lieu/test_moi/test_predictions_theo_file_meta.json",
    "byte": 646,
    "sha256": "2a85395d09fe5bd6e9cce6f2d8fc5830a91dcf706ce943e3fe540c28ee7ee8b0",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794295953.287
   },
   {
    "tep": "du_lieu/test_moi/pool_info.json",
    "byte": 2025,
    "sha256": "24dc5445912e67635e509760058590280be1e7b4606c98a86fafeca8c4292643",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794114110.196
   },
   {
    "tep": "du_lieu/test_moi/pool_files_info.json",
    "byte": 17565,
    "sha256": "e74510ddb54586ea3d6189b3c4eef47b578e82f9fa418aa902c13b6c86cc0d12",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794114861.124
   },
   {
    "tep": "du_lieu/test_moi/file_stats.csv",
    "byte": 24691,
    "sha256": "62e2638d0a2499ad3e6b911ae51338495f0d0ed26ff1388b632127df40ac15ec",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794145921.185
   },
   {
    "tep": "du_lieu/test_moi/test_theo_file.parquet",
    "byte": 12274495,
    "sha256": "a4e910f66a6a2691b60df0a8b34fafa40f600a7f1c0d02bc284e6a1af6e83328",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794151980.288
   },
   {
    "tep": "du_lieu/tach_file/config_lock.json",
    "byte": 6531,
    "sha256": "c4fbf686c91ee98e8516321f5d18bdd1fc1b352c073e4d2e8ab3df2a914d9a86",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794150579.636
   },
   {
    "tep": "du_lieu/tach_file/config_lock.sha256.txt",
    "byte": 113,
    "sha256": "48b05115a2b924fd7649c088058914bd5fc41ecf79f10476bf1474ca4305aca2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794150579.647
   },
   {
    "tep": "du_lieu/tach_file/selected_features.json",
    "byte": 1013,
    "sha256": "50c63850dfce94c2ed9f55dbf63fce5d5f405e0beba90890089d1c4e25f400b2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794146825.517
   },
   {
    "tep": "du_lieu/tach_file/build_info.json",
    "byte": 631,
    "sha256": "db5202cfa4592eeec722ab32eb5c4156f523fd26f51475b45295fb8fb516575a",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794146778.318
   },
   {
    "tep": "du_lieu/tach_file/val_metrics_HGB_B.json",
    "byte": 3643,
    "sha256": "57ab94acfb6a7abd5be07f45af1bdad5c5513ef1fd563047e29147adde9ad87e",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794147911.618
   },
   {
    "tep": "du_lieu/tach_file/model_HGB_B.joblib",
    "byte": 23472000,
    "sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
-   "ghi_chu": "mô hình HGB_B đã khóa (để trang Kết quả cuối tính lại mã)"
+   "ghi_chu": "mô hình HGB_B đã khóa (để trang Kết quả cuối tính lại mã)",
+   "mtime": 1794147899.671
   },
   {
    "tep": "du_lieu/tach_file/fixed_evaluation/model_cw_sqrt.joblib",
    "byte": 4996715,
    "sha256": "c6a360ecec87476ef4a875bcf173b36447bbc4c6cd85535462dc7dd36410959b",
-   "ghi_chu": "mô hình cw_sqrt đã khóa (để trang Kết quả cuối tính lại mã)"
+   "ghi_chu": "mô hình cw_sqrt đã khóa (để trang Kết quả cuối tính lại mã)",
+   "mtime": 1794149893.085
   },
   {
    "tep": "du_lieu/phong_thi/cham_lai_cac_de_da_thi.py",
    "byte": 8012,
    "sha256": "3b43f1803f86390231593c9b776540fa9db818d11c21f644a85f42e822b980b2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420765.246
   },
   {
    "tep": "du_lieu/phong_thi/dung_kho_that.py",
    "byte": 19746,
    "sha256": "38f39b884d31a75ea88986373b4d4c07738fa8d0937277ea996ae250454294f2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795058175.702
   },
   {
    "tep": "du_lieu/phong_thi/ghi_chu_thi_that.json",
    "byte": 1829,
    "sha256": "2b9f4ba444954ce0f41ae7522d00c54bfaff1688b4f31cd0f9bd02ffaa076c56",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795082208.232
   },
   {
    "tep": "du_lieu/phong_thi/giai_doan_0_ket_qua_20261118_163317.txt",
    "byte": 10312,
    "sha256": "18a49bb166f735be9179e3fbb2dc25fe5a654837f79000db59b6c1f36e1852d8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794994397.8
   },
   {
    "tep": "du_lieu/phong_thi/giai_doan_0_ket_qua_20261118_164114.txt",
    "byte": 10105,
    "sha256": "ef6513c489c281b2395f6589ed14253e1096e6d7fbd577bb05307121617593c6",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794994874.067
   },
   {
    "tep": "du_lieu/phong_thi/kiem_tra_giai_doan_0.py",
    "byte": 23292,
    "sha256": "aca8317ae55b6e656aad4df626d91f2474c724b32eb708a2d8cf17e35d5de0cd",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794994195.32
   },
   {
    "tep": "du_lieu/phong_thi/kiem_tra_nist.py",
    "byte": 7775,
    "sha256": "f19c448b3b0d248b8561138eababb757cd9bd69a32dc8705923f116229f3c4c2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420765.233
   },
   {
    "tep": "du_lieu/phong_thi/kiem_tra_nist_ban1_19_11.py",
    "byte": 6647,
    "sha256": "f8441f9e58888adcafb5a21eb30ef9eda40d146a7ef07b1d05ea0e86835ce59c",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795075490.784
   },
   {
    "tep": "du_lieu/phong_thi/kiem_tra_phong_thi.py",
    "byte": 22380,
    "sha256": "d81803507a55586c06821f41af81653a435fed99e3b0a33c7bedfb65b5205897",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795508868.811
   },
   {
    "tep": "du_lieu/phong_thi/kiem_tra_phong_thi_ban1_19_11.py",
    "byte": 12472,
    "sha256": "eae9a0f40f56b637159e2ee4883aba24a10da98d71cada5c1d3411792df24dda",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794996528.412
   },
   {
    "tep": "du_lieu/phong_thi/kiem_tra_phong_thi_ban2_23_11.py",
    "byte": 20698,
    "sha256": "a1d27287980542e00cc731ad8703403548888b2ae1168b1197205c55716b0306",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795508868.811
   },
   {
    "tep": "du_lieu/phong_thi/lay_so_nist.py",
    "byte": 8966,
    "sha256": "d5a9d40c07cb870e1bef20d9ee71568c4ff6af82dd58bdd3b6108c426a8be9cb",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795063285.798
   },
   {
    "tep": "du_lieu/phong_thi/nhat_ky_dung_kho_that.txt",
    "byte": 191,
    "sha256": "365ff44f03abe8b26d9f86d1107161c1b3ed83ed21258de13aa188536c2832fa",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795058887.766
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich_cac_de_da_thi.py",
    "byte": 9285,
    "sha256": "ea6acc2fe329d5adad127b27eb43dc9babf526dacbc7f8e02d0a040331ce0fae",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795420765.248
   },
   {
    "tep": "du_lieu/phong_thi/phong_thi.py",
    "byte": 22579,
    "sha256": "e8d2df215fc39ea5bf4a6bd31daf3c8c980c2eb53df0dd7b2d5df428eee563aa",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794996527.329
   },
   {
    "tep": "du_lieu/phong_thi/phong_thi_loi.py",
    "byte": 12336,
    "sha256": "67546382dfdbe850adc97fd4dece3ddd66e7db64c0e9dbd9e72b5d123923122f",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794996527.625
   },
   {
    "tep": "du_lieu/phong_thi/thu_pha_dien_tap.py",
    "byte": 17716,
    "sha256": "324fd2c0d363bddee8ee7571427338f981f947adda8178091ce5347e8040568d",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795054897.398
   },
   {
    "tep": "du_lieu/phong_thi/nist/kiem_tra_nist_that_20261119_150657.txt",
    "byte": 1577,
    "sha256": "98f8db3605f49ca0f6ff09de1c848b1038865e622d380ed6ee2b4a1d4f054495",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795075617.759
   },
   {
    "tep": "du_lieu/phong_thi/nist/kiem_tra_nist_that_20261123_155003.txt",
    "byte": 1683,
    "sha256": "b533c2a4f8b31a3d951c474e6b18c06a70dc7336960a153ca9e62a159e4ff7ae",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795423803.145
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_001_nist_2_2034079.json",
    "byte": 3675,
    "sha256": "a629604de79916d300ccd92874834a09b5435ffd9f2d0b5919f78eabd755b7a2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795060875.377
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_002_nist_2_2034095.json",
    "byte": 3675,
    "sha256": "fde6bd69c962f14812cf5831020bb93d8693ca504e5c8e4ddb690eb0df93298c",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795061851.328
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_003_nist_2_2034104.json",
    "byte": 3675,
    "sha256": "35d4738d3fe28c1116797b7b8cdf1e1cf14878d0095071f35086277ac0ea236e",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795062382.849
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_004_nist_2_2034111.json",
    "byte": 3675,
    "sha256": "44b21e4e9d61f40a1942dd9f25b74414ddb1c0a7f1033ed26722a8a2471ca29e",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795063319.12
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_005_nist_2_2034254.json",
    "byte": 3675,
    "sha256": "5fb6d7e8d99c59af792d53dca7f82261d550672c2acf00802c39c7394ff1da65",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795071383.407
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_006_nist_2_2034261.json",
    "byte": 3675,
    "sha256": "eca8f70759817fe5f5b5b2bfd20373adb81090f6d6d24e9c727f3c2a72c6d444",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795071792.892
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_007_nist_2_2034266.json",
    "byte": 3675,
    "sha256": "3e8d2a0d90896bac6ff2eeccfaa5d90a89d04ffc7b2a465b456eb992e5df15fa",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072102.451
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_008_nist_2_2034273.json",
    "byte": 3675,
    "sha256": "2ab34de48e83a05933761c547cb5a0d1f87e520b7af349d7cb7a438397d19397",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072520.648
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_009_nist_2_2034280.json",
    "byte": 3675,
    "sha256": "6d004d223e5bead2bc7f2bf0fe3238912fc72845b06b8935d653a26d55ceed7f",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072943.754
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_010_nist_2_2034285.json",
    "byte": 3675,
    "sha256": "bfa6143d1265ef60023a21c9b8aed1e5692d2a203ad5b1b54d68377994c79bc0",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795073231.091
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_011_nist_2_2034295.json",
    "byte": 3675,
    "sha256": "a9a0f8a970fa261b367710366b40523db47d7f17d088a5b59f4d166664583181",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795073831.965
   },
   {
    "tep": "du_lieu/phong_thi/nist/that_lan_012_nist_2_2034300.json",
    "byte": 3675,
    "sha256": "280f6d08671b80a1f756612b0c62521f01fd4907af96ee493e92d2a8aab4043e",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795074131.603
   },
   {
    "tep": "du_lieu/phong_thi/thu_pha/ket_qua_thu_pha_20261119_092340.txt",
    "byte": 59358,
    "sha256": "5954a2fb08b44d1e8eb50da3050b7e3360534cc0fd1a404b803a2d5625ea647a",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795055040.142
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/cham_lai_20261123_154900.txt",
    "byte": 1789,
    "sha256": "b42069e15de88f87558ef4dd76ecc72c571c7ba47a28d43ec93dd91cdac639e2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795423740.463
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/nhat_ky_doc_kho.txt",
-   "byte": 1628,
-   "sha256": "c4a7384f4f401da1c8c0a8b1567c2f94095982af0212f102765ce6ba3f6b7ed3",
-   "ghi_chu": ""
+   "byte": 2699,
+   "sha256": "dc56ec979db5179c57b0e5b1ed573c8fed3682ded80476f66396946292e01f1f",
+   "ghi_chu": "",
+   "mtime": 1795592613.322
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/phan_tich_cac_de_da_thi_20261123_154933.json",
    "byte": 9020,
    "sha256": "2ba1c95a49f246230dbac50a80049f193f1e972ea7a2df0b695389d35ed0f4d9",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795423773.749
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/phan_tich_cac_de_da_thi_20261123_154933.txt",
    "byte": 4843,
    "sha256": "a24fdb7ddfb828ba9df32b31710d317f7766ea4b2e4dc6087db13f19d1bc8583",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795423773.749
   },
   {
    "tep": "du_lieu/phong_thi/that/bang_ke.json",
    "byte": 13912,
    "sha256": "6296f2c9a8be532ccc17eb9bf0ba61656d8dc7069475bb3dc605d88ffc84c7a2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795058887.766
   },
   {
    "tep": "du_lieu/phong_thi/that/nhat_ky.jsonl",
    "byte": 26367,
    "sha256": "463a88350037ad4c1f95974252519c3cc9ecc2011ce0ed53f3a8e450cad7be01",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795074170.051
   },
   {
    "tep": "du_lieu/phong_thi/that/niem_phong.json",
    "byte": 1466,
    "sha256": "30b747f6145ed13b4959575ff09d53648df6574caba65c739b9fa0252c1d5e19",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795058915.637
   },
   {
    "tep": "du_lieu/phong_thi/that/tong_hop.csv",
    "byte": 1015,
    "sha256": "7f369c7ca992677b3ae693e2e5670337865724dfaa69ada25f332a047053aef0",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795075519.609
   },
   {
    "tep": "du_lieu/phong_thi/that/tong_hop.json",
    "byte": 4980,
    "sha256": "e3e6418ccd9d7a7446d3f1a93e7e9c7c5b86249098af1b85ff5b3f38fb208b6a",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795075519.609
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_001.json",
    "byte": 1346,
    "sha256": "6053ded5063574ef8e8f0e3e917f1cf4bcfc09ef76a1becaf1ecb3dee8d90977",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795061270.614
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_001.txt",
    "byte": 1867,
    "sha256": "bc608948521bdd57e4bca1240e5a4dac04d646537ef4b1a3d9870f96879ce410",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795061270.614
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_002.json",
    "byte": 1342,
    "sha256": "643862205405cd1ab163b975ec14b3db360d05d42547de774ad420676b5b8aa5",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795061878.253
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_002.txt",
    "byte": 1867,
    "sha256": "f45c3556e30c56f77529ea27dc56f6f7b36ccb1dbeb2645a8ab57b8537d65fcd",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795061878.253
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_003.json",
    "byte": 1347,
    "sha256": "d41d8ce0f173b53a34edc533df48fd58ea87fca01d8367dd71083f8ebb5ccdad",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795062508.599
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_003.txt",
    "byte": 1867,
    "sha256": "3bced348f7720a76081c11bd85e324efb8dda37baadfe188586c3b51630e3774",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795062508.599
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_004.json",
    "byte": 1346,
    "sha256": "b0eda770814f008adf65e0484abaea60188df5075bd4db24aa76a2a0fc570fb2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795063340.233
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_004.txt",
    "byte": 1867,
    "sha256": "a0a62a0b0316ff6755c5b6cba00d50403543ec43b2e6ad143db43f96dc5040ef",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795063340.237
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_005.json",
    "byte": 1346,
    "sha256": "8072edb3ef70432b7b182f7f8f5a6c49bdbf5a1dc0407699b4dd9e5bbb40b572",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795071411.9
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_005.txt",
    "byte": 1868,
    "sha256": "747161a1ba5f6131a8a8af3bcf30c8d7150a107ec6e22c07fa2c0b82b3004dfa",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795071411.9
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_006.json",
    "byte": 1345,
    "sha256": "33b0bfb77e09910261dfe72955625e587aa8f0ecf1ec25cf6727b0250a16e45f",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795071817.658
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_006.txt",
    "byte": 1867,
    "sha256": "36edf07eaab5c6768aecc9ada51f24dae10935b1de9910024c06e05545a7f029",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795071817.658
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_007.json",
    "byte": 1346,
    "sha256": "1fabeacd00aef575095830c5a57cf1b952ef812910262bc356265a9cd03d808c",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072113.603
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_007.txt",
    "byte": 1867,
    "sha256": "3b31dc50c3e42367d5c0f6fd62ec50471a4ba84ecc8ae4c132b8881e82a68c9e",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072113.603
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_008.json",
    "byte": 1341,
    "sha256": "75481696cca260e79cb55b85f5b65d2e37baa59fbfb4c6f341b6eb1ec529cc97",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072656.928
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_008.txt",
    "byte": 1867,
    "sha256": "4807af90c741a538910b17b5a9da5b5ac29d324e2dda7a5ae17731e1f2136291",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072656.928
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_009.json",
    "byte": 1341,
    "sha256": "dbdab85805b50e910727584491f51a56eabdcfb7820d5b773bccae5ad8952f9d",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072956.234
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_009.txt",
    "byte": 1867,
    "sha256": "a12a8cf4716bd0380f4538d5efcbd0902bb5d94f425bc7e3b2f3300835a250ab",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072956.234
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_010.json",
    "byte": 1347,
    "sha256": "cc0424f10c9bc3772e65f864c856cb882a6e2a82b10ae60df1f06f2489ed0e25",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795073251.939
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_010.txt",
    "byte": 1868,
    "sha256": "39315b3558f153161010279273c09351e55a31702dae0fdc348d0c8a00db3938",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795073251.939
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_011.json",
    "byte": 1341,
    "sha256": "51243ca69494f5f8f9e48d94efa32d68525e8c739a8361b20fa83c044f47472c",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795073839.247
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_011.txt",
    "byte": 1868,
    "sha256": "a3506e374e739f16ea326909742e9ace4a6e72754da02da95b9c7da863739042",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795073839.247
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_012.json",
    "byte": 1341,
    "sha256": "a963f7c80ddf36ff3beae3b7258df57335d6736ddfb24f6ed7595f7cbccb2d2b",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795074170.064
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/giay_chung_nhan_lan_012.txt",
    "byte": 1867,
    "sha256": "92392116d6af2328a84b92328ec4faa2789c2f1972733464a585e53436625e2c",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795074170.064
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_001_de_014.json",
    "byte": 1529,
    "sha256": "5e4af1cf2eb4a8aad31768c05b1b5f5d16b3ea550c2c2ebd81784d50993d1ea2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795061270.582
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_001_de_014_du_doan.parquet",
    "byte": 215976,
    "sha256": "9d053292c926074ce5fc4bc55b50f970c39da0396fa5160d6729cae7e48f79b6",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795061270.541
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_002_de_009.json",
    "byte": 1455,
    "sha256": "6bc65cfe1ba1f783c3e00c5160805f45fb425fb2c0fdb765faea31e1017fddb9",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795061878.221
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_002_de_009_du_doan.parquet",
    "byte": 216221,
    "sha256": "f0346e4a50a874e67c3bc01aec1e21881512562f1950226c78ea102249ea7891",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795061878.19
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_003_de_004.json",
    "byte": 1463,
    "sha256": "7e780d48817817bde885b0bd64f67840d833dc88b60f71d5a64b102462d8aee3",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795062508.557
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_003_de_004_du_doan.parquet",
    "byte": 216011,
    "sha256": "87ff54f4f4ab2cdac9116c66ae20c93989bb1dd0298b693f7d9d60ba46840aa5",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795062508.531
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_004_de_011.json",
    "byte": 1554,
    "sha256": "06bce69aebe2f8131bd7ed648b6a9a09d439f778c2f2029bca33eda1946ad3ba",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795063340.197
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_004_de_011_du_doan.parquet",
    "byte": 216178,
    "sha256": "f0af5d93b0b900c7b2ecd52c906041f35f4cde124fe50d585e70e20c1f91dccf",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795063340.164
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_005_de_015.json",
    "byte": 1561,
    "sha256": "70718610fe20a7d610adc6fad1089435b0132cadbdec02793be0564a03e10ba2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795071411.861
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_005_de_015_du_doan.parquet",
    "byte": 216184,
    "sha256": "ab26402e14d524a3b54146be957b4beb9828f95a2aee15ebad3774d7d3030ef8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795071411.835
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_006_de_005.json",
    "byte": 1557,
    "sha256": "fb90dd1f5d52ae26027c1e6dc3213e7abf396cbfc090bc94eb23cb585fb07aea",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795071817.619
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_006_de_005_du_doan.parquet",
    "byte": 215832,
    "sha256": "38cc601c152ae3e603d7b63afd50c7db76e1b8883d7ed7f4d43d7f423df4c3e2",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795071817.59
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_007_de_001.json",
    "byte": 1538,
    "sha256": "938e86c79f967b84adcede73dcadd4a35834f4f277f2c6887b6511a0dd39ad07",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072113.564
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_007_de_001_du_doan.parquet",
    "byte": 215979,
    "sha256": "fb13c98517d233691b74103719d9d90abd98643792dfdd53acd2f990aee445b3",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072113.533
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_008_de_007.json",
    "byte": 1478,
    "sha256": "07b8916e90db0b8aa278dfa1eea3df11432edbb21ae74c50948b2b5a01d29f28",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072656.894
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_008_de_007_du_doan.parquet",
    "byte": 216262,
    "sha256": "995b0a7013ec22da555a38d1ed8c44676f509e3803cf53412646819b022a907a",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072656.867
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_009_de_010.json",
    "byte": 1490,
    "sha256": "14b35bccabb89598af31aae6378a8bc0275b8213a582870e7499f8740bdf6d21",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072956.197
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_009_de_010_du_doan.parquet",
    "byte": 216427,
    "sha256": "e36f425095bf9ad35d4af425e945227c0ed4060eee04cee70ad2f145d4cad1c9",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795072956.165
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_010_de_018.json",
    "byte": 1495,
    "sha256": "5ba99f436a35e5e8c5a45b7cc47181222af4098597fde992e0a27d3e44403fe4",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795073251.904
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_010_de_018_du_doan.parquet",
    "byte": 216092,
    "sha256": "7414594e26654e03ae0024406fdd92488bdf52d5f5d82ea2a009ca2010db3244",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795073251.862
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_011_de_013.json",
    "byte": 1517,
    "sha256": "29493c3d6fd6efe1c80de251c3a6d8dc6cf1e2828a9a037a4760817b014ca662",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795073839.209
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_011_de_013_du_doan.parquet",
    "byte": 216104,
    "sha256": "996afaed925d89db7183180a1781acfaa375484fbb09fefa3df7d8871f51272c",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795073839.177
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_012_de_019.json",
    "byte": 1542,
    "sha256": "02e337d4fabe53c5f7208518f9a70d4592a5d815eab68c96ea44e63e2a5f45fa",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795074170.03
   },
   {
    "tep": "du_lieu/phong_thi/that/ket_qua/lan_012_de_019_du_doan.parquet",
    "byte": 216172,
    "sha256": "34474b9db288190870902b948e7027e55daa2d98a95fe20661560f55dea1a08f",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795074169.996
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_001.parquet",
    "byte": 735685,
    "sha256": "ab9f3c035b6d2a179b482b819cc77e0397897a8a46304c75d67ce7216c28d163",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058886.935
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_004.parquet",
    "byte": 735823,
    "sha256": "dafbe6024b870b9b5576cef85790537c46511db1ee041837213ea95774ef30ad",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.066
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_005.parquet",
    "byte": 734941,
    "sha256": "c4931ac7370be4273a6774194ea93ec414f151e7afc63b4f46ce9b5f8b021c99",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.105
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_007.parquet",
    "byte": 738049,
    "sha256": "5590be960216883aa56a76e40619959f13c0ed94f13aa464fffdc0c1cc476670",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.198
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_009.parquet",
    "byte": 734152,
    "sha256": "512a335db597581169091b341f1cdc1ecbd3480b3f0c2fd953c18b959d32fc38",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.282
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_010.parquet",
    "byte": 739875,
    "sha256": "86e5dc7b481e958a398499ccc254eba17bf286b5c640c3f7c5655b2b97b342a4",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.32
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_011.parquet",
    "byte": 734103,
    "sha256": "26699fffcf2f6870cfaca08a7698bd91f091637f1eaddc2911970335636639d4",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.354
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_013.parquet",
    "byte": 728129,
    "sha256": "74eec933bd408f32c4c39f9bf9954fff191d74d89832226c18b28f4a00a54f5f",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.449
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_014.parquet",
    "byte": 730052,
    "sha256": "fd24ba33d1520ca5f06dfb132599c0ce9fcae020a0252bb78bdb87f76057d0b4",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.489
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_015.parquet",
    "byte": 735126,
    "sha256": "c17c5b5158a68718869f8236b1b3daeab1cf4a46feb38284c0aa64c2eb1d5bc7",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.536
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_018.parquet",
    "byte": 729823,
    "sha256": "40a52fc9da4f0f3f2413fd3ad3a18faee418690d95b9080cc36b0a213dbc2940",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.656
   },
   {
    "tep": "du_lieu/phong_thi/that/de/de_019.parquet",
    "byte": 734102,
    "sha256": "bf6db7b201704182e5af401a2f526ab522dee13c8ef6df5ddb8fa6d721d7d293",
-   "ghi_chu": "đề ĐÃ THI ngày 19/11"
+   "ghi_chu": "đề ĐÃ THI ngày 19/11",
+   "mtime": 1795058887.703
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/bang_ke.json",
    "byte": 4037,
    "sha256": "302de75d99974e9240b44c13a9f4582e0bbcaa0a21b24e3ce3ea98d7a185a894",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794996591.935
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/nhat_ky.jsonl",
    "byte": 19719,
    "sha256": "0aa3dd2073d575cbc910906ef79407abcd4be73b307d634a5545077342902132",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052412.708
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/niem_phong.json",
    "byte": 1470,
    "sha256": "3f3c55500212ce1394e41e4c3fedadc3ce1140a339e47b0096f7d801a837346a",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794996929.581
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/tong_hop.csv",
    "byte": 1011,
    "sha256": "00634ea298127b18fbc7c00e84a6ff6f260491ef1f5f3d06308ae05736ed2b48",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052531.075
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/tong_hop.json",
    "byte": 4765,
    "sha256": "0b946b943801a76285fc54756f2d107a3826d495bd60acb340fed5a6dd63d3e0",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052531.076
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_001.json",
    "byte": 1321,
    "sha256": "a8400756ed24eb4cc512a6f992dd25c4fa2de700b8b5bfb45d33f7f95ebe9f11",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794997154.411
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_001.txt",
    "byte": 1930,
    "sha256": "83dab8c19bcd12c60fe967a4c80db5f9409983b8d925516fb4b64642e9c20fb4",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794997154.411
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_002.json",
    "byte": 1319,
    "sha256": "8cce51cb871eb611006fb4e650ca87bb12f7f14ca2aec6efb769c7abb49a7396",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052386.639
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_002.txt",
    "byte": 1963,
    "sha256": "faa423dab4c3fda078d4eaae718a90195f9e44b5f08056b057160962625913eb",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052386.639
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_003.json",
    "byte": 1319,
    "sha256": "1d6dfcb4f33068f167fe3673a3a1de2863bc88c4f05b2fa4004c97faa2166bd7",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052389.986
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_003.txt",
    "byte": 1963,
    "sha256": "541badefa9175a2a2a38bab5b20ada4b03386fe5b3db13665f66ce259962cd80",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052389.986
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_004.json",
    "byte": 1317,
    "sha256": "cefdeaaf44cbe42e7538da1cb75b210baaf6f2cf9fa53f8a7f017205e5319376",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052393.142
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_004.txt",
    "byte": 1963,
    "sha256": "df28ee128770d656024cd4fa41580d2de84a78fa70f144e65531205015f39e1b",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052393.142
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_005.json",
    "byte": 1320,
    "sha256": "31eeba17e5ba07fc1397c5b9c13f11c6fba7dadf991718516db8a5b093db5fdd",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052396.329
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_005.txt",
    "byte": 1963,
    "sha256": "f88ab2d18a0355eb4549254147eafa61fc94bf71826d097dfd1174d6f32a1eb8",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052396.329
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_006.json",
    "byte": 1319,
    "sha256": "74499ae8c030f9efd460fb32bb57be545b1bed90aa6a2eac97dc08ac5c443a38",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052399.79
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_006.txt",
    "byte": 1963,
    "sha256": "139266b8af87d4ebd6372b325ea38b053a32a11cb9a41660a1d500ef1a440c32",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052399.79
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_007.json",
    "byte": 1315,
    "sha256": "2ede024e5b5e9fbab3fd585b8dc66ec92b304f026fe2490d9f54c8fe9e44cbb1",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052402.954
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_007.txt",
    "byte": 1963,
    "sha256": "e8e6182117d6508156bb44f624388d0864239968f459bea4335b727c196ac2db",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052402.954
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_008.json",
    "byte": 1320,
    "sha256": "a707babd8ad6608808b4236be83c72928042f5f8606acf8d4296f2f2a6f3e781",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052406.198
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_008.txt",
    "byte": 1963,
    "sha256": "2951575fdb74af925f7f397ca523a49e8c3652353cb951ec116cfd9b1104e025",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052406.199
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_009.json",
    "byte": 1320,
    "sha256": "36957f7bfc459692cdf1ed201681a8b0bb0afa223161ff108f8ab1e037b70fc6",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052409.46
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_009.txt",
    "byte": 1963,
    "sha256": "be483ae30a82448830157a75c59f763487c9f8f8cb9aa05b8653f3b8dbbf1367",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052409.46
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_010.json",
    "byte": 1322,
    "sha256": "90015a3fd69af5d90494439e08c0096ee8189fb643ee28019b4cd2d1c78eac20",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052412.729
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/giay_chung_nhan_lan_010.txt",
    "byte": 1965,
    "sha256": "e3e85f9fa01ee1484412b207102cdc22f72497d79ad4fd6da97448551a5dd0ed",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052412.729
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_001_de_001.json",
    "byte": 1687,
    "sha256": "28a31e865cd95656792ab4822ace48b90c7772aa106b893ff754c49972d97633",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794997154.377
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_001_de_001_du_doan.parquet",
    "byte": 222276,
    "sha256": "1305dc766e66ea9d60fdd30037d889a6a79f62529a5f3b2fbb42dbd7c6922b6d",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1794997154.281
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_002_de_005.json",
    "byte": 1670,
    "sha256": "a15369ab091265e733495881ce9c5aba6e8d0c778b6f4c2b1a6a79293aed5652",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052386.593
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_002_de_005_du_doan.parquet",
    "byte": 222200,
    "sha256": "93a3a4faa3a4d0b4e1d89e8f6cc795749931defe5bbd790e529138376db949ac",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052386.493
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_003_de_008.json",
    "byte": 1719,
    "sha256": "e470326924c6dfade283fb312812343f33716ed1e4839dc52c95b625f66104db",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052389.938
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_003_de_008_du_doan.parquet",
    "byte": 222328,
    "sha256": "53423fdbf3be71b9080acc174807f43a51926b2d8734604ba28ce4d24ea2a49f",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052389.861
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_004_de_003.json",
    "byte": 1678,
    "sha256": "c62753a85dbd79f8ec5829ed0cfaf30fa4194e0820feba591ef8d4eb326d61e3",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052393.089
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_004_de_003_du_doan.parquet",
    "byte": 222381,
    "sha256": "c068500e7004fdfdac7b23b84cbbec4f29ca3393f25434bf4a588dbd5cbc53d1",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052393.014
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_005_de_006.json",
    "byte": 1725,
    "sha256": "5c1cf2107a0cb3eff6a5a018cb70caf4574d15edb6d14868de10e54ac5bea42b",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052396.279
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_005_de_006_du_doan.parquet",
    "byte": 222177,
    "sha256": "76b698cda62e4aedf4636714115336ecc75851b02ea81416b391c6dd3fe33791",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052396.198
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_006_de_009.json",
    "byte": 1700,
    "sha256": "c12191c79119617cef65e8d7abb8534f3350108a209a28d30cce7f901fbb9272",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052399.745
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_006_de_009_du_doan.parquet",
    "byte": 222916,
    "sha256": "e00b3827e62013362318c9bd725d13eebe9e37dc9049126092129f90bc5a1661",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052399.669
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_007_de_010.json",
    "byte": 1675,
    "sha256": "e8c72ef66a6151603b22b4b31ca839084554f74a4b43f029f4072beab41102ed",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052402.89
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_007_de_010_du_doan.parquet",
    "byte": 222362,
    "sha256": "6e826a8a0aab9f5b024ef7a6d85694cb3be8893d84f17cde53de5d5028170597",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052402.816
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_008_de_007.json",
    "byte": 1649,
    "sha256": "43c6220e1bf5720eb949420c594a9cb1ff06359f527dd03ebed3fedadb3184ff",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052406.139
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_008_de_007_du_doan.parquet",
    "byte": 222356,
    "sha256": "f30415fe39fd6369d411e2a1b8191771a79ec731a228221731c6343b3b8ad4ec",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052406.061
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_009_de_004.json",
    "byte": 1646,
    "sha256": "95e7511bc43534c88bb9c6d754ffcd8a3f91367299f445e580e1d050de3c8d65",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052409.409
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_009_de_004_du_doan.parquet",
    "byte": 222163,
    "sha256": "487ad62fd1be62c1a79863dc12fefb1f38e535b71bdc774cf11cd0b0eb1d1927",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052409.33
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_010_de_002.json",
    "byte": 1706,
    "sha256": "071a89bdfec570e281c0e2d4f1bf8e7266806fd8a2b130c099f6acaac5c6cf19",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052412.68
   },
   {
    "tep": "du_lieu/phong_thi/dien_tap/ket_qua/lan_010_de_002_du_doan.parquet",
    "byte": 222510,
    "sha256": "208c8bb29b3f24015b426d02f43eabae6061b2a2494db7491e95817d255e1433",
-   "ghi_chu": ""
+   "ghi_chu": "",
+   "mtime": 1795052412.601
   }
  ],
  "bo_qua": [
@@ -1822,6 +2105,10 @@
    "ly_do": "các trang demo không đọc tệp này"
   },
   {
+   "tep": "D:\\doan\\processed\\gateway_log_rate10_live.jsonl",
+   "ly_do": "phiên 'chạy từ ứng dụng' ghi trên máy nhóm: không đưa lên, để trên web nhãn này chỉ là phiên chạy trên máy chủ web"
+  },
+  {
    "tep": "D:\\doan\\processed\\gateway_log_rate10_live.jsonl.bak",
    "ly_do": "các trang demo không đọc tệp này"
   },
@@ -1832,6 +2119,10 @@
   {
    "tep": "D:\\doan\\processed\\gateway_summary_rate10_balanced.json.bak",
    "ly_do": "các trang demo không đọc tệp này"
+  },
+  {
+   "tep": "D:\\doan\\processed\\gateway_summary_rate10_live.json",
+   "ly_do": "phiên 'chạy từ ứng dụng' ghi trên máy nhóm: không đưa lên, để trên web nhãn này chỉ là phiên chạy trên máy chủ web"
   },
   {
    "tep": "D:\\doan\\processed\\gateway_summary_rate10_live.json.bak",
@@ -1941,6 +2232,81 @@
    "mo_ta": "chú thích cuối thanh trái: bỏ nhóm 01, ghi Chuyên đề tốt nghiệp"
   },
   {
+   "tep": "ui_common.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "chú thích cuối thanh trái: số đo khi chạy trên web là của máy chủ web"
+  },
+  {
+   "tep": "ui_common.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "chuông cảnh báo: p ghi 3 chữ số (0,595 thay vì 0,60) cho khớp ngưỡng dưới 0,6"
+  },
+  {
+   "tep": "trang/0_Tong_quan_SOC.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "giới thiệu trang: độ trễ đo trên máy nào"
+  },
+  {
+   "tep": "trang/1_Giam_sat_gateway.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "ghi chú dưới Tài nguyên: nói đúng phiên đo trên máy nào"
+  },
+  {
+   "tep": "trang/1_Giam_sat_gateway.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "thẻ cảnh báo: xác suất 1 chữ số thập phân (64.5% thay vì 64%) cho khớp bảng và trang Tổng quan"
+  },
+  {
+   "tep": "trang/1_Giam_sat_gateway.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bảng so sánh phiên: phiên chạy trên web đo trên máy khác"
+  },
+  {
+   "tep": "trang/0_Tong_quan_SOC.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "ô Phân loại: xác suất 1 chữ số thập phân"
+  },
+  {
+   "tep": "trang/1_Giam_sat_gateway.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bảng cảnh báo: xác suất 1 chữ số thập phân"
+  },
+  {
+   "tep": "trang/4_Gateway_truc_tiep.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "dòng báo tấn công: xác suất 1 chữ số thập phân"
+  },
+  {
+   "tep": "gw_live.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bản web: khóa một gateway mỗi lúc"
+  },
+  {
+   "tep": "gw_live.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bản web: không khởi động khi gateway khác đang chạy"
+  },
+  {
+   "tep": "gw_live.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bản web: ghi khóa khi gateway bắt đầu"
+  },
+  {
+   "tep": "trang/4_Gateway_truc_tiep.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "kiểm tra gateway khác trước khi xóa nhật ký cũ"
+  },
+  {
+   "tep": "trang/4_Gateway_truc_tiep.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "thư mục file tải lên riêng cho từng người xem"
+  },
+  {
+   "tep": "trang/0_Tong_quan_SOC.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "kiểm tra gateway khác trước khi xóa nhật ký cũ"
+  },
+  {
    "tep": "trang/7_Phong_thi_kin.py",
    "ket_qua": "đã vá",
    "mo_ta": "ghi chuyên đề thay cho đồ án"
@@ -1959,6 +2325,81 @@
    "tep": "trang/6_Ket_qua_cuoi.py",
    "ket_qua": "đã vá",
    "mo_ta": "đường dẫn mô hình cw_sqrt"
+  },
+  {
+   "tep": "trang/2_Ket_qua_mo_hinh.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "độ trễ trong bảng đo trên máy nhóm"
+  },
+  {
+   "tep": "trang/2_Ket_qua_mo_hinh.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "tên cột bảng từng lớp viết hoa, tiếng Việt"
+  },
+  {
+   "tep": "trang/2_Ket_qua_mo_hinh.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "cột phần trăm ở bảng cặp nhầm ghi 2 chữ số thập phân"
+  },
+  {
+   "tep": "trang/3_Phan_tich_va_dieu_tra.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "thẻ tài nguyên đo trên máy chủ web"
+  },
+  {
+   "tep": "trang/6_Ket_qua_cuoi.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "kiểm tra toàn vẹn chạy trên bản sao ở máy chủ web"
+  },
+  {
+   "tep": "trang/7_Phong_thi_kin.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "mã tính từ bản sao nhật ký"
+  },
+  {
+   "tep": "trang/7_Phong_thi_kin.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "chỉ chỗ thi thử trên web"
+  },
+  {
+   "tep": "trang/6_Ket_qua_cuoi.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bỏ câu cỡ test và ý kiến của thầy ở mục Giới hạn"
+  },
+  {
+   "tep": "trang/6_Ket_qua_cuoi.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "bảng Chỉ số tổng hợp hiện đủ 11 dòng, không phải cuộn trong bảng"
+  },
+  {
+   "tep": "du_lieu/phong_thi/ghi_chu_thi_that.json",
+   "ket_qua": "đã vá 9 câu",
+   "mo_ta": "ghi chú buổi thi 19/11: giữ nguyên sự việc, viết lại không nhắc kênh nhắn tin hay người nhận"
+  },
+  {
+   "tep": "du_lieu/phong_thi/thu_pha/ket_qua_thu_pha_20261119_092340.txt",
+   "ket_qua": "đã vá 11 chỗ",
+   "mo_ta": "kết quả thử phá: \"mã thầy giữ/mã thầy đã nhận\" ghi là \"mã lưu giữ độc lập/mã đối chiếu\""
+  },
+  {
+   "tep": "du_lieu/phong_thi/kiem_tra_phong_thi.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "câu giới hạn ở cuối kết quả kiểm tra (không đổi cách kiểm tra)"
+  },
+  {
+   "tep": "du_lieu/phong_thi/kiem_tra_phong_thi.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "câu giới hạn ở cuối kết quả kiểm tra, phần 2"
+  },
+  {
+   "tep": "du_lieu/phong_thi/kiem_tra_phong_thi.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "câu về lượt hủy trong kết quả kiểm tra"
+  },
+  {
+   "tep": "trang/7_Phong_thi_kin.py",
+   "ket_qua": "đã vá",
+   "mo_ta": "thay cả trang bằng bản web 25/11: không nhắc kênh nhắn tin, thầy hay người ngoài nhóm; thẻ Cách thi và giới hạn viết lại"
   }
  ]
 }

@@ -1,7 +1,8 @@
 """Phòng thi kín: mô hình HGB_B đã khóa đi thi trên kho 20 đề niêm phong lấy từ các tệp chưa từng dùng (19/11/2026).
 Trang chỉ ĐỌC nhật ký, kết quả và số NIST đã lưu do phong_thi.py và lay_so_nist.py ghi ra; không ghi gì vào kho thi.
 Nút kiểm tra gọi script kiểm tra độc lập kiem_tra_phong_thi.py (chỉ dùng thư viện chuẩn); phần thử sửa chỉ làm trên bản sao tạm.
-Ghi chú của nhóm (lần không tính, giờ gửi Zalo, mã đã gửi thầy) đọc từ ghi_chu_thi_that.json, nằm ngoài kho thi."""
+Ghi chú của nhóm (lần không tính, giờ báo trước, mã đã ghi) đọc từ ghi_chu_thi_that.json, nằm ngoài kho thi.
+Bản web (gom_demo_len_web.py, 25/11): không nhắc tên kênh nhắn tin hay người nhận; thẻ Cách thi và giới hạn viết lại."""
 import datetime
 import glob
 import hashlib
@@ -180,6 +181,8 @@ with tabs["Kết quả từng lần"]:
                                 format_func=lambda q: "Lần " + str(int(os.path.basename(q)[20:23])))
             with open(chon, encoding="utf-8", errors="replace") as f:
                 st.code(f.read(), language="text")
+            st.caption("Giấy chứng nhận hiển thị nguyên văn như lúc in sau mỗi lần thi; script kiểm tra đối chiếu từng dòng "
+                       "của giấy với nhật ký và tệp kết quả.")
     ui.section("Tổng hợp", f"Trung bình ± độ lệch chuẩn: {len(d10)} lần đúng quy trình và cả {n_lan} lần.")
     hang = []
     for nhan, c in CHI_SO:
@@ -256,11 +259,11 @@ with tabs["Trình tự và số NIST"]:
             continue
         ck = b["cam_ket"]
         d = {"Lần": lan, "Công bố mã cam kết": gio(ck["luc"]),
-             "Báo trước (Zalo)": ZALO.get(lan) or ("gửi muộn" if lan in KT else "trước phút NIST*"),
+             "Báo trước": ZALO.get(lan) or ("gửi muộn" if lan in KT else "trước phút NIST*"),
              "Phút NIST": "–", "Pulse": None, "Khớp số NIST": "–", "Phát sau cam kết": "–",
              "Đề": (b.get("boc_de") or {}).get("noi_dung", {}).get("de", "–"), "Tra lại": None}
         if "huy" in b:
-            d["Báo trước (Zalo)"] = "đã hủy, không tính"
+            d["Báo trước"] = "đã hủy, không tính"
         t = ((b.get("nhan_so") or {}).get("noi_dung") or {}).get("t", "")
         m = MAU_NIST.match(t.strip()) if t else None
         if m:
@@ -286,8 +289,7 @@ with tabs["Trình tự và số NIST"]:
     co_so = sum(1 for h in hang if h["Pulse"] is not None)
     dat = sum(1 for h in hang if h["Khớp số NIST"] == "có" and h["Phát sau cam kết"] == "có")
     ui.note(f"{dat}/{co_so} lần có chuỗi bốc đề đúng là số NIST đã lưu, và số đó phát sau lúc công bố mã cam kết. "
-            + (GC.get("ghi_chu_zalo") or "")
-            + (f" Người nhận tin báo trước: {GC['nguoi_nhan_tin_cam_ket']}." if GC.get("nguoi_nhan_tin_cam_ket") else ""),
+            + (GC.get("ghi_chu_zalo") or ""),
             "ok" if co_so and dat == co_so else "warn")
 
 # ------------------------------------------------------------------ kiểm tra độc lập
@@ -300,10 +302,11 @@ with tabs["Kiểm tra độc lập"]:
     def so_ma(khoa, gia_tri):
         return ("khớp" if MG[khoa] == gia_tri else "KHÁC") if MG.get(khoa) else "–"
 
-    ui.section("Các mã để người ngoài nhóm giữ",
-               "Tính từ nhật ký trên máy này. Cột cuối so với mã nhóm đã ghi lại trong ghi_chu_thi_that.json. "
-               + (f"Đã gửi cho người ngoài nhóm: {GC['ngay_gui_ma']}." if GC.get("ngay_gui_ma") else
-                  "Chưa gửi cho ai ngoài nhóm: khi chưa gửi, các mã này chưa có tác dụng chống sửa nhật ký."))
+    ui.section("Các mã đối chiếu",
+               "Tính từ bản sao nhật ký thi thật đã đưa lên máy chủ web. Cột cuối so với mã nhóm đã ghi lại sau buổi thi. "
+               + (f"Các mã đã được lưu giữ độc lập từ {GC['ngay_gui_ma']}." if GC.get("ngay_gui_ma") else
+                  "Các mã này chưa được lưu giữ độc lập, nên hiện chỉ dùng để kiểm tra các tệp có khớp nhau hay không; khi "
+                  "đã được lưu giữ độc lập từ trước, chúng phát hiện được cả trường hợp nhật ký bị viết lại toàn bộ."))
     st.dataframe(pd.DataFrame([
         {"Mã": "Bảng kê kho đề", "Giá trị": ma_bk, "So với mã đã ghi": so_ma("bang_ke", ma_bk)},
         {"Mã": "Niêm phong", "Giá trị": ma_np, "So với mã đã ghi": so_ma("niem_phong", ma_np)},
@@ -311,8 +314,8 @@ with tabs["Kiểm tra độc lập"]:
     ]), hide_index=True, width="stretch")
     ui.section("Chạy script kiểm tra độc lập",
                "kiem_tra_phong_thi.py là script riêng do nhóm viết, chỉ dùng thư viện chuẩn của Python, không gọi mã thi. "
-               "Hai ô dưới là mã đối chiếu. Để mặc định thì dùng mã nhóm tự ghi, nên chỉ kiểm được các tệp có khớp nhau "
-               "không; muốn kiểm thật thì dán mã mà người ngoài nhóm đã nhận từ trước.")
+               "Hai ô dưới là mã đối chiếu: để mặc định thì dùng mã nhóm tự ghi, nên chỉ kiểm được các tệp có khớp nhau "
+               "hay không; khi kiểm tra thật, dán mã đã được lưu giữ độc lập từ trước.")
     a, b = st.columns(2)
     with a:
         np_nhap = st.text_input("Mã niêm phong đối chiếu", value=MG.get("niem_phong") or ma_np, key="pt_np")
@@ -388,33 +391,45 @@ with tabs["Thử sửa nhật ký"]:
                 + ("không đổi." if giong else "ĐÃ ĐỔI, dừng lại và kiểm tra ngay."), "ok" if giong else "alert")
         with st.expander("Toàn bộ kết quả của script trên bản sao"):
             st.code(r["out"], language="text")
-    ui.note("Nếu ai viết lại cả nhật ký lẫn giấy chứng nhận cho khớp nhau thì chỉ mã dòng cuối do người ngoài nhóm giữ mới phát "
-            "hiện được. Tình huống này đã thử ở bước thử phá (thẻ Cách thi và giới hạn).")
+    ui.note("Phép thử này chỉ sửa một dòng nên móc xích bị đứt và script phát hiện ngay. Nếu toàn bộ nhật ký và giấy chứng "
+            "nhận bị viết lại cho khớp nhau, chỉ đối chiếu với mã dòng cuối đã được lưu giữ độc lập từ trước mới phát hiện "
+            "được; tình huống này đã được thử ở bước thử phá (thẻ Cách thi và giới hạn).")
 
 # ------------------------------------------------------------------ cách thi và giới hạn
 with tabs["Cách thi và giới hạn"]:
-    ui.section("Một lần thi gồm năm bước")
+    ui.section("Quy trình một lần thi", "Năm bước, lặp lại cho từng lần thi; mọi bước đều được ghi vào nhật ký móc xích.")
     st.markdown(
-        "1. Module sinh số bí mật r và công bố mã cam kết c = SHA-256(r).\n"
-        "2. Nhóm báo trước qua Zalo: số lần thi, mã cam kết và phút NIST sẽ dùng, khoảng 3–5 phút sau.\n"
-        "3. Đúng phút đó, NIST Randomness Beacon phát một số ngẫu nhiên 512 bit; số này là chuỗi bốc đề.\n"
-        "4. Hạt giống = SHA-256(mã bảng kê, số lần thi, mã niêm phong, r, chuỗi NIST). Đề được bốc là đề thứ (hạt giống mod n) "
-        "trong n đề chưa dùng, xếp theo tên; đề đã bốc không dùng lại.\n"
-        "5. Module chấm, lưu dự đoán, ghi nhật ký móc xích và in giấy chứng nhận.")
+        "1. **Cam kết.** Module sinh số bí mật r và công bố mã cam kết c = SHA-256(r) trước khi có chuỗi bốc đề.\n"
+        "2. **Báo trước.** Số thứ tự lần thi, mã cam kết và phút NIST sẽ dùng được gửi đi bằng tin nhắn có ghi giờ, trước "
+        "phút NIST khoảng 3–5 phút.\n"
+        "3. **Số ngẫu nhiên công khai.** Đúng phút đã báo, NIST Randomness Beacon phát một số ngẫu nhiên 512 bit; số này là "
+        "chuỗi bốc đề.\n"
+        "4. **Bốc đề.** Hạt giống = SHA-256(mã bảng kê, số lần thi, mã niêm phong, r, chuỗi NIST). Đề được bốc là đề thứ "
+        "(hạt giống mod n) trong n đề chưa dùng, xếp theo tên; đề đã bốc không dùng lại.\n"
+        "5. **Chấm và ghi nhận.** Module chấm, lưu dự đoán, ghi nhật ký móc xích và in giấy chứng nhận.")
+    ui.section("Cơ chế bảo đảm")
+    st.markdown(
+        "- Mã cam kết được công bố trước khi có số NIST, nên module không đổi được số bí mật r sau khi biết chuỗi bốc đề.\n"
+        "- Chuỗi bốc đề do NIST phát công khai vào phút đã báo trước, nên không bên nào chọn được chuỗi này.\n"
+        "- Mỗi dòng nhật ký chứa mã băm của dòng trước; sửa riêng một dòng sẽ làm đứt móc xích và bị script kiểm tra phát "
+        "hiện (thẻ Thử sửa nhật ký).")
     if GC.get("sai_lech"):
         ui.section("Sai lệch so với kế hoạch")
         st.markdown("\n".join("- " + str(x) for x in GC["sai_lech"]))
     ui.section("Giới hạn")
     st.markdown(
-        "- Các lần thi không phải các tập test độc lập: mọi đề trộn từ cùng 31 tệp nguồn.\n"
-        "- DoS chỉ có 4 tệp mới, một tệp chiếm 39% số dòng, nên recall DoS chưa đủ để kết luận cho tệp DoS nói chung.\n"
-        "- Benign lấy từ cùng tệp với test cuối, nên báo động giả không đo trên tệp mới.\n"
-        "- Không có mã do người ngoài nhóm giữ thì nhóm vẫn viết lại được toàn bộ nhật ký cho nhất quán; các mã ở thẻ Kiểm tra "
-        "độc lập là để chặn việc này.\n"
-        "- Mã niêm phong và mã bảng kê chưa có người ngoài nhóm giữ trước lần thi đầu, nên về nguyên tắc vẫn có thể thử nhiều "
-        "bản niêm phong để chọn đề (đã thử trên dữ liệu giả: cùng mã cam kết, cùng số NIST, 4 bản niêm phong cho 4 dãy đề khác "
-        "nhau và đều được script kiểm tra báo khớp). Lợi tối đa ước khoảng +0,002 Macro-F1 vì 20 đề gần như giống nhau.\n"
-        "- Lệnh thi chạy bằng dòng lệnh trên máy nhóm; trang này chỉ đọc kết quả, không có nút thi.")
+        "- Các lần thi không phải các tập test độc lập: 20 đề đều trộn từ cùng 31 tệp nguồn.\n"
+        "- DoS chỉ có 4 tệp mới, trong đó một tệp chiếm 39% số dòng, nên recall DoS chưa đủ để kết luận cho lưu lượng DoS "
+        "nói chung.\n"
+        "- Benign lấy từ cùng tệp với test cuối, nên tỉ lệ báo động giả chưa được đo trên tệp mới.\n"
+        "- Mã bảng kê và mã niêm phong chưa được lưu giữ độc lập trước lần thi đầu, nên về nguyên tắc vẫn có thể thử nhiều "
+        "bản niêm phong để chọn dãy đề. Phép thử trên dữ liệu giả (cùng mã cam kết, cùng số NIST, 4 bản niêm phong cho 4 "
+        "dãy đề khác nhau, đều được script báo khớp) cho thấy việc này làm được; lợi tối đa ước khoảng +0,002 Macro-F1 vì "
+        "20 đề gần như giống nhau.\n"
+        "- Mã dòng cuối nhật ký chưa được lưu giữ độc lập, nên về nguyên tắc toàn bộ nhật ký vẫn có thể bị viết lại cho "
+        "nhất quán mà script không phát hiện; các mã ở thẻ Kiểm tra độc lập chặn được việc này khi đã được lưu giữ độc lập.\n"
+        "- Các lần thi thật chạy bằng dòng lệnh trên máy của nhóm; trang này chỉ hiển thị và kiểm tra kết quả. Thi thử "
+        "trên web ở trang Phòng thi: tự thi (kho đề diễn tập, không tính vào kết quả thi thật).")
     tp = sorted(glob.glob(os.path.join(PT, "thu_pha", "ket_qua_thu_pha_*.txt")))
     if tp:
         with st.expander(f"Kết quả thử phá trên bản sao kho diễn tập ({os.path.basename(tp[-1])})"):

@@ -235,7 +235,7 @@ def main():
                 sai(f"lần {lan}: hủy SAU khi người chấm đã gõ chuỗi (không được phép)")
             elif "cam_ket" in st and hashlib.sha256(nd["r"].encode("utf-8")).hexdigest() == st["cam_ket"]["noi_dung"]["c"]:
                 luu_y(f"lần {lan}: bị hủy trước khi người chấm gõ chuỗi (số bí mật đã công bố, khớp cam kết). Chỉ hợp lệ nếu "
-                      "hủy TRƯỚC phút NIST đã báo; nhật ký không ghi phút đó nên phải đối chiếu với tin nhắn người nhận giữ")
+                      "hủy TRƯỚC phút NIST đã báo; nhật ký không ghi phút đó nên phải đối chiếu với tin báo trước")
             else:
                 sai(f"lần {lan}: hủy nhưng số bí mật không khớp cam kết")
         elif loai == "boc_de":
@@ -386,8 +386,9 @@ def tim_mo_hinh(chi_dinh, goc, K):
 def ket_thuc():
     print(f"\nKẾT LUẬN: {KQ['dat']} ĐẠT | {KQ['sai']} SAI | {KQ['luu_y']} LƯU Ý")
     print("KHỚP TOÀN BỘ" if KQ["sai"] == 0 else "CÓ SAI LỆCH: không công nhận kết quả của kho này cho tới khi giải thích được")
-    print("Giới hạn: giờ công bố cam kết và phút NIST phải đối chiếu với tin nhắn người nhận giữ và beacon.nist.gov "
-          "(kiem_tra_nist.py). Không có mã do người ngoài nhóm giữ từ trước thì không phát hiện được nhật ký bị viết lại trọn vẹn.")
+    print("Giới hạn: giờ công bố cam kết và phút NIST cần đối chiếu với tin báo trước và beacon.nist.gov "
+          "(kiem_tra_nist.py). Nếu không có mã dòng cuối được lưu giữ độc lập từ trước thì không phát hiện được trường hợp "
+          "nhật ký bị viết lại toàn bộ.")
     sys.exit(0 if KQ["sai"] == 0 else 2)
 
 

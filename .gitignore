@@ -3,3 +3,6 @@ __pycache__/
 .streamlit/secrets.toml
 phong_thi_web/trang_thai/
 du_lieu/processed/gateway_live_stdout.txt
+du_lieu/processed/gateway_log_*_live.jsonl
+du_lieu/processed/gateway_summary_*_live.json
+du_lieu/processed/.gateway_web_dang_chay.json
