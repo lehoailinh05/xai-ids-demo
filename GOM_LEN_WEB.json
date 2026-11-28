@@ -1,14 +1,14 @@
 {
- "luc": "2026-11-25T22:40:31",
+ "luc": "2026-11-28T09:17:27",
  "may": "DESKTOP-BGFJA8E",
- "tong_byte": 123378123,
+ "tong_byte": 123380889,
  "da_chep": [
   {
    "tep": "app_dashboard.py",
-   "byte": 1419,
-   "sha256": "a9c20f6a009c9e2d47314b65030fc5203a402971ebed65d3503f01b5c7b8a0d6",
+   "byte": 1507,
+   "sha256": "72d08be6626a2cbc946b08efc0b641ad257d5c5ded49cf4776f6d3e29f398aaf",
    "ghi_chu": "",
-   "mtime": 1795420826.476
+   "mtime": 1795832215.341
   },
   {
    "tep": "app_web.py",
@@ -47,10 +47,10 @@
   },
   {
    "tep": "gom_demo_len_web.py",
-   "byte": 93664,
-   "sha256": "eb8ae51bf60f8faaf0a67eba7371606df5a11e0306d25a3555160a06b7169d6e",
+   "byte": 95127,
+   "sha256": "af4f469f74dad77f08e759a9cfd94fb3966db6ed847ee55072274f6bc6317deb",
    "ghi_chu": "",
-   "mtime": 1795621196.212
+   "mtime": 1795832215.262
   },
   {
    "tep": "gw_live.py",
@@ -61,10 +61,10 @@
   },
   {
    "tep": "HUONG_DAN_PHONG_THI_WEB.md",
-   "byte": 15279,
-   "sha256": "293012c8f7cfaeca5cacc40432ce17e1c5f879c02cacec04171103d3a16a8713",
+   "byte": 15699,
+   "sha256": "ae72b10c7c689f9c7f07b0964023877188d285f88ae4d7a09a386cad1ec9cf95",
    "ghi_chu": "",
-   "mtime": 1795593526.183
+   "mtime": 1795832215.27
   },
   {
    "tep": "kiem_tra_cong_tinh_shap.py",
@@ -579,17 +579,17 @@
   },
   {
    "tep": "trang/7_Phong_thi_kin.py",
-   "byte": 27672,
-   "sha256": "3be5deaa9c2fdc9298a0d29d29d9f35f7a4819e00bf487159e02a75f886babc0",
+   "byte": 27886,
+   "sha256": "2adf7532cf80be079d50668c12d728ba81ad9dddfe4910e56ec6eb6c49e166d8",
    "ghi_chu": "",
-   "mtime": 1795420765.26
+   "mtime": 1795832215.35
   },
   {
    "tep": "trang/8_Phong_thi.py",
-   "byte": 31691,
-   "sha256": "4d1e4d7a7d41fc110a95c1484f32a7d438d3f09c25b74803caff2a8d88040b6f",
+   "byte": 31915,
+   "sha256": "5bd2ef7256a2343915871dd7358bd463e73bed3ba9f33b62d922c0c329104247",
    "ghi_chu": "",
-   "mtime": 1795621196.207
+   "mtime": 1795832215.257
   },
   {
    "tep": "du_lieu/processed/app_analysis_log.jsonl",
@@ -1285,10 +1285,10 @@
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/nhat_ky_doc_kho.txt",
-   "byte": 3413,
-   "sha256": "b16db58672ecabb85b4d8c55891e5a04fc95feb35adebe066a0252b5728efdf7",
+   "byte": 3770,
+   "sha256": "2c2ec4f90d15ce8404c6297b2409c6d7455068be59d2a6e2101eb1c8fecc8788",
    "ghi_chu": "",
-   "mtime": 1795620571.403
+   "mtime": 1795621230.132
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/phan_tich_cac_de_da_thi_20261123_154933.json",
@@ -2212,6 +2212,16 @@
    "mo_ta": "trỏ XAIIDS_* vào du_lieu/"
   },
   {
+   "tep": "app_dashboard.py",
+   "ket_qua": "đã vá từ trước",
+   "mo_ta": "menu: trang 7 tên mới Buồng kiểm chứng độc lập"
+  },
+  {
+   "tep": "app_dashboard.py",
+   "ket_qua": "đã vá từ trước",
+   "mo_ta": "menu: trang 8 tên mới Hộp đen công khai"
+  },
+  {
    "tep": "gateway_cli.py",
    "ket_qua": "đã vá 6 đường dẫn",
    "mo_ta": "đường dẫn kiểu Windows (D + r\"\\...\") đổi thành os.path.join để chạy được trên Linux"
@@ -2444,7 +2454,7 @@
   {
    "tep": "trang/7_Phong_thi_kin.py",
    "ket_qua": "đã vá",
-   "mo_ta": "thay cả trang bằng bản web 25/11: không nhắc kênh nhắn tin, thầy hay người ngoài nhóm; thẻ Cách thi và giới hạn viết lại; giấy chứng nhận hiển thị viết gọn câu hướng dẫn gửi mã, tệp gốc không đổi"
+   "mo_ta": "thay cả trang bằng bản web 25/11: không nhắc kênh nhắn tin, thầy hay người ngoài nhóm; thẻ Cách thi và giới hạn viết lại; giấy chứng nhận hiển thị viết gọn câu hướng dẫn gửi mã, tệp gốc không đổi; tên trang mới: Buồng kiểm chứng độc lập"
   }
  ]
 }

@@ -1,7 +1,7 @@
-"""Phòng thi: tự thi. Module phòng thi kín (thư mục phong_thi_kin) chạy ngay trong demo: ai mở trang cũng nộp được
+"""Hộp đen công khai (trước gọi là Phòng thi: tự thi). Module phong_thi_kin chạy ngay trong demo: ai mở trang cũng nộp được
 dữ liệu có nhãn để ra một bài thi cho mô hình đã niêm phong, hoặc tự bốc một đề trong kho bằng chuỗi của mình.
 Mọi bước ghi vào sổ công khai móc xích; ai cũng kiểm tra lại được (script kiểm tra viết riêng, không gọi mã module).
-Kho thật của đợt thi 19/11 KHÔNG nằm ở đây (xem trang Phòng thi kín)."""
+Kho thật của đợt thi 19/11 KHÔNG nằm ở đây (xem trang Buồng kiểm chứng độc lập)."""
 import datetime
 import hmac
 import json
@@ -159,20 +159,21 @@ def hien_giay(P, g, khoa):
 try:
     P = lay_phong()
 except LoiPhong as e:
-    ui.header("Phòng thi: tự thi", "Module phòng thi kín gắn trong demo")
-    ui.note(f"Chưa mở được phòng thi: {e.thong_bao}", "alert")
+    ui.header("Hộp đen công khai", "Module phong_thi_kin gắn trong demo")
+    ui.note(f"Chưa mở được module phong_thi_kin: {e.thong_bao}", "alert")
     st.caption("Cách dựng phòng: chạy quan_tri_phong_thi.py khoi-tao, tao-kho, niem-phong (xem HUONG_DAN_PHONG_THI_WEB.md).")
     st.stop()
 
 TT = P.thong_tin()
 mh0 = TT["mo_hinh"][0]
 kho = TT["kho"]
-ui.header("Phòng thi: tự thi",
-          ("Người có mã vào (nhóm cấp kèm đường link) thi được cho mô hình đã niêm phong: nộp dữ liệu có nhãn, hoặc tự "
-           "bốc một đề bằng chuỗi của mình. Mọi bước ghi vào sổ công khai móc xích; ai cũng xem và kiểm tra được sổ."
+ui.header("Hộp đen công khai",
+          ("Mô hình đã niêm phong được đặt như một hộp đen: người có mã vào (nhóm cấp kèm đường link) nộp dữ liệu có "
+           "nhãn, hoặc tự bốc một đề bằng chuỗi của mình, rồi nhận kết quả chấm. Mọi bước ghi vào sổ công khai móc xích; "
+           "ai cũng xem và kiểm tra được sổ."
            if TT["can_ma_vao"] else
-           "Ai cũng thi được cho mô hình đã niêm phong: nộp dữ liệu có nhãn, hoặc tự bốc một đề bằng chuỗi của mình. "
-           "Mọi bước ghi vào sổ công khai móc xích."),
+           "Mô hình đã niêm phong được đặt như một hộp đen: ai cũng nộp được dữ liệu có nhãn, hoặc tự bốc một đề bằng "
+           "chuỗi của mình, rồi nhận kết quả chấm. Mọi bước ghi vào sổ công khai móc xích."),
           facts=[("Mô hình", f"{mh0['ten']} {mh0['sha256'][:8]}…"), ("Niêm phong", TT["ma_niem_phong"][:12] + "…"),
                  ("Sổ", f"{TT['so']['so_dong']} dòng"),
                  ("Kho", f"còn {kho['con_lai']}/{kho['so_de']} đề" if kho else "không có")])
@@ -237,7 +238,7 @@ with tabs["Thi bằng dữ liệu của bạn"]:
 # ------------------------------------------------------------------ 2. bốc đề
 with tabs["Bốc đề trong kho"]:
     if not kho:
-        ui.note("Phòng này không có kho đề.", "info")
+        ui.note("Chưa có kho đề.", "info")
     else:
         ui.section("Tự bốc một đề: không ai chọn trước được đề",
                    "Bước 1: module công bố mã cam kết c của một số bí mật r. Bước 2: bạn gõ một chuỗi bất kỳ. Bước 3: "
@@ -407,13 +408,13 @@ with tabs["Kiểm tra sổ"]:
 # ------------------------------------------------------------------ 5. kết nối
 with tabs["Kết nối"]:
     ui.section("Module độc lập, có chỗ kết nối",
-               "Phòng thi là thư mục phong_thi_kin, không phụ thuộc trang demo. Có ba chỗ cắm vào:")
+               "Hộp đen công khai chạy bằng module trong thư mục phong_thi_kin, không phụ thuộc trang demo. Module có ba chỗ cắm vào:")
     st.markdown(
         "1. **Mô hình**: mỗi kiểu mô hình là một lớp chuyển đổi trong `phong_thi_kin/mo_hinh.py` "
         "(có hàm `du_doan(X)` trả về nhãn). Hiện có kiểu scikit-learn lưu bằng joblib. Chỉ nhóm đăng ký mô hình, bằng "
         "`quan_tri_phong_thi.py` trên máy nhóm: trang web không nhận tệp mô hình lạ, vì nạp tệp joblib lạ có thể chạy mã độc.\n"
         f"2. **Dữ liệu**: tệp nào có đủ {len(TT['dac_trung'])} cột đặc trưng và cột `{TT['cot_nhan']}` là thành một bài thi.\n"
-        "3. **API HTTP** `/exam/...` cho hệ thống khác gọi vào cùng phòng thi này. API chỉ có khi demo chạy bằng "
+        "3. **API HTTP** `/exam/...` cho hệ thống khác gọi vào cùng module này. API chỉ có khi demo chạy bằng "
         "`python app_web.py` (Streamlit 1.57 trở lên):")
     st.code("GET  /exam/thong-tin                    thông tin phòng, mô hình, kho, sổ\n"
             "POST /exam/nop-de?ten_tep=a.csv         thân yêu cầu = tệp CSV -> giấy chứng nhận\n"
@@ -433,14 +434,14 @@ with tabs["Kết nối"]:
             st.download_button(f"Tải model_{m['ten']}.joblib ({vn(len(b) / 2**20, 1)} MB, SHA-256 {m['sha256'][:12]}…)", b,
                                f"model_{m['ten']}.joblib", "application/octet-stream", key=f"pt8_tmh_{m['ten']}")
     st.caption("Tải mô hình về rồi chạy python kiem_tra_phong_thi_web.py <thư mục> --cham-lai --mo-hinh model_HGB_B.joblib "
-               "để tự dự đoán lại từng đề đã bốc và so với tệp dự đoán của phòng thi.")
+               "để tự dự đoán lại từng đề đã bốc và so với tệp dự đoán mà trang đã lưu.")
 
 # ------------------------------------------------------------------ 6. cách hoạt động
 with tabs["Cách hoạt động"]:
     ui.section("Niêm phong")
     st.markdown(f"Mã niêm phong là SHA-256 của tệp niem_phong.json: `{TT['ma_niem_phong']}`. Tệp này ghi mã của mô "
                 "hình, cấu hình, bảng kê kho đề, mã nguồn lõi của module và phiên bản thư viện. Đổi một byte bất kỳ thì "
-                "phòng tự khóa thi. Dòng đầu của sổ ghi mã niêm phong, nên sổ nào cũng gắn với đúng một niêm phong.")
+                "module tự khóa, không cho thi. Dòng đầu của sổ ghi mã niêm phong, nên sổ nào cũng gắn với đúng một niêm phong.")
     ui.section("Sổ công khai móc xích")
     st.markdown("Mỗi dòng sổ có trường `truoc` là SHA-256 của các byte dòng trước. Sửa, chèn hay xóa một dòng ở giữa là "
                 "đứt móc xích. Giấy chứng nhận ghi mã đầu sổ lúc cấp; người giữ mã này phát hiện được nếu sổ bị cắt bớt phần cuối."
@@ -458,11 +459,11 @@ with tabs["Cách hoạt động"]:
         "máy chủ biết số bí mật r, nên nếu tự đóng vai người bốc thì có thể chọn chuỗi cho ra đề mong muốn. Vì vậy một "
         "lượt bốc chỉ có giá trị chứng minh với chính người tự gõ chuỗi; ai muốn kiểm chứng thì tự bốc một lượt.\n"
         "- Kho đề trên web là **kho đề diễn tập** lấy từ test cuối đã chấm ngày 10/11, không tính điểm, nên điểm ở đây không phải kết quả "
-        "mới. Kết quả thi thật trên tệp mới là đợt ngày 19/11 (trang Phòng thi kín); 8 đề còn lại của kho thật không đưa "
+        "mới. Kết quả thi thật trên tệp mới là đợt ngày 19/11 (trang Buồng kiểm chứng độc lập); 8 đề còn lại của kho thật không đưa "
         "lên web.\n"
         "- Bài thi bằng dữ liệu nộp lên chỉ phản ánh kết quả của mô hình trên **đúng dữ liệu đó**. Nếu dữ liệu trùng với "
-        "tập huấn luyện thì điểm sẽ cao hơn thực tế; phòng thi báo tỉ lệ dòng trùng tập huấn luyện khi có tệp đối chiếu.\n"
-        "- Mô hình cố định: nộp lại cùng một tệp sẽ cho đúng kết quả cũ. Phòng thi chỉ đánh giá mô hình, không khắc phục "
+        "tập huấn luyện thì điểm sẽ cao hơn thực tế; trang báo tỉ lệ dòng trùng tập huấn luyện khi có tệp đối chiếu.\n"
+        "- Mô hình cố định: nộp lại cùng một tệp sẽ cho đúng kết quả cũ. Trang chỉ đánh giá mô hình, không khắc phục "
         "hiện tượng quá khớp (overfitting) nếu có.\n"
         "- Trên gói web miễn phí, máy chủ có thể khởi động lại; sổ khôi phục từ bản sao GitHub (nếu đã cấu hình), "
         "còn tệp dữ liệu nộp không công khai thì không giữ được qua lần khởi động lại.")

@@ -1,7 +1,10 @@
-# Phòng thi trong demo: cài, chạy trên máy, đưa lên web
+# Hộp đen công khai và Buồng kiểm chứng độc lập trong demo: cài, chạy trên máy, đưa lên web
 
-Phòng thi kín là một **module riêng** (thư mục `phong_thi_kin`) chạy **ngay trong demo**, ở trang
-**Phòng thi: tự thi** (nhóm Kiểm chứng). Khi demo lên web, ai có link cũng tự làm được:
+Từ 28/11, theo ý thầy, hai trang đổi tên: **Phòng thi kín** thành **Buồng kiểm chứng độc lập** (đợt thi thật 19/11),
+**Phòng thi: tự thi** thành **Hộp đen công khai**. Tên thư mục, tên tệp và lõi niêm phong giữ nguyên.
+
+Module `phong_thi_kin` là một **module riêng** chạy **ngay trong demo**, ở trang
+**Hộp đen công khai** (nhóm Kiểm chứng). Khi demo lên web, ai có link cũng tự làm được:
 
 - nộp một tệp có nhãn để ra một bài thi cho mô hình HGB_B đã niêm phong;
 - tự bốc một đề trong kho: module công bố mã cam kết trước, người bốc gõ chuỗi sau;
@@ -38,7 +41,7 @@ Mọi lệnh dưới đây gõ trong **terminal của VS Code đang có chữ `(
        cd D:\doan\demo_giao_dien
        streamlit run app_dashboard.py
 
-   Ở menu trái, ngay dưới **Phòng thi kín**, mở **Phòng thi: tự thi**, rồi thử:
+   Ở menu trái, ngay dưới **Buồng kiểm chứng độc lập**, mở **Hộp đen công khai**, rồi thử:
    - **Thi bằng dữ liệu của bạn:** bấm "Tải tệp mẫu", chọn đúng tệp đó, rồi bấm **Nộp và chấm**.
    - **Bốc đề trong kho:** bấm **Bước 1**, chụp mã cam kết, gõ một chuỗi bất kỳ, rồi bấm **Gửi chuỗi và bốc đề**.
    - **Kiểm tra sổ:** bấm **Chạy kiểm tra**. Kết quả đúng là 0 SAI.
@@ -99,10 +102,10 @@ Màn hình phải có "Gom vào kho Git trống D:\doan\demo_web" và **XONG**. 
 - thẻ "Máy chạy demo" ghi `Streamlit Cloud`; các câu nói số đo lấy ở đâu (thanh trái, trang Tổng quan SOC, trang Giám sát
   Gateway) nói rõ: phiên ghi sẵn đo trên máy cá nhân, phiên chạy trên web đo trên máy chủ web dùng chung;
 - các câu "trên máy này" (người xem web hiểu là máy của họ) ghi rõ ở đâu: độ trễ trong bảng Hiệu năng mô hình đo trên máy
-  nhóm; thẻ tài nguyên ở Điều tra cảnh báo đo trên máy chủ web; Kết quả cuối và Phòng thi kín tính mã băm trên bản sao đã
-  đưa lên; trang Phòng thi kín chỉ sang trang Phòng thi: tự thi cho người muốn thi thử;
+  nhóm; thẻ tài nguyên ở Điều tra cảnh báo đo trên máy chủ web; Kết quả cuối và Buồng kiểm chứng độc lập tính mã băm trên bản sao đã
+  đưa lên; trang Buồng kiểm chứng độc lập chỉ sang trang Hộp đen công khai cho người muốn thi thử;
 - không nhắc thầy, tên kênh nhắn tin (Zalo) hay "người ngoài nhóm": bỏ câu "Cỡ test… chưa có ý kiến khác của thầy" ở Kết
-  quả cuối; trang Phòng thi kín thay bằng bản web (thẻ Cách thi và giới hạn viết lại: quy trình, cơ chế bảo đảm, sai lệch,
+  quả cuối; trang Buồng kiểm chứng độc lập thay bằng bản web (thẻ Cách thi và giới hạn viết lại: quy trình, cơ chế bảo đảm, sai lệch,
   giới hạn; "mã lưu giữ độc lập" thay cho "mã người ngoài nhóm giữ"); ghi chú buổi thi 19/11, kết quả thử phá và câu giới
   hạn của script kiểm tra viết lại theo cùng cách. Sự việc giữ nguyên. Giấy chứng nhận và tệp khóa có mã băm nên giữ nguyên
   chữ gốc;
@@ -120,8 +123,8 @@ Màn hình phải có "Gom vào kho Git trống D:\doan\demo_web" và **XONG**. 
     streamlit run app_dashboard.py
 
 - Điều tra cảnh báo: tải file lên, phân loại, giải thích chạy như bản gốc.
-- Phòng thi kín → Kiểm tra độc lập → **81 ĐẠT, 0 SAI, 8 LƯU Ý** (8 LƯU Ý là 8 đề còn niêm phong cố ý không đưa lên).
-- Phòng thi: tự thi: mục Niêm phong là `9030eebf1f7f…`, không có dòng đỏ "KHÓA THI".
+- Buồng kiểm chứng độc lập → Kiểm tra độc lập → **81 ĐẠT, 0 SAI, 8 LƯU Ý** (8 LƯU Ý là 8 đề còn niêm phong cố ý không đưa lên).
+- Hộp đen công khai: mục Niêm phong là `9030eebf1f7f…`, không có dòng đỏ "KHÓA THI".
 
 Nhấn Ctrl+C để tắt.
 
@@ -169,7 +172,7 @@ Bấm **Generate token**, chép token (bắt đầu bằng `github_pat_`) vào c
         PHONG_THI_GITHUB_TOKEN = "github_pat_... ở bước B8"
 
 Bấm **Deploy**, chờ 5 đến 10 phút. Đóng Notepad, **không lưu**. Khi app chạy:
-- đầu trang **Phòng thi: tự thi**: Niêm phong `9030eebf1f7f…`, Sổ 1 dòng, không có dòng đỏ;
+- đầu trang **Hộp đen công khai**: Niêm phong `9030eebf1f7f…`, Sổ 1 dòng, không có dòng đỏ;
 - kho `xai-ids-so-phong-thi` trên github.com có thư mục `so/9030eebf1f7f/` gồm `nhat_ky.jsonl`, `niem_phong.json`,
   `phong.json`, `bang_ke.json`, `README.md`.
 
@@ -184,7 +187,7 @@ kho diễn tập (mỗi địa chỉ được 10 lượt bốc một giờ). Xem
 
         PHONG_THI_MA_VAO = "mã của nhóm"
 
-- **Manage app** → **⋮** → **Reboot app**. Trang **Phòng thi: tự thi** hiện ô "Mã vào (nhóm cấp kèm đường link)".
+- **Manage app** → **⋮** → **Reboot app**. Trang **Hộp đen công khai** hiện ô "Mã vào (nhóm cấp kèm đường link)".
   Mã vào không nằm trong niêm phong, nên đặt, đổi hay bỏ mã không đổi mã niêm phong.
 
 Kho demo là Private nên app mặc định chỉ chủ tài khoản xem được (mỗi tài khoản được 1 app riêng tư). Trong app, bấm
@@ -193,7 +196,7 @@ Kho demo là Private nên app mặc định chỉ chủ tài khoản xem đượ
 ### B11. Thử bằng điện thoại (tắt Wi-Fi, dùng 4G)
 
 1. Mở link → **Điều tra cảnh báo** chạy được.
-2. **Phòng thi: tự thi** → nộp tệp mẫu → bốc một đề.
+2. **Hộp đen công khai** → nộp tệp mẫu → bốc một đề.
 3. Mở `github.com/<tài khoản>/xai-ids-so-phong-thi/tree/main/so/9030eebf1f7f`: `nhat_ky.jsonl` có dòng mới.
 4. Thẻ **Kiểm tra sổ** → **Chạy kiểm tra** → 0 SAI.
 
@@ -205,7 +208,7 @@ Kho demo là Private nên app mặc định chỉ chủ tài khoản xem đượ
 
 - App ngủ sau một thời gian không ai vào. Người vào đầu tiên chờ khoảng 1 phút; sổ tự lấy lại từ GitHub.
 - Tệp người khác nộp mà không chọn "cho mọi người tải" sẽ mất khi app khởi động lại. Kết quả và mã băm vẫn còn trong sổ.
-- Trang Phòng thi kín trên web báo khoảng 8 LƯU Ý "không có tệp đề", vì 8 đề còn niêm phong cố ý không đưa lên. Không có SAI là đúng.
+- Trang Buồng kiểm chứng độc lập trên web báo khoảng 8 LƯU Ý "không có tệp đề", vì 8 đề còn niêm phong cố ý không đưa lên. Không có SAI là đúng.
 - Máy chủ web dùng chung cho mọi người xem:
   - trang Điều tra cảnh báo: quyết định và ghi chú của mỗi người chỉ lưu trong phiên của người đó (người khác không thấy,
     tải lại trang thì mất; bấm Tải nhật ký để giữ). Các quyết định nhóm lưu khi thử trên máy hiện là "nhật ký có sẵn";
@@ -222,4 +225,4 @@ Kho demo là Private nên app mặc định chỉ chủ tài khoản xem đượ
   thì chọn được đề. Vì vậy chỉ lượt do người ngoài nhóm tự bấm mới có giá trị chứng minh.
 - Kho trên web là kho đề diễn tập từ test cuối, không tính điểm, nên không phải kết quả mới. Kết quả thi thật là đợt 19/11.
 - Bài thi bằng dữ liệu nộp chỉ nói mô hình làm thế nào trên đúng dữ liệu đó. Nếu dữ liệu trùng train thì điểm cao giả;
-  phòng thi báo tỉ lệ dòng trùng train.
+  trang báo tỉ lệ dòng trùng train.

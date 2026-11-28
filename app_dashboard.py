@@ -49,8 +49,8 @@ pages = {
     ],
     "Kiểm chứng": [
         st.Page("trang/6_Ket_qua_cuoi.py", title="Kết quả cuối", icon=":material/fact_check:"),
-        st.Page("trang/7_Phong_thi_kin.py", title="Phòng thi kín", icon=":material/verified_user:"),
-        st.Page("trang/8_Phong_thi.py", title="Phòng thi: tự thi", icon=":material/quiz:"),
+        st.Page("trang/7_Phong_thi_kin.py", title="Buồng kiểm chứng độc lập", icon=":material/verified_user:", url_path="Buong_kiem_chung_doc_lap"),
+        st.Page("trang/8_Phong_thi.py", title="Hộp đen công khai", icon=":material/quiz:", url_path="Hop_den_cong_khai"),
     ],
 }
 nav = st.navigation(pages)

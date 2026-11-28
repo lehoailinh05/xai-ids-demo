@@ -1,4 +1,4 @@
-"""Phòng thi kín: mô hình HGB_B đã khóa đi thi trên kho 20 đề niêm phong lấy từ các tệp chưa từng dùng (19/11/2026).
+"""Buồng kiểm chứng độc lập (trước gọi là Phòng thi kín): mô hình HGB_B đã khóa đi thi trên kho 20 đề niêm phong lấy từ các tệp chưa từng dùng (19/11/2026).
 Trang chỉ ĐỌC nhật ký, kết quả và số NIST đã lưu do phong_thi.py và lay_so_nist.py ghi ra; không ghi gì vào kho thi.
 Nút kiểm tra gọi script kiểm tra độc lập kiem_tra_phong_thi.py (chỉ dùng thư viện chuẩn); phần thử sửa chỉ làm trên bản sao tạm.
 Ghi chú của nhóm (lần không tính, giờ báo trước, mã đã ghi) đọc từ ghi_chu_thi_that.json, nằm ngoài kho thi.
@@ -136,9 +136,10 @@ n_lan = len(df)
 tinh = ~df["lan"].isin(list(KT)) if n_lan else pd.Series(dtype=bool)
 d10 = df[tinh] if n_lan else df
 
-ui.header("Phòng thi kín: thi thật trên tệp mới",
+ui.header("Buồng kiểm chứng độc lập: thi thật trên tệp mới",
           "Mô hình HGB_B đã khóa đi thi trên kho đề niêm phong lấy từ các tệp chưa từng dùng. Đề của mỗi lần do số ngẫu nhiên "
-          "công khai của NIST quyết định và chỉ dùng một lần. Trang chỉ đọc nhật ký và kết quả của phong_thi.py.",
+          "công khai của NIST quyết định và chỉ dùng một lần, nên nhóm không chọn được đề; script kiểm tra riêng tính lại được "
+          "từng bước. Trang chỉ đọc nhật ký và kết quả của phong_thi.py.",
           [("Buổi thi", "/".join(reversed(ngay.split("-"))) if ngay else "–"),
            ("Số lần thi", f"{n_lan} · {len(d10)} đúng quy trình" if n_lan else "–"),
            ("Kho đề", f"{len(BK.get('de', []))} đề · {nghin(4 * BK.get('dong_moi_lop', 0))} dòng/đề" if BK else "–")])
@@ -156,7 +157,7 @@ ui.strip([
     ("DoS bị đoán thành DDoS", vn(d10["dos_thanh_ddos"].mean()), "", "alert"),
     ("Recall DDoS · Mirai", f"{vn(d10['recall_DDoS'].mean(), 3)} · {vn(d10['recall_Mirai'].mean(), 3)}", "", "ok"),
 ])
-ui.note("Kết quả chính thức của chuyên đề vẫn là test cuối ngày 10/11 (trang Kết quả cuối); phòng thi là thực nghiệm bổ sung trên tệp "
+ui.note("Kết quả chính thức của chuyên đề vẫn là test cuối ngày 10/11 (trang Kết quả cuối); đợt thi 19/11 ở trang này là thực nghiệm bổ sung trên tệp "
         "dự phòng. Đề chỉ có bốn lớp tách theo tệp nên Macro-F1 bốn lớp không so trực tiếp được với Macro-F1 tám lớp của test cuối; "
         "so cùng cách chấm ở thẻ So với diễn tập."
         + (f" Lần {', '.join(str(x) for x in sorted(KT))} không tính vào trung bình (lý do ở bảng từng lần)." if KT else ""))
@@ -438,7 +439,7 @@ with tabs["Cách thi và giới hạn"]:
         "- Mã dòng cuối nhật ký chưa được lưu giữ độc lập, nên về nguyên tắc toàn bộ nhật ký vẫn có thể bị viết lại cho "
         "nhất quán mà script không phát hiện; các mã ở thẻ Kiểm tra độc lập chặn được việc này khi đã được lưu giữ độc lập.\n"
         "- Các lần thi thật chạy bằng dòng lệnh trên máy của nhóm; trang này chỉ hiển thị và kiểm tra kết quả. Thi thử "
-        "trên web ở trang Phòng thi: tự thi (kho đề diễn tập, không tính vào kết quả thi thật).")
+        "trên web ở trang Hộp đen công khai (kho đề diễn tập, không tính vào kết quả thi thật).")
     tp = sorted(glob.glob(os.path.join(PT, "thu_pha", "ket_qua_thu_pha_*.txt")))
     if tp:
         with st.expander(f"Kết quả thử phá trên bản sao kho diễn tập ({os.path.basename(tp[-1])})"):
