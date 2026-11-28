@@ -16,10 +16,10 @@ with st.sidebar:
     name = st.selectbox("Chọn mô hình", names, index=names.index(main) if main in names else 0)
     st.caption("Ô này chỉ đổi hai tab: Theo từng lớp và Ma trận nhầm lẫn.")
 
-ui.header("Kết quả mô hình trên tập test cũ (thăm dò)",
+ui.header("Hiệu năng mô hình (thăm dò, test cũ chia theo dòng)",
           "So sánh các mô hình cùng giao thức trên test chia theo dòng, đã chấm hai lần nên chỉ là số thăm dò. "
           "Kết quả cuối (test tách theo tệp, chấm một lần) ở trang Kết quả cuối.",
-          [("Mô hình chính", main), ("Dòng test", f"{R['test_rows']:,}"),
+          [("Mô hình chính", main), ("Dòng test", f"{ui.so(R['test_rows']):,}"),
            ("Python", env.get("python", "?")), ("scikit-learn", env.get("sklearn", "?"))])
 
 ui.note(f"Huấn luyện trên: {str(R['trained_on']).replace('train only', 'chỉ tập train').replace('trên val)', 'trên validation)')}. Tập test giữ phân bố thật, không cân bằng lại, "
@@ -29,29 +29,29 @@ ui.note(f"Huấn luyện trên: {str(R['trained_on']).replace('train only', 'ch�
 _mt = R.get("vector_mau_thuan_trong_test")
 if _mt:
     _k = mm.get("khong_tinh_vector_mau_thuan", {})
-    ui.note(f"Test có {_mt['so_dong']:,} dòng ({_mt['ty_le'] * 100:.2f}%) thuộc vector mâu thuẫn (cùng đặc trưng, khác nhãn), "
-            f"nên độ chính xác tối đa đạt được là {_mt['tran_do_chinh_xac'] * 100:.2f}%. "
-            + (f"Nếu bỏ các dòng này, {main} đạt Macro-F1 {_k['macro_f1']:.4f} (chỉ để đối chiếu, số chính là số trên toàn bộ test)."
+    ui.note(f"Test có {ui.so(_mt['so_dong']):,} dòng ({ui.so(_mt['ty_le'] * 100):.2f}%) thuộc vector mâu thuẫn (cùng đặc trưng, khác nhãn), "
+            f"nên độ chính xác tối đa đạt được là {ui.so(_mt['tran_do_chinh_xac'] * 100):.2f}%. "
+            + (f"Nếu bỏ các dòng này, {main} đạt Macro-F1 {ui.so(_k['macro_f1']):.4f} (chỉ để đối chiếu, số chính là số trên toàn bộ test)."
                if _k else ""), "warn")
 _xn_path = ui.p("xac_nhan_results.json")
 if os.path.exists(_xn_path):
     _xn = json.load(open(_xn_path, encoding="utf-8"))
     _xm = _xn["ket_qua"][_xn["main_model"]]
-    ui.note(f"Tập xác nhận độc lập ({_xn['so_dong']:,} dòng từ các vector chưa từng dùng, mở một lần sau khi khóa cấu hình): "
-            f"{_xn['main_model']} đạt Macro-F1 {_xm['macro_f1']:.4f}, FAR {_xm['false_alarm_rate'] * 100:.2f}%, "
-            f"recall BruteForce {_xm['per_class']['BruteForce']['recall'] * 100:.1f}%, recall Web {_xm['per_class']['Web']['recall'] * 100:.1f}%.",
+    ui.note(f"Tập xác nhận độc lập ({ui.so(_xn['so_dong']):,} dòng từ các vector chưa từng dùng, mở một lần sau khi khóa cấu hình): "
+            f"{_xn['main_model']} đạt Macro-F1 {ui.so(_xm['macro_f1']):.4f}, FAR {ui.so(_xm['false_alarm_rate'] * 100):.2f}%, "
+            f"recall BruteForce {ui.so(_xm['per_class']['BruteForce']['recall'] * 100):.1f}%, recall Web {ui.so(_xm['per_class']['Web']['recall'] * 100):.1f}%.",
             "ok")
 
 lo, hi = mm["false_alarm_ci95"]
 L0 = mm["latency"]
 ui.strip([
-    ("Macro-F1", f"{mm['macro_f1']:.4f}", f"mô hình chính {main}", "info"),
-    ("Accuracy", f"{mm['accuracy']:.4f}", "", ""),
-    ("Báo động giả (FAR)", f"{mm['false_alarm_rate'] * 100:.2f}%", f"CI95 {lo * 100:.2f} đến {hi * 100:.2f}%", "warn"),
-    ("Tỷ lệ phát hiện", f"{mm['detection_rate'] * 100:.2f}%", "tấn công không bị đoán là Benign", "ok"),
-    ("Dung lượng", f"{mm['file_mb']:,.1f} MB", "", ""),
-    ("Trễ 1 dòng p50", f"{L0['single_row_p50_ms']:.1f} ms",
-     f"p95 {L0['single_row_p95_ms']:.1f} và p99 {L0['single_row_p99_ms']:.1f} ms", ""),
+    ("Macro-F1", f"{ui.so(mm['macro_f1']):.4f}", f"mô hình chính {main}", "info"),
+    ("Accuracy", f"{ui.so(mm['accuracy']):.4f}", "", ""),
+    ("Báo động giả (FAR)", f"{ui.so(mm['false_alarm_rate'] * 100):.2f}%", f"CI95 {ui.so(lo * 100):.2f} đến {ui.so(hi * 100):.2f}%", "warn"),
+    ("Tỷ lệ phát hiện", f"{ui.so(mm['detection_rate'] * 100):.2f}%", "tấn công không bị đoán là Benign", "ok"),
+    ("Dung lượng", f"{ui.so(mm['file_mb']):,.1f} MB", "", ""),
+    ("Trễ 1 dòng p50", f"{ui.so(L0['single_row_p50_ms']):.1f} ms",
+     f"p95 {ui.so(L0['single_row_p95_ms']):.1f} và p99 {ui.so(L0['single_row_p99_ms']):.1f} ms", ""),
 ])
 
 mlp_path = ui.p("mlp_val_results.json")
@@ -79,14 +79,14 @@ with tabs[0]:
         a, b = m["false_alarm_ci95"]
         rows.append({"Mô hình": nm + (" (chính)" if nm == main else ""),
                      "Macro-F1": m["macro_f1"], "Accuracy": m["accuracy"],
-                     "FAR (%)": m["false_alarm_rate"] * 100, "FAR CI95 (%)": f"{a * 100:.2f} – {b * 100:.2f}",
+                     "FAR (%)": m["false_alarm_rate"] * 100, "FAR CI95 (%)": f"{ui.so(a * 100):.2f} – {ui.so(b * 100):.2f}",
                      "Detection (%)": m["detection_rate"] * 100, "Dung lượng (MB)": m["file_mb"],
                      "Trễ 1 dòng p50 (ms)": L["single_row_p50_ms"], "p95 (ms)": L["single_row_p95_ms"],
                      "p99 (ms)": L["single_row_p99_ms"]})
     cmp_df = pd.DataFrame(rows).set_index("Mô hình")
     st.dataframe(cmp_df.style.format({"Macro-F1": "{:.4f}", "Accuracy": "{:.4f}", "FAR (%)": "{:.2f}",
                                       "Detection (%)": "{:.2f}", "Dung lượng (MB)": "{:,.1f}",
-                                      "Trễ 1 dòng p50 (ms)": "{:.1f}", "p95 (ms)": "{:.1f}", "p99 (ms)": "{:.1f}"}))
+                                      "Trễ 1 dòng p50 (ms)": "{:.1f}", "p95 (ms)": "{:.1f}", "p99 (ms)": "{:.1f}"}, **ui.VN))
     st.download_button("Tải bảng so sánh (CSV)", cmp_df.to_csv().encode("utf-8-sig"), file_name="so_sanh_mo_hinh.csv")
     st.caption("FAR = tỷ lệ Benign bị báo là tấn công. Detection = tỷ lệ tấn công không bị đoán là Benign. "
                "Độ trễ đo 1 luồng trên máy cá nhân của nhóm (không phải máy chủ web), không suy ra cho thiết bị khác. "
@@ -101,11 +101,11 @@ with tabs[0]:
         with col:
             ui.section(title)
             st.altair_chart(
-                alt.Chart(cd).mark_bar(cornerRadiusEnd=3).encode(
+                ui.bd(alt.Chart(cd).mark_bar(cornerRadiusEnd=3).encode(
                     y=alt.Y("model:N", sort=names, title=None),
                     x=alt.X(f"{field}:Q", title=None),
                     color=alt.condition(alt.datum.model == main, alt.value(ui.TEAL), alt.value("#9AA7B4")),
-                    tooltip=["model", field]).properties(height=max(150, 40 * len(names))),
+                    tooltip=["model", field]).properties(height=max(150, 40 * len(names)))),
                 width="stretch")
 
 # ---------------- Theo từng lớp ----------------
@@ -114,24 +114,25 @@ with tabs[1]:
     ui.section(f"Precision, recall, F1 từng lớp: {name}")
     pcd = pd.DataFrame(m["per_class"]).T
     for c in pcd.columns:
-        pcd[c] = pcd[c].apply(lambda v: f"[{v[0]:.3f}, {v[1]:.3f}]" if isinstance(v, (list, tuple)) else v)
-    st.dataframe(pcd.rename(columns={"precision": "Precision", "recall": "Recall", "f1": "F1", "support": "Số dòng", "recall_ci95": "Recall (CI 95%)"}).style.format(precision=4))
+        pcd[c] = pcd[c].apply(lambda v: f"[{ui.so(v[0]):.3f}; {ui.so(v[1]):.3f}]" if isinstance(v, (list, tuple)) else v)
+    st.dataframe(pcd.rename(columns={"precision": "Precision", "recall": "Recall", "f1": "F1", "support": "Số dòng", "recall_ci95": "Recall (CI 95%)"}).style.format({"Số dòng": "{:,.0f}"}, precision=4, **ui.VN))
     if "recall" in pcd.columns:
         weak = [c for c in pcd.index if float(pcd.loc[c, "recall"]) < 0.5]
         if weak:
-            ui.note("Lớp có recall dưới 0.5: " + ", ".join(f"{c} ({float(pcd.loc[c, 'recall']):.3f})" for c in weak), "warn")
+            ui.note("Lớp có recall dưới 0,5: " + ", ".join(f"{c} ({ui.so(float(pcd.loc[c, 'recall'])):.3f})" for c in weak), "warn")
     tc = m.get("top_confusions", [])
     if tc:
         ui.section("Các cặp nhầm nhiều nhất")
         names_by_len = {4: ["Thật", "Đoán", "Số dòng", "% lớp thật"],
                         5: ["Thật", "Đoán", "Số dòng", "% lớp thật", "% tổng lỗi"]}
         cols = names_by_len.get(len(tc[0]))
-        st.dataframe(pd.DataFrame(tc, columns=cols) if cols else pd.DataFrame(tc), hide_index=True,
-                     column_config={c: st.column_config.NumberColumn(format="%.2f") for c in ("% lớp thật", "% tổng lỗi") if cols and c in cols})
+        st.dataframe((pd.DataFrame(tc, columns=cols) if cols else pd.DataFrame(tc)).style.format(
+            {c: "{:.2f}" for c in ("% lớp thật", "% tổng lỗi") if cols and c in cols} | ({"Số dòng": "{:,.0f}"} if cols else {}),
+            **ui.VN), hide_index=True, width="stretch")
     L = m["latency"]
-    st.caption(f"Độ trễ {name}: p50 {L['single_row_p50_ms']:.1f} ms | p95 {L['single_row_p95_ms']:.1f} ms | "
-               f"p99 {L['single_row_p99_ms']:.1f} ms | theo lô {L['batch_ms_per_row']:.4f} ms/dòng | "
-               f"{L['threads']} luồng, bỏ {L['warmup_calls']} lần chạy đầu | dung lượng {m['file_mb']:,.1f} MB")
+    st.caption(f"Độ trễ {name}: p50 {ui.so(L['single_row_p50_ms']):.1f} ms | p95 {ui.so(L['single_row_p95_ms']):.1f} ms | "
+               f"p99 {ui.so(L['single_row_p99_ms']):.1f} ms | theo lô {ui.so(L['batch_ms_per_row']):.4f} ms/dòng | "
+               f"{L['threads']} luồng, bỏ {L['warmup_calls']} lần chạy đầu | dung lượng {ui.so(m['file_mb']):,.1f} MB")
 
 # ---------------- Ma trận nhầm lẫn ----------------
 with tabs[2]:
@@ -141,15 +142,15 @@ with tabs[2]:
     view = st.radio("Hiển thị", ["% theo lớp thật (mỗi hàng = 100%)", "Số dòng"], horizontal=True)
     if view.startswith("%"):
         dfc = pd.DataFrame(cm / cm.sum(axis=1, keepdims=True) * 100, index=classes, columns=classes)
-        st.dataframe(dfc.style.format("{:.1f}").background_gradient(cmap="Blues", axis=None))
+        st.dataframe(dfc.style.format("{:.1f}", **ui.VN).background_gradient(cmap="Blues", axis=None))
     else:
         dfc = pd.DataFrame(cm, index=classes, columns=classes)
-        st.dataframe(dfc.style.format("{:,}").background_gradient(cmap="Blues", axis=None))
+        st.dataframe(dfc.style.format("{:,}", **ui.VN).background_gradient(cmap="Blues", axis=None))
     n_err = int(cm.sum() - np.trace(cm))
     if "DoS" in classes and "DDoS" in classes and n_err:
         a_, b_ = classes.index("DoS"), classes.index("DDoS")
         share = (cm[a_, b_] + cm[b_, a_]) / n_err * 100
-        ui.note(f"Cặp DoS và DDoS chiếm {share:.1f}% tổng số lỗi ({n_err:,} dòng sai).", "warn")
+        ui.note(f"Cặp DoS và DDoS chiếm {ui.so(share):.1f}% tổng số lỗi ({ui.so(n_err):,} dòng sai).", "warn")
 
 # ---------------- Đối chứng MLP ----------------
 if os.path.exists(mlp_path):
@@ -168,13 +169,13 @@ if os.path.exists(mlp_path):
         st.dataframe(mdf.style.format({"Macro-F1": "{:.4f}", "Accuracy": "{:.4f}", "FAR (%)": "{:.2f}",
                                        "Detection (%)": "{:.2f}", "Dung lượng (MB)": "{:,.2f}",
                                        "Trễ 1 dòng p50 (ms)": "{:.3f}", "p95 (ms)": "{:.3f}", "p99 (ms)": "{:.3f}",
-                                       "Thông lượng cả lô (dòng/s)": "{:,.0f}"}))
-        ui.note("Cột Dung lượng ở bảng trên tính 1 MB = 1,000,000 byte, còn các tab khác tính 1 MB = 1,048,576 byte, "
-                f"nên cùng một tệp mô hình hiện ra hai con số hơi khác nhau ({mk}: {M[mk]['size_mb']:,.2f} so với "
-                f"{models[mk]['file_mb'] if mk in models else mm['file_mb']:,.1f}).")
+                                       "Thông lượng cả lô (dòng/s)": "{:,.0f}"}, **ui.VN))
+        ui.note("Cột Dung lượng ở bảng trên tính 1 MB = 1.000.000 byte, còn các tab khác tính 1 MB = 1.048.576 byte, "
+                f"nên cùng một tệp mô hình hiện ra hai con số hơi khác nhau ({mk}: {ui.so(M[mk]['size_mb']):,.2f} so với "
+                f"{ui.so(models[mk]['file_mb'] if mk in models else mm['file_mb']):,.1f}).")
         ui.section("F1 theo từng lớp (validation)")
         f1df = pd.DataFrame({k: M[k]["per_class_f1"] for k in (mk, "MLP")})
-        st.dataframe(f1df.style.format("{:.4f}"))
+        st.dataframe(f1df.style.format("{:.4f}", **ui.VN))
         ep = M["MLP"].get("epochs", "?")
         ui.note(f"MLP chạy {ep} epoch, một lần chạy với seed 42, không dùng trọng số lớp. "
                 "Đây là mô hình đối chứng về độ nhẹ, không nằm trong nhóm so sánh chính.")
@@ -184,12 +185,12 @@ if os.path.exists(mlp_path):
         if os.path.exists(lat1_path):
             L1 = json.load(open(lat1_path, encoding="utf-8"))
             ui.section("Độ trễ 1 dòng, 1 luồng CPU",
-                       f"Đo trên 1,000 dòng validation, bỏ 50 lần đầu. {mk} được đo lại cùng điều kiện để đối chiếu.")
+                       f"Đo trên 1.000 dòng validation, bỏ 50 lần đầu. {mk} được đo lại cùng điều kiện để đối chiếu.")
             lk = L1.get("main_model", "HGB_B")
             ldf = pd.DataFrame({k: {"p50 (ms)": L1[k]["p50_ms"], "p95 (ms)": L1[k]["p95_ms"],
                                     "p99 (ms)": L1[k]["p99_ms"]} for k in (lk, "MLP")}).T
-            st.dataframe(ldf.style.format("{:.3f}"))
-            ui.note(f"Với {main}, p50 trong tab 'So sánh mô hình' (tập test) là {L0['single_row_p50_ms']:.1f} ms. "
+            st.dataframe(ldf.style.format("{:.3f}", **ui.VN))
+            ui.note(f"Với {main}, p50 trong tab 'So sánh mô hình' (tập test) là {ui.so(L0['single_row_p50_ms']):.1f} ms. "
                     "Đuôi p95 và p99 thay đổi theo tải máy giữa các lần đo nên p50 là số tham chiếu chính. "
                     "Không suy ra cho thiết bị biên.")
 
@@ -206,7 +207,10 @@ if has_shap:
             except Exception:
                 SJ = {}
         _isnum = lambda x: isinstance(x, dict) and len(x) >= 5 and all(isinstance(v, (int, float)) for v in x.values())
-        cands = [(k_, v_) for k_, v_ in SJ.items() if _isnum(v_)]
+        # 28/11: số SHAP toàn cục nằm trong khóa "global" của shap_hgb_results.json (step7b_shap.py): "overall" là trung bình
+        # đều các lớp, "per_class" là từng lớp. Trước đây chỉ tìm ở mức ngoài cùng nên không thấy, trang hiện ảnh nền trắng.
+        G_ = SJ.get("global") if isinstance(SJ.get("global"), dict) else {}
+        cands = [(k_, v_) for k_, v_ in list(SJ.items()) + list(G_.items()) if _isnum(v_)]
         pref = [c_ for c_ in cands if any(w_ in c_[0].lower() for w_ in ("overall", "global", "mean_abs"))]
         pick = (pref or cands or [None])[0]
         if pick:
@@ -215,29 +219,52 @@ if has_shap:
             gl, gr = st.columns([3, 2])
             with gl:
                 st.altair_chart(
-                    alt.Chart(imp).mark_bar(cornerRadiusEnd=3, color=ui.TEAL).encode(
+                    ui.bd(alt.Chart(imp).mark_bar(cornerRadiusEnd=3, color=ui.TEAL).encode(
                         y=alt.Y("feature:N", sort=list(imp.feature), title=None),
-                        x=alt.X("value:Q", title="Trung bình |SHAP|"),
-                        tooltip=["feature", "value"]).properties(height=max(220, 26 * len(imp))),
+                        x=alt.X("value:Q", title="Trung bình |SHAP|, trung bình đều các lớp"),
+                        tooltip=["feature", alt.Tooltip("value:Q", format=".4f")]).properties(height=max(220, 26 * len(imp)))),
                     width="stretch")
             with gr:
-                st.dataframe(imp.rename(columns={"feature": "Đặc trưng", "value": "Trung bình |SHAP|"}),
-                             hide_index=True)
+                st.dataframe(imp.rename(columns={"feature": "Đặc trưng", "value": "Trung bình |SHAP|"})
+                             .style.format({"Trung bình |SHAP|": "{:.4f}"}, **ui.VN), hide_index=True, width="stretch")
+            if G_.get("n_samples"):
+                st.caption(f"Tính trên {ui.so(int(G_['n_samples'])):,} mẫu của test cũ (tối đa {G_.get('per_class_n', 500)} mẫu "
+                           f"mỗi lớp, seed {SJ.get('seed', 42)}), mô hình {SJ.get('model', main)} bản thăm dò.")
+        PC_ = G_.get("per_class") if isinstance(G_.get("per_class"), dict) else {}
+        PC_ = {str(c_): v_ for c_, v_ in PC_.items() if _isnum(v_)}
+        if PC_:
+            ui.section("Theo từng lớp", "Trung bình |SHAP| của đầu ra lớp đó, tính trên các mẫu có nhãn thật là lớp đó "
+                       "(cùng tệp kết quả, không tính lại).")
+            pl, pr_ = st.columns([3, 2])
+            with pl:
+                lop_ = st.selectbox("Lớp", list(PC_.keys()), key="shap_theo_lop")
+                d_ = pd.DataFrame({"feature": list(PC_[lop_].keys()), "value": [float(x_) for x_ in PC_[lop_].values()]})
+                d_ = d_.sort_values("value", ascending=False).head(10)
+                st.altair_chart(
+                    ui.bd(alt.Chart(d_).mark_bar(cornerRadiusEnd=3, color=ui.BLUE).encode(
+                        y=alt.Y("feature:N", sort=list(d_.feature), title=None),
+                        x=alt.X("value:Q", title=f"Trung bình |SHAP| cho lớp {lop_}"),
+                        tooltip=["feature", alt.Tooltip("value:Q", format=".4f")]).properties(height=max(200, 26 * len(d_)))),
+                    width="stretch")
+            with pr_:
+                st.dataframe(pd.DataFrame([{"Lớp": c_, "5 đặc trưng ảnh hưởng nhiều nhất": "; ".join(
+                    f"{f_} ({ui.so(float(v_)):.2f})" for f_, v_ in sorted(PC_[c_].items(), key=lambda z_: -float(z_[1]))[:5])}
+                    for c_ in PC_]), hide_index=True, width="stretch")
         byc = next(((k_, v_) for k_, v_ in SJ.items()
                     if isinstance(v_, dict) and v_ and all(isinstance(x_, list) for x_ in v_.values())), None)
         if byc:
             try:
                 rows_c = []
                 for cls_, lst_ in byc[1].items():
-                    txt = "; ".join(f"{a_[0]} ({float(a_[1]):.3f})" if isinstance(a_, (list, tuple)) and len(a_) == 2 else str(a_)
+                    txt = "; ".join(f"{a_[0]} ({ui.so(float(a_[1])):.3f})" if isinstance(a_, (list, tuple)) and len(a_) == 2 else str(a_)
                                     for a_ in lst_)
                     rows_c.append({"Lớp": cls_, "Đặc trưng ảnh hưởng nhiều nhất": txt})
                 ui.section("Theo từng lớp", "Các đặc trưng ảnh hưởng nhiều nhất tới việc mô hình nhận ra từng lớp.")
                 st.dataframe(pd.DataFrame(rows_c), hide_index=True)
             except Exception:
                 pass
-        if os.path.exists(shap_png):
-            with st.expander("Hình SHAP đã lưu (shap_global_hgb.png)", expanded=not pick):
+        if os.path.exists(shap_png) and not pick:   # 28/11: chỉ khi không đọc được số; ảnh cũ nền trắng
+            with st.expander("Hình SHAP đã lưu (shap_global_hgb.png)", expanded=True):
                 st.image(shap_png)
         ui.note("SHAP toàn cục cho biết mô hình dùng đặc trưng nào nhiều nhất trên mẫu đã tính. Đó không phải nguyên nhân thật "
                 "của tấn công và không thay cho giải thích từng cảnh báo.")
@@ -260,9 +287,9 @@ if os.path.exists(b4_path):
                            "DoS→DDoS (%)": r.get("dos_thanh_ddos", float("nan")) * 100, "Dung lượng (MB)": r["size_mb"]})
         bdf = pd.DataFrame(rows_b).set_index("Ứng viên")
         st.dataframe(bdf.style.format({"Macro-F1": "{:.4f}", "FAR (%)": "{:.2f}", "Recall BruteForce (%)": "{:.1f}",
-                                       "Recall Web (%)": "{:.1f}", "DoS→DDoS (%)": "{:.1f}", "Dung lượng (MB)": "{:,.1f}"}))
-        ui.note(f"SMOTE chỉ áp dụng trên train: lớp dưới {B4.get('smote_muc', 20000):,} dòng được bổ sung mẫu tổng hợp tới "
-                f"{B4.get('smote_muc', 20000):,}; validation và test giữ nguyên. Trọng số lớp và SMOTE thử trên cấu hình "
+                                       "Recall Web (%)": "{:.1f}", "DoS→DDoS (%)": "{:.1f}", "Dung lượng (MB)": "{:,.1f}"}, **ui.VN))
+        ui.note(f"SMOTE chỉ áp dụng trên train: lớp dưới {ui.so(B4.get('smote_muc', 20000)):,} dòng được bổ sung mẫu tổng hợp tới "
+                f"{ui.so(B4.get('smote_muc', 20000)):,}; validation và test giữ nguyên. Trọng số lớp và SMOTE thử trên cấu hình "
                 f"{B4.get('cau_hinh_co_so_giai_doan_2', '?')} (HGB tốt nhất ở giai đoạn 1).")
         if os.path.exists(mlp_path):
             FL = json.load(open(mlp_path, encoding="utf-8")).get("focal_loss", {})
@@ -275,14 +302,14 @@ if os.path.exists(b4_path):
                                             "Recall Web (%)": v["per_class_recall"]["Web"] * 100,
                                             "DoS→DDoS (%)": v["dos_thanh_ddos"] * 100} for k, v in FL.items()]).set_index("Biến thể")
                              .style.format({"Macro-F1": "{:.4f}", "FAR (%)": "{:.2f}", "Recall BruteForce (%)": "{:.1f}",
-                                            "Recall Web (%)": "{:.1f}", "DoS→DDoS (%)": "{:.1f}"}))
+                                            "Recall Web (%)": "{:.1f}", "DoS→DDoS (%)": "{:.1f}"}, **ui.VN))
         ui.note("DoS và DDoS khác nhau ở số máy tấn công, thông tin không có trong đặc trưng của một cửa sổ gói tin; "
                 "phần nhầm giữa hai lớp ở các vector mâu thuẫn không kỹ thuật cân bằng nào tách được.", "warn")
         if os.path.exists(b17_path):
             B17 = json.load(open(b17_path, encoding="utf-8"))
             ui.section("Thêm dữ liệu lớp hiếm: đường cong học (validation)",
                        "b2 chỉ lấy mẫu 10% số vector mỗi lớp. Thêm 0%, 25%, 50%, 100% kho vector BruteForce/Web chưa dùng "
-                       f"({', '.join(f'{c} {n:,}' for c, n in B17['kho_lop_hiem'].items())} vector, không trùng mọi tập đã dùng) vào train, "
+                       f"({', '.join(f'{c} {ui.so(n):,}' for c, n in B17['kho_lop_hiem'].items())} vector, không trùng mọi tập đã dùng) vào train, "
                        "huấn luyện lại đúng công thức mô hình chính, đánh giá trên validation. Quy tắc kết luận ghi trước khi chạy.")
             dc = pd.DataFrame([{"Thêm kho (%)": r["phan_kho"] * 100, "Train BruteForce": r["so_dong_train_lop_hiem"]["BruteForce"],
                                 "Train Web": r["so_dong_train_lop_hiem"]["Web"],
@@ -294,21 +321,21 @@ if os.path.exists(b4_path):
             with c1:
                 st.dataframe(dc.style.format({"Train BruteForce": "{:,}", "Train Web": "{:,}", "Recall BruteForce (%)": "{:.1f}",
                                               "Recall Web (%)": "{:.1f}", "F1 BruteForce": "{:.4f}", "F1 Web": "{:.4f}",
-                                              "Macro-F1": "{:.4f}", "FAR (%)": "{:.2f}"}))
+                                              "Macro-F1": "{:.4f}", "FAR (%)": "{:.2f}"}, **ui.VN))
             with c2:
                 ve = pd.concat([pd.DataFrame({"Số dòng train": dc["Train BruteForce"], "Recall (%)": dc["Recall BruteForce (%)"], "Lớp": "BruteForce"}),
                                 pd.DataFrame({"Số dòng train": dc["Train Web"], "Recall (%)": dc["Recall Web (%)"], "Lớp": "Web"})])
-                st.altair_chart(alt.Chart(ve).mark_line(point=True).encode(
+                st.altair_chart(ui.bd(alt.Chart(ve).mark_line(point=True).encode(
                     x=alt.X("Số dòng train:Q", scale=alt.Scale(type="log")), y=alt.Y("Recall (%):Q", scale=alt.Scale(domain=[0, 100])),
                     color=alt.Color("Lớp:N", scale=alt.Scale(range=[ui.WARN, ui.TEAL])),
                     tooltip=["Lớp", alt.Tooltip("Số dòng train:Q", format=","), alt.Tooltip("Recall (%):Q", format=".1f")]
-                ).properties(height=230), width="stretch")
+                ).properties(height=230)), width="stretch")
             for c, v in B17["ket_luan_duong_cong"].items():
                 bb = v["delta_f1_bootstrap"]
                 f1_khong_tang = v["tang"] > 0 and not bb["ci95"][0] > 0
-                ui.note(f"{c}: recall validation {v['recall_0'] * 100:.1f}% → {v['recall_100'] * 100:.1f}% khi thêm toàn bộ kho "
-                        f"(CI 95% hai đầu {'không chồng' if v['ci_khong_chong'] else 'chồng'} nhau); F1 {v['f1_0']:.4f} → {v['f1_100']:.4f} "
-                        f"(ΔF1 {bb['delta']:+.4f}, CI 95% [{bb['ci95'][0]:+.4f}; {bb['ci95'][1]:+.4f}]). Theo quy tắc đặt trước: {v['ket_luan']}."
+                ui.note(f"{c}: recall validation {ui.so(v['recall_0'] * 100):.1f}% → {ui.so(v['recall_100'] * 100):.1f}% khi thêm toàn bộ kho "
+                        f"(CI 95% hai đầu {'không chồng' if v['ci_khong_chong'] else 'chồng'} nhau); F1 {ui.so(v['f1_0']):.4f} → {ui.so(v['f1_100']):.4f} "
+                        f"(ΔF1 {ui.so(bb['delta']):+.4f}, CI 95% [{ui.so(bb['ci95'][0]):+.4f}; {ui.so(bb['ci95'][1]):+.4f}]). Theo quy tắc đặt trước: {v['ket_luan']}."
                         + ((" Nhưng F1 " + ("giảm có ý nghĩa" if bb["ci95"][1] < 0 else "không tăng có ý nghĩa")
                             + ": recall tăng đổi lấy precision giảm (trọng số lớp tăng theo số dòng nên mô hình nghiêng về lớp này), "
                               "không phải tách lớp tốt hơn. Giới hạn chính nằm ở đặc trưng.") if f1_khong_tang else ""),
@@ -323,8 +350,8 @@ if has_shap and os.path.exists(b17_path):
                    "Nhịp gói (inter_arrival_time) và TTL phụ thuộc cấu hình công cụ, hệ điều hành và tải mạng lúc ghi. Huấn luyện lại "
                    "đúng công thức nhưng bỏ từng đặc trưng; dấu * là thay đổi có ý nghĩa thống kê (CI 95% paired bootstrap không chứa 0).")
         BSB = B17["bootstrap_bo_dac_trung"]
-        hang = [{"Biến thể": "Đủ 18 đặc trưng (mô hình chính)", "Macro-F1": f"{B17['mo_hinh_day_du_val']['macro_f1']:.4f}",
-                 **{f"F1 {c}": f"{B17['mo_hinh_day_du_val']['per_class'][c]['f1']:.4f}" for c in classes}}]
+        hang = [{"Biến thể": "Đủ 18 đặc trưng (mô hình chính)", "Macro-F1": f"{ui.so(B17['mo_hinh_day_du_val']['macro_f1']):.4f}",
+                 **{f"F1 {c}": f"{ui.so(B17['mo_hinh_day_du_val']['per_class'][c]['f1']):.4f}" for c in classes}}]
         for b in B17["bo_dac_trung"]:
             if "bo_qua" in b:
                 continue
@@ -334,8 +361,8 @@ if has_shap and os.path.exists(b17_path):
                 return "*" if (BSB[t][k]["ci95"][1] < 0 or BSB[t][k]["ci95"][0] > 0) else ""
 
             hang.append({"Biến thể": f"Bỏ {b['dac_trung_bo']}",
-                         "Macro-F1": f"{BSB[t]['macro_f1']['gia_tri']:.4f} ({BSB[t]['macro_f1']['delta']:+.4f}{sig('macro_f1')})",
-                         **{f"F1 {c}": f"{BSB[t][f'f1_{c}']['gia_tri']:.4f} ({BSB[t][f'f1_{c}']['delta']:+.4f}{sig(f'f1_{c}')})" for c in classes}})
+                         "Macro-F1": f"{ui.so(BSB[t]['macro_f1']['gia_tri']):.4f} ({ui.so(BSB[t]['macro_f1']['delta']):+.4f}{sig('macro_f1')})",
+                         **{f"F1 {c}": f"{ui.so(BSB[t][f'f1_{c}']['gia_tri']):.4f} ({ui.so(BSB[t][f'f1_{c}']['delta']):+.4f}{sig(f'f1_{c}')})" for c in classes}})
         st.dataframe(pd.DataFrame(hang).set_index("Biến thể"))
         for t, kl in B17["ket_luan_bo_dac_trung"].items():
             ui.note(f"{t.replace('bo_', 'Bỏ ')}: F1 giảm có ý nghĩa ở {', '.join(kl['lop_giam_co_y_nghia']) or 'không lớp nào'}. "
@@ -353,15 +380,15 @@ if "Điểm vận hành" in tab_names:
             return next(b["precision"] for b in bang if abs(b["ty_le_tan_cong"] - pi) < 1e-12)
 
         t1 = B15["ty_le_nen"]["test_v2_argmax"]
-        ui.note(f"Test cũ có {B15['ty_le_tan_cong_test_v2'] * 100:.1f}% dòng tấn công nên phần lớn cảnh báo là đúng. Ở mạng thật tấn công "
+        ui.note(f"Test cũ có {ui.so(B15['ty_le_tan_cong_test_v2'] * 100):.1f}% dòng tấn công nên phần lớn cảnh báo là đúng. Ở mạng thật tấn công "
                 "chiếm phần nhỏ, nên phần cảnh báo đúng (precision) phụ thuộc mạnh vào tỷ lệ nền. Ngưỡng báo động trên điểm 1 − P(Benign) "
-                f"được chọn trên validation và đánh giá một lần trên tập xác nhận 2 ({X2['so_dong']:,} dòng từ vector chưa từng dùng). "
+                f"được chọn trên validation và đánh giá một lần trên tập xác nhận 2 ({ui.so(X2['so_dong']):,} dòng từ vector chưa từng dùng). "
                 "Mô hình không đổi.", "warn")
         o1 = K2.get("far_1")
-        ui.strip([("Cảnh báo đúng khi 1% là tấn công", f"{p_at(t1['bang']) * 100:.1f}%", "test cũ (chia theo dòng), quy tắc mặc định", "alert")]
-                 + ([("Cùng tỷ lệ, ngưỡng FAR ≤ 1%", f"{p_at(N2['far_1']['bang']) * 100:.1f}%", "tập xác nhận 2", "ok"),
-                     ("FAR của ngưỡng 1%", f"{o1['false_alarm_rate'] * 100:.2f}%", "tập xác nhận 2", ""),
-                     ("Phát hiện của ngưỡng 1%", f"{o1['detection_rate'] * 100:.2f}%", "tập xác nhận 2", "")] if o1 else [])
+        ui.strip([("Cảnh báo đúng khi 1% là tấn công", f"{ui.so(p_at(t1['bang']) * 100):.1f}%", "test cũ (chia theo dòng), quy tắc mặc định", "alert")]
+                 + ([("Cùng tỷ lệ, ngưỡng FAR ≤ 1%", f"{ui.so(p_at(N2['far_1']['bang']) * 100):.1f}%", "tập xác nhận 2", "ok"),
+                     ("FAR của ngưỡng 1%", f"{ui.so(o1['false_alarm_rate'] * 100):.2f}%", "tập xác nhận 2", ""),
+                     ("Phát hiện của ngưỡng 1%", f"{ui.so(o1['detection_rate'] * 100):.2f}%", "tập xác nhận 2", "")] if o1 else [])
                  + [("Luồng Benign ở mức ≥ nghi ngờ", f"{B15['su_co_benign']['argmax']['ty_le_thoi_gian_nghi_ngo_tro_len'] * 100:.0f}%",
                      "quy tắc mặc định của demo", "warn")])
         ui.section("Phần cảnh báo đúng theo tỷ lệ tấn công trong lưu lượng",
@@ -372,10 +399,10 @@ if "Điểm vận hành" in tab_names:
                 cot[f"Xác nhận 2, {N2[k]['nhan'][0].lower() + N2[k]['nhan'][1:]}"] = N2[k]["bang"]
         st.dataframe(pd.DataFrame({"Tấn công chiếm (%)": [b["ty_le_tan_cong"] * 100 for b in t1["bang"]],
                                    **{k: [b["precision"] * 100 for b in v] for k, v in cot.items()}}).set_index("Tấn công chiếm (%)")
-                     .style.format("{:.1f}").format_index("{:g}"))
+                     .style.format("{:.1f}", **ui.VN).format_index("{:g}", **ui.VN))
         ui.section("Điểm vận hành", "Ngưỡng chọn trên validation; các cột 'xác nhận 2' là đánh giá một lần trên dữ liệu chưa từng dùng.")
         dv = pd.DataFrame([{"Điểm vận hành": DV[k]["nhan"],
-                            "Ngưỡng": "–" if DV[k]["nguong"] is None else f"{DV[k]['nguong']:.4f}",
+                            "Ngưỡng": "–" if DV[k]["nguong"] is None else f"{ui.so(DV[k]['nguong']):.4f}",
                             "FAR val (%)": DV[k]["false_alarm_rate"] * 100,
                             "Phát hiện val (%)": DV[k]["detection_rate"] * 100, "FAR xác nhận 2 (%)": K2[k]["false_alarm_rate"] * 100,
                             "Phát hiện xác nhận 2 (%)": K2[k]["detection_rate"] * 100, "Macro-F1 xác nhận 2": K2[k]["macro_f1"],
@@ -386,19 +413,19 @@ if "Điểm vận hành" in tab_names:
         st.dataframe(dv.style.format({"FAR val (%)": "{:.2f}",
                                       "Phát hiện val (%)": "{:.2f}", "FAR xác nhận 2 (%)": "{:.2f}", "Phát hiện xác nhận 2 (%)": "{:.2f}",
                                       "Macro-F1 xác nhận 2": "{:.4f}", "Recall Recon (%)": "{:.1f}", "Recall Web (%)": "{:.1f}",
-                                      "Recall BruteForce (%)": "{:.1f}", "Cảnh báo đúng khi 1% tấn công (%)": "{:.1f}"}, na_rep="–"))
+                                      "Recall BruteForce (%)": "{:.1f}", "Cảnh báo đúng khi 1% tấn công (%)": "{:.1f}"}, na_rep="–", **ui.VN))
         c1, c2 = st.columns([1.2, 1])
         with c1:
             roc = pd.DataFrame({"FAR": B15["roc_val"]["far"], "Phát hiện": B15["roc_val"]["det"]})
             roc = roc[roc["FAR"] >= 1e-3]
             diem = pd.DataFrame([{"FAR": max(DV[k]["false_alarm_rate"], 1e-3), "Phát hiện": DV[k]["detection_rate"], "Điểm": DV[k]["nhan"]}
                                  for k in DV])
-            st.altair_chart((alt.Chart(roc).mark_line(color=ui.TEAL).encode(
+            st.altair_chart(ui.bd((alt.Chart(roc).mark_line(color=ui.TEAL).encode(
                 x=alt.X("FAR:Q", scale=alt.Scale(type="log", domain=[1e-3, 1]), title="FAR (thang log, validation)"),
                 y=alt.Y("Phát hiện:Q", scale=alt.Scale(domain=[0.8, 1]), title="Tỷ lệ phát hiện"))
                 + alt.Chart(diem).mark_point(filled=True, size=70, color=ui.WARN).encode(
                     x="FAR:Q", y="Phát hiện:Q", tooltip=["Điểm", alt.Tooltip("FAR:Q", format=".2%"), alt.Tooltip("Phát hiện:Q", format=".2%")])
-            ).properties(height=260, title=f"Đường ROC tấn công/Benign trên validation (AUC {B15['roc_auc_val']:.4f})"), width="stretch")
+            ).properties(height=260, title=f"Đường ROC tấn công/Benign trên validation (AUC {ui.so(B15['roc_auc_val']):.4f})")), width="stretch")
         with c2:
             sc = B15["su_co_benign"]
             st.markdown(ui.panel_head("Mức sự cố trên luồng chỉ gồm Benign",
@@ -407,7 +434,7 @@ if "Điểm vận hành" in tab_names:
             st.dataframe(pd.DataFrame([{"Điểm vận hành": DV[k]["nhan"], "Ở mức ≥ nghi ngờ (%)": sc[k]["ty_le_thoi_gian_nghi_ngo_tro_len"] * 100,
                                         "Ở mức tấn công (%)": sc[k]["ty_le_thoi_gian_tan_cong"] * 100,
                                         "Bật 'tấn công'/giờ (10 dòng/s)": sc[k]["lan_bat_tan_cong_moi_gio_10_dong_s"]} for k in DV])
-                         .set_index("Điểm vận hành").style.format("{:.1f}"))
+                         .set_index("Điểm vận hành").style.format("{:.1f}", **ui.VN))
         LT = B15["leo_thang"]
         ui.section("Thời gian leo thang khi một loạt tấn công bắt đầu",
                    f"{LT['dem_truoc']} dòng Benign rồi {LT['dai_loat']} dòng của một lớp tấn công ({LT['so_loat']} loạt mỗi lớp). Ô ghi trung vị "

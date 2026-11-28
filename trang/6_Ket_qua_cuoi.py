@@ -123,12 +123,12 @@ with tabs["Theo lớp"]:
     bd = pd.concat([pd.DataFrame({"Lớp": df["Lớp"], "Mô hình": "HGB_B", "Giá trị": df["Recall"]}),
                     pd.DataFrame({"Lớp": df["Lớp"], "Mô hình": "cw_sqrt", "Giá trị": df["Recall cw_sqrt"]})], ignore_index=True)
     st.altair_chart(
-        alt.Chart(bd).mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
+        ui.bd(alt.Chart(bd).mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
             x=alt.X("Lớp:N", sort=list(df["Lớp"]), title=None, axis=alt.Axis(labelAngle=0)),
             xOffset=alt.XOffset("Mô hình:N"),
             y=alt.Y("Giá trị:Q", scale=alt.Scale(domain=[0, 1]), title="Recall"),
             color=alt.Color("Mô hình:N", scale=alt.Scale(domain=["HGB_B", "cw_sqrt"], range=[ui.TEAL, "#9AA7B4"])),
-            tooltip=["Lớp", "Mô hình", alt.Tooltip("Giá trị:Q", title="Recall", format=".4f")]).properties(height=320),
+            tooltip=["Lớp", "Mô hình", alt.Tooltip("Giá trị:Q", title="Recall", format=".4f")]).properties(height=320)),
         width="stretch")
     ui.note("Mirai, DDoS, Spoofing và Recon được nhận ra tốt. DoS, BruteForce và Web bị bỏ sót nhiều. Recall của DoS ở nhóm dòng đã thấy "
             "trong tập huấn luyện còn thấp hơn nhóm chưa thấy, nên bản trùng 18 đặc trưng không giải thích được việc DoS bị bỏ sót.")
@@ -247,6 +247,7 @@ with tabs["Kiểm chứng và giới hạn"]:
     try:
         with open(os.path.join(TEST_DIR, "test_usage_log.txt"), encoding="utf-8-sig") as f:
             st.code(f.read(), language="text")
+        st.caption("Nhật ký gốc do script chấm ghi trên máy của nhóm, hiện nguyên văn (D:\\doan là thư mục đồ án trên máy đó).")
     except Exception:
         ui.note("Chưa thấy test_usage_log.txt.", "warn")
     ui.section("Giới hạn của đánh giá cuối")

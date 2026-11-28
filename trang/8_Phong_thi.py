@@ -53,6 +53,10 @@ def ai_dang_dung():
         return "?"
 
 
+# 28/11: các lượt nhóm chạy thử trên web khi dựng trang (25–26/11), xem thẻ Sổ công khai.
+CHAY_THU = {f"N{i:04d}" for i in range(1, 6)} | {f"B{i:04d}" for i in range(1, 7)}
+
+
 def cao(n):
     return 35 * (min(n, 14) + 1) + 3
 
@@ -326,9 +330,20 @@ with tabs["Bốc đề trong kho"]:
 
 # ------------------------------------------------------------------ 3. sổ công khai
 with tabs["Sổ công khai"]:
-    ds = P.danh_sach()
+    ds_du = P.danh_sach()
     ui.section("Mọi lần thi đã ghi vào sổ",
-               f"{len(ds)} lần thi; sổ có {TT['so']['so_dong']} dòng. Lượt hủy và lượt lỗi vẫn hiện đủ.")
+               f"{len(ds_du)} lần thi; sổ có {TT['so']['so_dong']} dòng. Lượt hủy và lượt lỗi vẫn hiện đủ.")
+    # 28/11: trên web, 11 lượt đầu (N0001–N0005, B0001–B0006, ngày 25–26/11) là nhóm chạy thử khi dựng trang, tên người là
+    # chuỗi gõ thử. Sổ chỉ ghi thêm và móc xích nên không xóa được dòng nào: trang chỉ đánh dấu và cho ẩn khi xem;
+    # sổ tải về và nút Kiểm tra sổ vẫn dùng đủ mọi dòng.
+    thu_ = {x["ma_thi"] for x in ds_du if os.environ.get("XAIIDS_WEB") == "1" and x["ma_thi"] in CHAY_THU}
+    ds = ds_du
+    if thu_:
+        an_thu = st.toggle(f"Ẩn {len(thu_)} lượt chạy thử khi dựng trang (25–26/11)", value=True, key="pt8_an_thu",
+                           help="Các lượt này vẫn nằm trong sổ: sổ chỉ ghi thêm, không xóa được. Tắt nút để xem đủ.")
+        ds = [x for x in ds_du if not (an_thu and x["ma_thi"] in thu_)]
+        if not ds:
+            st.caption("Chưa có lượt thi nào ngoài các lượt chạy thử. Tắt nút trên để xem các lượt chạy thử.")
     if ds:
         ten_mh = [m["ten"] for m in TT["mo_hinh"]]
         hang = []
@@ -339,6 +354,8 @@ with tabs["Sổ công khai"]:
             for m in ten_mh:
                 r[f"Macro-F1 {m}"] = vn((x.get("tom_tat") or {}).get(m, {}).get("macro_f1"))
             r["Trùng train"] = pt1(x["ti_le_da_thay"]) if x.get("ti_le_da_thay") is not None else ""
+            if thu_:
+                r["Ghi chú"] = "chạy thử khi dựng trang" if x["ma_thi"] in thu_ else ""
             hang.append(r)
         st.dataframe(pd.DataFrame(hang), hide_index=True, width="stretch", height=cao(len(hang)))
         chon = st.selectbox("Xem giấy chứng nhận của lần thi", [x["ma_thi"] for x in ds], key="pt8_xem")

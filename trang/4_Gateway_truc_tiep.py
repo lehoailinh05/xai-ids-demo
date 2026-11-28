@@ -55,7 +55,9 @@ ui.section("Tham số phiên chạy",
             "Mỗi phiên phát lại một mẫu ngẫu nhiên (seed 42) của tập test. Dữ liệu này chỉ dùng để đo hiệu năng, không dùng để chọn mô hình."))
 c1, c2, c3 = st.columns(3)
 rate = c1.select_slider("Tốc độ phát (dòng/giây)", options=[5, 10, 20, 50], value=10, disabled=running)
-stress = c3.checkbox("Thử tải giả lập (thêm 300 ms mỗi lần giải thích)", value=False, disabled=running)
+stress = c3.checkbox("Giả lập tải nặng (+300 ms)", value=False, disabled=running,
+                     help="Thêm 300 ms vào mỗi lần giải thích SHAP để xem hàng đợi đầy và cảnh báo bị bỏ giải thích thế nào. "
+                          "Đây là độ trễ nhân tạo, không phải số đo thật.")
 
 up_name, up_path, n = None, None, 0
 if not mode_file:
@@ -91,7 +93,7 @@ else:
                         os.makedirs(UP_DIR, exist_ok=True)
                         with open(up_path, "wb") as fh_:
                             fh_.write(up.getvalue())
-                    st.caption(f"File có {len(raw_up):,} dòng, {n_valid:,} dòng hợp lệ; "
+                    st.caption(f"File có {ui.so(len(raw_up)):,} dòng, {ui.so(n_valid):,} dòng hợp lệ; "
                                + ("có cột nhãn category, cuối phiên có FAR và tỷ lệ phát hiện." if co_nhan else "không có cột nhãn nên không tính FAR và tỷ lệ phát hiện."))
     n_cap = min(n_valid, 5000)
     with c2:
@@ -105,7 +107,7 @@ b1, b2, _ = st.columns([1, 1, 3])
 go = b1.button("Bắt đầu", type="primary", disabled=running or (mode_file and not up_path), width="stretch")
 stop = b2.button("Dừng", disabled=not running, width="stretch")
 if n:
-    st.caption(f"Phát {n} dòng ở {rate} dòng/giây mất ít nhất {n / rate:.0f} giây, chưa kể thời gian nạp mô hình lúc khởi động.")
+    st.caption(f"Phát {ui.so(n):,} dòng ở {rate} dòng/giây mất ít nhất {n / rate:.0f} giây, chưa kể thời gian nạp mô hình lúc khởi động.")
 if stress:
     ui.note("Thử tải giả lập thêm độ trễ nhân tạo cho bước giải thích để kiểm tra hàng đợi. Không phải số đo thật.", "warn")
 
@@ -179,23 +181,23 @@ def live_panel():
 
     n_ = S_["n"]
     if S_.get("nguon") == "file":
-        st.caption(f"Nguồn: file tải lên “{S_.get('ten', '')}”, phát {n_:,} dòng đúng thứ tự trong file.")
+        st.caption(f"Nguồn: file tải lên “{S_.get('ten', '')}”, phát {ui.so(n_):,} dòng đúng thứ tự trong file.")
     pend = prog["pending"]
     dang_gt = 1 if pend else 0   # bộ giải thích làm lần lượt: còn cảnh báo chưa xong thì đúng 1 cái đang được giải thích
     cho = pend - dang_gt          # số cảnh báo nằm trong hàng đợi (không vượt QMAX)
     la = prog.get("last_alert")
     if prog["alerts"]:
-        msg = f"PHÁT HIỆN TẤN CÔNG: {prog['alerts']:,} dòng bị báo là tấn công"
+        msg = f"PHÁT HIỆN TẤN CÔNG: {ui.so(prog['alerts']):,} dòng bị báo là tấn công"
         if la:
-            msg += f". Mới nhất: dòng #{la['id']}, nghi là {la['pred']} (xác suất {la['p'] * 100:.1f}%)"
+            msg += f". Mới nhất: dòng #{la['id']}, nghi là {la['pred']} (xác suất {ui.so(la['p'] * 100):.1f}%)"
         ui.alert_bar(msg, blink=alive)
     ui.strip([
-        ("Đã phát", f"{prog['processed']:,}/{n_:,}", f"{prog['processed'] / n_ * 100:.0f}%", "info"),
-        ("Cảnh báo", f"{prog['alerts']:,}", "dòng bị báo là tấn công", "alert"),
+        ("Đã phát", f"{ui.so(prog['processed']):,}/{ui.so(n_):,}", f"{prog['processed'] / n_ * 100:.0f}%", "info"),
+        ("Cảnh báo", f"{ui.so(prog['alerts']):,}", "dòng bị báo là tấn công", "alert"),
         ("Chờ giải thích", f"{cho}", f"tối đa {gw.QMAX}" + (", 1 đang giải thích" if dang_gt else ""),
          "warn" if cho >= 0.6 * gw.QMAX else ""),
-        ("Đã giải thích", f"{prog['explained']:,}", "", "ok"),
-        ("Bị bỏ giải thích", f"{prog['dropped']:,}", "hàng đợi đầy" if prog["dropped"] else "", "warn" if prog["dropped"] else ""),
+        ("Đã giải thích", f"{ui.so(prog['explained']):,}", "", "ok"),
+        ("Bị bỏ giải thích", f"{ui.so(prog['dropped']):,}", "hàng đợi đầy" if prog["dropped"] else "", "warn" if prog["dropped"] else ""),
     ], title=("Đang chạy" if alive else ("Đã dừng" if S_.get("stopped") else "Đã xong")))
 
     w = min(cho / gw.QMAX, 1.0) * 100
@@ -208,37 +210,38 @@ def live_panel():
 
     if prog["detect_ms"]:
         d = np.asarray(prog["detect_ms"])
-        ui.strip([("Phát hiện p50", f"{np.percentile(d, 50):.1f} ms", "tính đến lúc này", "info"),
-                  ("Phát hiện p95", f"{np.percentile(d, 95):.1f} ms", "", "info")], title="Thời gian phát hiện")
+        ui.strip([("Phát hiện p50", f"{ui.so(np.percentile(d, 50)):.1f} ms", "tính đến lúc này", "info"),
+                  ("Phát hiện p95", f"{ui.so(np.percentile(d, 95)):.1f} ms", "", "info")], title="Thời gian phát hiện")
 
     le = prog["last_explain"]
     if le:
         ui.section(f"Giải thích mới nhất: cảnh báo #{le['id']}",
-                   f"Tính trong {le['explain_ms']} ms, trễ {le['delay_ms']:,.0f} ms kể từ lúc có cảnh báo.")
+                   f"Tính trong {ui.so(le['explain_ms']):.1f} ms, trễ {ui.so(le['delay_ms']):,.0f} ms kể từ lúc có cảnh báo.")
         t = pd.DataFrame(le["top"])
         st.altair_chart(
-            alt.Chart(t).mark_bar(cornerRadiusEnd=3).encode(
+            ui.bd(alt.Chart(t).mark_bar(cornerRadiusEnd=3).encode(
                 y=alt.Y("feature:N", sort=alt.EncodingSortField("shap", op="max", order="descending"), title=None, axis=alt.Axis(labelOverlap=False, labelLimit=220)),
                 x=alt.X("shap:Q", title="Đóng góp SHAP"),
                 color=alt.condition(alt.datum.shap > 0, alt.value(ui.ALERT), alt.value(ui.TEAL)),
-                tooltip=["feature", "shap", "value"]).properties(height=max(220, 34 * len(t))),
+                tooltip=["feature", alt.Tooltip("shap:Q", format="+.4f"), alt.Tooltip("value:Q", format=".4~g")]
+            ).properties(height=max(220, 34 * len(t)))),
             width="stretch")
 
     if not alive:
         sp = ui.p(S_["summary"])
         if os.path.exists(sp):
             s = json.load(open(sp, encoding="utf-8"))
-            cells = [("Tốc độ đặt", f"{s['rate_per_s']:g} dòng/s", "", "info"),
-                     ("Tốc độ thực", f"{s['rows'] / s['stream_seconds']:.1f} dòng/s",
+            cells = [("Tốc độ đặt", f"{ui.so(s['rate_per_s']):g} dòng/s", "", "info"),
+                     ("Tốc độ thực", f"{ui.so(s['rows'] / s['stream_seconds']):.1f} dòng/s",
                       "thấp hơn tốc độ đặt nghĩa là đã bão hòa", "")]
             if s.get("explain_ms"):
                 cells.append(("Giải thích p50", f"{s['explain_ms']['p50']:.0f} ms", "", ""))
             if s.get("explain_delay_ms"):
-                cells.append(("Trễ giải thích p95", f"{s['explain_delay_ms']['p95']:,.0f} ms", "", ""))
+                cells.append(("Trễ giải thích p95", f"{ui.so(s['explain_delay_ms']['p95']):,.0f} ms", "", ""))
             cells.append(("RAM đỉnh (gateway)", f"{s['ram_peak_mb']:.0f} MB", "", ""))
             if S_.get("nguon") == "file" and s.get("stream_far") is not None and s.get("stream_detection") is not None:
-                cells += [("FAR trên luồng", f"{s['stream_far'] * 100:.2f}%", "Benign bị báo là tấn công", ""),
-                          ("Phát hiện tấn công", f"{s['stream_detection'] * 100:.2f}%", "tấn công không bị đoán là Benign", "")]
+                cells += [("FAR trên luồng", f"{ui.so(s['stream_far'] * 100):.2f}%", "Benign bị báo là tấn công", ""),
+                          ("Phát hiện tấn công", f"{ui.so(s['stream_detection'] * 100):.2f}%", "tấn công không bị đoán là Benign", "")]
             ui.strip(cells, title="Tóm tắt phiên")
             if S_.get("nguon") == "file":
                 ui.note("Phiên phát lại file tải lên không ghi vào danh sách phiên của trang Giám sát Gateway, để không lẫn với các phiên đo dùng cho báo cáo.")

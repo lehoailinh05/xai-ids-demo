@@ -58,11 +58,11 @@ n_expl = len(exp)
 n_drop = int((df.explain == "dropped").sum())
 real_rate = (len(df) / S["stream_seconds"]) if S and S.get("stream_seconds") else None
 
-facts = [("Mô hình", ui.MAIN),("Số dòng phát lại", f"{len(df):,}")]
+facts = [("Mô hình", ui.MAIN),("Số dòng phát lại", f"{ui.so(len(df)):,}")]
 if S:
-    facts.append(("Tốc độ đặt", f"{S['rate_per_s']:g} dòng/s"))
+    facts.append(("Tốc độ đặt", f"{ui.so(S['rate_per_s']):g} dòng/s"))
 if real_rate:
-    facts.append(("Tốc độ thực", f"{real_rate:.1f} dòng/s"))
+    facts.append(("Tốc độ thực", f"{ui.so(real_rate):.1f} dòng/s"))
 ui.header("Giám sát Gateway",
           "Phát lại luồng mạng, phân loại từng dòng, đưa cảnh báo vào hàng đợi giải thích và ghi nhật ký.", facts)
 
@@ -76,29 +76,29 @@ tab_ov, tab_al, tab_cmp = st.tabs(["Tổng quan phiên", "Cảnh báo và giải
 with tab_ov:
     ui.section("Chuỗi xử lý", "Mỗi dòng được phân loại ngay. Chỉ dòng bị báo tấn công mới vào hàng đợi để giải thích.")
     ui.strip([
-        ("Dòng đã xử lý", f"{len(df):,}", "", "info"),
-        ("Cảnh báo", f"{alerts:,}", "dòng bị báo là tấn công", "alert"),
-        ("Đã giải thích", f"{n_expl:,}", "", "ok"),
-        ("Bị bỏ giải thích", f"{n_drop:,}", f"{n_drop / max(alerts, 1) * 100:.1f}% số cảnh báo",
+        ("Dòng đã xử lý", f"{ui.so(len(df)):,}", "", "info"),
+        ("Cảnh báo", f"{ui.so(alerts):,}", "dòng bị báo là tấn công", "alert"),
+        ("Đã giải thích", f"{ui.so(n_expl):,}", "", "ok"),
+        ("Bị bỏ giải thích", f"{ui.so(n_drop):,}", f"{ui.so(n_drop / max(alerts, 1) * 100):.1f}% số cảnh báo",
          "warn" if n_drop else ""),
         ("Đang chờ cuối phiên", str(S["counters"]["pending"]) if S else "-", "", ""),
     ])
 
-    cells = [("Phát hiện p50", f"{pc(df.detect_ms, 50):.1f} ms", "", "info"),
-             ("Phát hiện p95", f"{pc(df.detect_ms, 95):.1f} ms", "", "info"),
-             ("Phát hiện p99", f"{pc(df.detect_ms, 99):.1f} ms", "", "info")]
+    cells = [("Phát hiện p50", f"{ui.so(pc(df.detect_ms, 50)):.1f} ms", "", "info"),
+             ("Phát hiện p95", f"{ui.so(pc(df.detect_ms, 95)):.1f} ms", "", "info"),
+             ("Phát hiện p99", f"{ui.so(pc(df.detect_ms, 99)):.1f} ms", "", "info")]
     if exp:
         dl = [e["delay_ms"] for e in exp.values()]
-        cells += [("Trễ giải thích p50", f"{pc(dl, 50):,.0f} ms", "từ lúc cảnh báo đến lúc có giải thích", ""),
-                  ("Trễ giải thích p95", f"{pc(dl, 95):,.0f} ms", "", "")]
+        cells += [("Trễ giải thích p50", f"{ui.so(pc(dl, 50)):,.0f} ms", "từ lúc cảnh báo đến lúc có giải thích", ""),
+                  ("Trễ giải thích p95", f"{ui.so(pc(dl, 95)):,.0f} ms", "", "")]
     ui.strip(cells, title="Thời gian đáp ứng")
 
     if S:
         ui.strip([
-            ("Dung lượng mô hình", f"{S['model_mb']} MB", "", ""),
+            ("Dung lượng mô hình", f"{ui.so(S['model_mb']):.1f} MB", "", ""),
             ("RAM đỉnh của tiến trình", f"{S['ram_peak_mb']:.0f} MB", "gồm cả SHAP và dữ liệu đã nạp", ""),
             ("Hàng đợi tối đa", f"{S['queue_max']}", "cảnh báo chờ giải thích", ""),
-            ("Thời gian phát", f"{S['stream_seconds']} s", "", ""),
+            ("Thời gian phát", f"{ui.so(S['stream_seconds']):.1f} s", "", ""),
         ], title="Tài nguyên")
     ui.note(("Phiên này chạy trên máy chủ web dùng chung (Streamlit Cloud), số đo là của máy chủ đó"
              if "_live" in name else "Số đo lấy trên máy cá nhân của nhóm")
@@ -109,11 +109,11 @@ with tab_ov:
     with a:
         ui.section("Phân bố nhãn dự đoán")
         st.altair_chart(
-            alt.Chart(vc).mark_bar(cornerRadiusEnd=3).encode(
+            ui.bd(alt.Chart(vc).mark_bar(cornerRadiusEnd=3).encode(
                 y=alt.Y("label:N", sort="-x", title=None, axis=alt.Axis(labelOverlap=False)),
                 x=alt.X("n:Q", title="Số dòng"),
                 color=alt.condition(alt.datum.label == "Benign", alt.value(ui.OK), alt.value(ui.ALERT)),
-                tooltip=["label", "n"]).properties(height=max(200, 32 * len(vc))),
+                tooltip=["label", "n"]).properties(height=max(200, 32 * len(vc)))),
             width="stretch")
     with b:
         ui.section("Thời gian phát hiện theo thứ tự dòng", "Đường đỏ nét đứt là p95.")
@@ -121,7 +121,7 @@ with tab_ov:
             x=alt.X("id:Q", title="Thứ tự dòng"), y=alt.Y("detect_ms:Q", title="ms"))
         rule = alt.Chart(pd.DataFrame({"y": [pc(df.detect_ms, 95)]})).mark_rule(
             color=ui.ALERT, strokeDash=[4, 3]).encode(y="y:Q")
-        st.altair_chart((line + rule).properties(height=max(200, 32 * len(vc))), width="stretch")
+        st.altair_chart(ui.bd((line + rule).properties(height=max(200, 32 * len(vc)))), width="stretch")
 
 # ---------------- Cảnh báo và giải thích ----------------
 with tab_al:
@@ -132,12 +132,15 @@ with tab_al:
     view = pd.DataFrame({
         "Mã": al.id.to_numpy(), "Loại": al.pred.to_numpy(), "Xác suất (%)": (al.p * 100).to_numpy(),
         "Giải thích": status, "Phát hiện (ms)": al.detect_ms.to_numpy()})
+    # 28/11: khoảng trống để thanh công cụ của bảng không che dòng mô tả; bảng rộng hết khung; số ghi kiểu Việt Nam
+    st.markdown('<div style="height:4px"></div>', unsafe_allow_html=True)
     ev = st.dataframe(
-        view, hide_index=True, height=340, on_select="rerun", selection_mode="single-row",
+        view.style.format({"Xác suất (%)": "{:.1f}", "Phát hiện (ms)": "{:.1f}"}, **ui.VN),
+        hide_index=True, height=340, on_select="rerun", selection_mode="single-row", width="stretch",
         column_config={
             "Mã": st.column_config.NumberColumn("Mã", format="%d", width="small"),
-            "Xác suất (%)": st.column_config.ProgressColumn("Xác suất (%)", min_value=0, max_value=100, format="%.1f"),
-            "Phát hiện (ms)": st.column_config.NumberColumn("Phát hiện (ms)", format="%.1f"),
+            "Xác suất (%)": st.column_config.NumberColumn("Xác suất (%)"),
+            "Phát hiện (ms)": st.column_config.NumberColumn("Phát hiện (ms)"),
         })
     st.caption("Hiện tối đa 300 cảnh báo mới nhất. Trạng thái 'Bị bỏ' nghĩa là cảnh báo vẫn được ghi, "
                "nhưng bước giải thích bị bỏ do hàng đợi đầy.")
@@ -160,29 +163,31 @@ with tab_al:
         row = df[df.id == sel].iloc[0]
         ui.strip([
             ("Cảnh báo", f"#{sel}", "", "alert"),
-            ("Nghi là", str(row.pred), f"xác suất {row.p:.1%}", "info"),
-            ("Thời gian tính giải thích", f"{e['explain_ms']} ms", "", ""),
-            ("Trễ từ lúc cảnh báo", f"{e['delay_ms']:,.0f} ms", "gồm cả thời gian chờ trong hàng đợi", ""),
+            ("Nghi là", str(row.pred), f"xác suất {ui.so(row.p):.1%}", "info"),
+            ("Thời gian tính giải thích", f"{ui.so(e['explain_ms']):.1f} ms", "", ""),
+            ("Trễ từ lúc cảnh báo", f"{ui.so(e['delay_ms']):,.0f} ms", "gồm cả thời gian chờ trong hàng đợi", ""),
         ])
         t = pd.DataFrame(e["top"])
         c1, c2 = st.columns([3, 2])
         with c1:
             st.altair_chart(
-                alt.Chart(t).mark_bar(cornerRadiusEnd=3).encode(
+                ui.bd(alt.Chart(t).mark_bar(cornerRadiusEnd=3).encode(
                     y=alt.Y("feature:N", sort=alt.EncodingSortField("shap", op="max", order="descending"), title=None),
                     x=alt.X("shap:Q", title="Đóng góp SHAP"),
                     color=alt.condition(alt.datum.shap > 0, alt.value(ui.ALERT), alt.value(ui.TEAL)),
-                    tooltip=["feature", "shap", "value"]).properties(height=max(180, 36 * len(t))),
+                    tooltip=["feature", alt.Tooltip("shap:Q", format="+.4f"), alt.Tooltip("value:Q", format=".4~g")]
+                ).properties(height=max(180, 36 * len(t)))),
                 width="stretch")
             st.caption("Đỏ: đặc trưng đẩy dự đoán về nhãn này. Xanh: kéo ngược khỏi nhãn này.")
         with c2:
-            st.dataframe(t.rename(columns={"feature": "Đặc trưng", "shap": "SHAP", "value": "Giá trị"}).set_index("Đặc trưng"))
+            st.dataframe(t.rename(columns={"feature": "Đặc trưng", "shap": "SHAP", "value": "Giá trị"}).set_index("Đặc trưng")
+                         .style.format({"SHAP": lambda v: f"{ui.so(v):+.4f}", "Giá trị": ui.so_gon}), width="stretch")
         msg = "SHAP cho biết đặc trưng nào đẩy dự đoán về nhãn này theo mô hình, không phải quan hệ nhân quả."
         lp = ui.p("lime_jaccard_results.json")
         if os.path.exists(lp):
             try:
                 j = json.load(open(lp, encoding="utf-8"))["summary"]["j5_mean"]
-                msg += f" SHAP và LIME chỉ đồng thuận một phần (Jaccard@5 trung bình {j:.2f})."
+                msg += f" SHAP và LIME chỉ đồng thuận một phần (Jaccard@5 trung bình {ui.so(j):.2f})."
             except Exception:
                 pass
         ui.note(msg)
@@ -219,12 +224,12 @@ with tab_cmp:
                "p95 (ms)": "{:.1f}", "p99 (ms)": "{:.1f}", "Giải thích p50 (ms)": "{:.0f}",
                "Trễ giải thích p50 (ms)": "{:,.0f}", "Đã giải thích": "{:,.0f}", "Bị bỏ": "{:,.0f}",
                "Tỷ lệ bỏ (%)": "{:.1f}", "RAM đỉnh (MB)": "{:.0f}"}
-        st.dataframe(cmp_df.style.format(fmt, na_rep="-"))
+        st.dataframe(cmp_df.style.format(fmt, na_rep="-", **ui.VN))
         st.download_button("Tải bảng so sánh (CSV)", cmp_df.to_csv().encode("utf-8-sig"),
                            file_name="so_sanh_cac_phien_gateway.csv")
         ui.note("Khi tốc độ thực thấp hơn tốc độ đặt, hệ thống đã bão hòa. Không ghi kết quả của phiên đó "
                 "như khả năng chịu tải ở tốc độ đặt. Trên bản web, phiên 'chạy từ ứng dụng' đo trên máy chủ web dùng "
                 "chung, các phiên còn lại đo trên máy cá nhân của nhóm: không so trực tiếp hai loại với nhau.", "warn")
         ui.note("Phiên có ghi 'thử tải giả lập' thêm độ trễ nhân tạo cho bước giải thích để kiểm tra hàng đợi; "
-                "đó không phải số đo thật. Luồng 1,000 dòng có rất ít dòng Benign, nên không dùng tỷ lệ báo động "
+                "đó không phải số đo thật. Luồng 1.000 dòng có rất ít dòng Benign, nên không dùng tỷ lệ báo động "
                 "giả của luồng để kết luận; dùng số trên toàn bộ tập test.")

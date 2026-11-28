@@ -7,6 +7,7 @@ Các hàm cũ (header, strip, section, note, alert_bar) giữ nguyên tên và c
 import glob
 import html
 import json
+import numbers
 import os
 import time
 
@@ -38,6 +39,72 @@ def _main_model():
 
 MAIN = _main_model()
 MODEL_FILE = f"model_{MAIN}.joblib"
+
+# ---------- Cách ghi số kiểu Việt Nam (bản web 28/11): 0,7026 · 307.781 · 38,3% ----------
+_DOI_DAU = str.maketrans({",": ".", ".": ","})
+VN = {"decimal": ",", "thousands": "."}   # cho bảng pandas Styler: df.style.format(..., **ui.VN)
+
+
+class _So:
+    """Bọc một số để f-string ghi kiểu Việt Nam: f"{so(x):.4f}" -> 0,7026; f"{so(n):,}" -> 307.781.
+    Giá trị không phải số (chuỗi, None) giữ nguyên như f-string thường."""
+    __slots__ = ("v",)
+
+    def __init__(self, v):
+        self.v = v
+
+    def __format__(self, spec):
+        s = format(self.v, spec)
+        return s.translate(_DOI_DAU) if isinstance(self.v, numbers.Number) else s
+
+
+def so(v):
+    return _So(v)
+
+
+def so_gon(v):
+    """Giá trị đặc trưng ghi gọn, kiểu Việt Nam: 37,51 · 0,004213 · 12.346 · 3 (bảng giải thích SHAP)."""
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return "–" if v is None else str(v)
+    if x != x:
+        return "–"
+    s = f"{x:,.0f}" if abs(x) >= 1000 else (f"{x:.0f}" if x == int(x) else f"{x:.4g}")
+    return s.translate(_DOI_DAU)
+
+
+_LOCALE_VN = {"number": {"decimal": ",", "thousands": ".", "grouping": [3], "currency": ["", " ₫"]}}
+
+
+_LOCALE_DUNG = []
+
+
+def _locale_dung():
+    """Altair trên máy này nhận cấu hình locale không (kiểm một lần). Không nhận thì biểu đồ giữ cách ghi mặc định."""
+    if not _LOCALE_DUNG:
+        try:
+            import altair as alt
+            alt.Config(locale=_LOCALE_VN).to_dict()
+            _LOCALE_DUNG.append(True)
+        except Exception:
+            _LOCALE_DUNG.append(False)
+    return _LOCALE_DUNG[0]
+
+
+def bd(chart):
+    """Biểu đồ Altair ghi số kiểu Việt Nam ở trục và ô chú thích khi rê chuột (0,61; 1.234)."""
+    if not _locale_dung():
+        return chart
+    try:
+        import altair as alt
+        c = chart.copy(deep=False)
+        cfg = alt.Config() if c.config is alt.Undefined else c.config.copy(deep=True)
+        cfg.locale = _LOCALE_VN
+        c.config = cfg
+        return c
+    except Exception:
+        return chart
 
 # ---------- Bảng màu ----------
 INK, MUTED, LINE = "#E6EDF3", "#8B98A8", "#1E2733"
@@ -114,6 +181,18 @@ a.bell{text-decoration:none;cursor:pointer} a.bell:hover{border-color:var(--teal
 .strip, .bar{display:flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0 16px 0;overflow:hidden}
 .cell, .chip{flex:1 1 160px;padding:16px 20px;border-left:1px solid var(--line)}
 .cell:first-child, .chip:first-child{border-left:none}
+/* 28/11: dải ô số chia đều khi khung hẹp (6 ô thành 3 + 3), không để một ô lẻ một hàng */
+.stripw{container-type:inline-size}
+.strip{flex-wrap:nowrap}
+.strip > .cell{flex:1 1 0;min-width:0;margin:-1px 0 0 -1px;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.strip > .cell.big{flex:1.4 1 0}
+.strip .cl, .strip .cv, .strip .cn{overflow-wrap:break-word}
+@container (max-width: 640px){.strip.n4{flex-wrap:wrap} .strip.n4 > .cell, .strip.n4 > .cell.big{flex:1 1 calc(50% - 2px)}}
+@container (max-width: 800px){.strip.n5{flex-wrap:wrap} .strip.n5 > .cell, .strip.n5 > .cell.big{flex:1 1 calc(33.33% - 2px)}}
+@container (max-width: 960px){.strip.n6{flex-wrap:wrap} .strip.n6 > .cell, .strip.n6 > .cell.big{flex:1 1 calc(33.33% - 2px)}}
+@container (max-width: 1100px){.strip.n7{flex-wrap:wrap} .strip.n7 > .cell, .strip.n7 > .cell.big{flex:1 1 calc(25% - 2px)}}
+@container (max-width: 1240px){.strip.n8{flex-wrap:wrap} .strip.n8 > .cell, .strip.n8 > .cell.big{flex:1 1 calc(25% - 2px)}}
+@container (max-width: 480px){.strip{flex-wrap:wrap} .strip > .cell, .strip > .cell.big{flex:1 1 calc(50% - 2px)}}
 .cl, .chip .l{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
 .cv, .chip .v{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3;margin-top:8px}
 .cell.alert .cv, .chip.red .v{color:var(--alert)}
@@ -171,6 +250,10 @@ a.bell{text-decoration:none;cursor:pointer} a.bell:hover{border-color:var(--teal
 [data-testid="stTabs"] button[role="tab"]{font-weight:500;padding:8px 14px}
 [data-testid="stTabs"] button[aria-selected="true"]{color:#93C5FD;font-weight:600}
 [data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:8px}
+/* 28/11: nút của ô tải tệp ghi tiếng Việt (chữ "Upload" có sẵn của Streamlit) */
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"]{font-size:0 !important}
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"] > *{display:none !important}
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"]::after{content:"Chọn tệp";font-size:.875rem;line-height:1.6}
 [data-testid="stExpander"]{background:var(--panel);border-radius:10px}
 [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"]){background:var(--panel)}
 [data-testid="stVerticalBlock"][height], [data-testid="stVerticalBlockBorderWrapper"]{border-color:var(--line) !important;border-radius:12px !important}
@@ -220,7 +303,11 @@ a.bell{text-decoration:none;cursor:pointer} a.bell:hover{border-color:var(--teal
 .gl span{position:absolute;transform:translateX(-50%)} .gl span:first-child{transform:none} .gl span:last-child{transform:translateX(-100%)}
 @media (prefers-reduced-motion: reduce){.alertbar.blink, .alertbar.blink .dot, .st.nhay .d, .flow.chay .fn.lk::after,
  .flow.chay .fn.up::before, .fn.hot .fh .d, .ev.moi{animation:none}}
-@media (max-width: 1100px){.flow{grid-template-columns:repeat(5,150px);overflow-x:auto}}
+/* 28/11: sơ đồ luồng co theo khung chứa (kể cả khi mở thanh bên); chỉ cuộn ngang khi khung rất hẹp (điện thoại) */
+.floww{container-type:inline-size}
+@container (max-width: 820px){.flow{column-gap:12px;row-gap:34px} .fn{padding:9px 8px} .fh{font-size:.78rem;gap:4px}
+ .fm{font-size:.66rem} .fb{font-size:.64rem} .fn.lk::after{right:-13px;width:12px} .fn.up::before{top:-35px;height:34px}}
+@container (max-width: 560px){.flow{grid-template-columns:repeat(5,120px);overflow-x:auto}}
 """
 
 # ---------- Biểu tượng (SVG nét, theo màu chữ) ----------
@@ -274,7 +361,7 @@ def strip(items, title=None):
         for label, value, note, tone in items)
     if title:
         st.markdown(f'<div class="strip-t">{esc(title)}</div>', unsafe_allow_html=True)
-    st.markdown(f'<div class="strip">{cells}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="stripw"><div class="strip n{len(items)}">{cells}</div></div>', unsafe_allow_html=True)
 
 
 def section(title, desc=""):
@@ -410,7 +497,7 @@ def chuong_html(thap, ds):
     if thap:
         dong = "".join(
             f'<div class="bi"><span class="bd"></span><span class="bt"><b>{esc(pred)}</b> · dòng #{i}</span>'
-            f'<span class="bp">p = {p:.3f}</span></div>'.replace("p = 0.", "p = 0,").replace("p = 1.", "p = 1,")
+            f'<span class="bp">p = {so(p):.3f}</span></div>'.replace("p = 0.", "p = 0,").replace("p = 1.", "p = 1,")
             for i, pred, p in ds)
         them = (f'<div class="bm">… và {thap - len(ds)} cảnh báo khác</div>' if thap > len(ds) else "")
         than = dong + them
@@ -426,9 +513,33 @@ def chuong_html(thap, ds):
         '<a class="bf" href="/Phan_tich_va_dieu_tra" target="_self">Mở trang Điều tra cảnh báo →</a></div></details>')
 
 
-def status_bar():
+def _khoa_mo_hinh():
+    """Mô hình chính đã khóa (tách theo tệp nguồn) trong config_lock.json: (tên, 8 ký tự đầu SHA-256)."""
+    try:
+        d = os.environ.get("XAIIDS_LOCK", r"D:\doan\tach_file")
+        with open(os.path.join(d, "config_lock.json"), encoding="utf-8-sig") as f:
+            m = json.load(f).get("models", {}).get("HGB_B", {})
+        return "HGB_B", str(m.get("sha256", ""))[:8]
+    except Exception:
+        return "HGB_B", ""
+
+
+def status_bar(nhom=None):
     """Thanh trạng thái trên cùng. Khi trang Tổng quan SOC đang phát lại hoặc chạy trực tiếp, trang đó ghi trạng thái tại
-    thời điểm đang xem vào st.session_state['_sb'] và thanh này hiện đúng trạng thái đó; nếu không, đọc phiên mặc định."""
+    thời điểm đang xem vào st.session_state['_sb'] và thanh này hiện đúng trạng thái đó; nếu không, đọc phiên mặc định.
+    nhom="kiem_chung" (Kết quả cuối, Buồng kiểm chứng độc lập, Hộp đen công khai): các trang này chấm mô hình đã khóa,
+    không xem phiên gateway, nên thanh chỉ ghi mô hình đã khóa và giờ, không có mức đe dọa và chuông thông báo."""
+    if nhom == "kiem_chung":
+        ten, ma = _khoa_mo_hinh()
+        st.markdown(
+            '<div class="sbar"><span class="lab">XAI-IDS · KIỂM CHỨNG</span>' + status_chip("Mô hình đã khóa", "ok")
+            + '<span class="sbl">Mô hình</span><span class="lab" title="Mô hình chính đã khóa, huấn luyện trên tập tách '
+            f'theo tệp nguồn; SHA-256 bắt đầu bằng {esc(ma)}">{esc(ten)} · tách theo tệp'
+            + (f' · {esc(ma)}…' if ma else "") + '</span><span class="sp"></span>'
+            f'<span class="lab" title="Giờ máy chạy demo">{time.strftime("%H:%M:%S")}</span>'
+            '<span class="who"><span><div class="t">Chuyên đề tốt nghiệp</div></span></span></div>',
+            unsafe_allow_html=True)
+        return
     sb = st.session_state.get("_sb")
     if sb and time.time() - sb["ts"] < 4:
         muc, tone, k, m, thap = sb["muc"], sb["tone"], sb["k"], sb["m"], sb["thap"]
@@ -460,7 +571,7 @@ def sidebar_may():
     try:
         import psutil
         cpu = f"{psutil.cpu_percent(interval=0.1):.0f}%"
-        ram = f"{psutil.Process().memory_info().rss / 2**30:.2f} GB"
+        ram = f"{so(psutil.Process().memory_info().rss / 2**30):.2f} GB"
     except Exception:
         cpu, ram = "–", "–"
     co_mh = os.path.exists(p(MODEL_FILE))
@@ -497,7 +608,7 @@ def flow(nodes, chay=False):
             f'<div class="fh">{icon(n["icon"])}<span class="tt">{esc(n["ten"])}</span>'
             f'<span class="d" style="background:{n.get("mau", OK)};color:{n.get("mau", OK)}"></span></div>'
             f'<div class="fm">{esc(n["phu"])}</div>{bar}</div>')
-    return f'<div class="flow{" chay" if chay else ""}">' + "".join(out) + "</div>"
+    return f'<div class="floww"><div class="flow{" chay" if chay else ""}">' + "".join(out) + "</div></div>"
 
 
 def dong_ho(giay):

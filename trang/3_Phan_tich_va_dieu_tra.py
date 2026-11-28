@@ -122,13 +122,14 @@ def run_pipeline(Xo, n_raw, n_drop, n_shap_req, slow):
     n = len(Xo)
     box = st.container(border=True)
     with box:
-        st.markdown("**Đang xử lý file theo từng bước:** nạp, phân loại, xếp hàng đợi, giải thích SHAP")
+        tieu_de = st.empty()
+        tieu_de.markdown("**Đang xử lý file theo từng bước:** nạp, phân loại, xếp hàng đợi, giải thích SHAP")
         l1 = st.empty()
         b2 = st.progress(0.0, text="2. Phân loại theo lô: chờ")
         l3 = st.empty()
         b4 = st.progress(0.0, text="4. Giải thích SHAP: chờ")
         last = st.empty()
-    l1.markdown(f"**1. Nạp và kiểm tra:** xong. Đọc {n_raw:,} dòng, bỏ {n_drop:,} dòng lỗi, còn {n:,} dòng hợp lệ.")
+    l1.markdown(f"**1. Nạp và kiểm tra:** xong. Đọc {ui.so(n_raw):,} dòng, bỏ {ui.so(n_drop):,} dòng lỗi, còn {ui.so(n):,} dòng hợp lệ.")
     l3.markdown("**3. Xếp hàng đợi:** chờ")
 
     # Bước 2: phân loại theo lô
@@ -143,7 +144,7 @@ def run_pipeline(Xo, n_raw, n_drop, n_shap_req, slow):
         P[idx] = pp
         done += len(idx)
         n_al_run += int((pp.argmax(axis=1) != BEN).sum())
-        b2.progress(done / n, text=f"2. Phân loại theo lô: {done:,}/{n:,} dòng, {n_al_run:,} bị báo là tấn công")
+        b2.progress(done / n, text=f"2. Phân loại theo lô: {ui.so(done):,}/{ui.so(n):,} dòng, {ui.so(n_al_run):,} bị báo là tấn công")
         if slow:
             time.sleep(0.12)
 
@@ -156,8 +157,8 @@ def run_pipeline(Xo, n_raw, n_drop, n_shap_req, slow):
     order = order[np.argsort(pm[order], kind="stable")]
     n_al = len(order)
     cnt = [int((lvl[order] == k_).sum()) for k_ in range(3)]
-    l3.markdown(f"**3. Xếp hàng đợi:** {n_al:,} cảnh báo vào hàng đợi, độ tin cậy thấp xếp trước "
-                f"(Cần xem xét {cnt[0]:,}, Khá chắc {cnt[1]:,}, Rất chắc {cnt[2]:,}).")
+    l3.markdown(f"**3. Xếp hàng đợi:** {ui.so(n_al):,} cảnh báo vào hàng đợi, độ tin cậy thấp xếp trước "
+                f"(Cần xem xét {ui.so(cnt[0]):,}, Khá chắc {ui.so(cnt[1]):,}, Rất chắc {ui.so(cnt[2]):,}).")
     if slow:
         time.sleep(0.4)
 
@@ -181,10 +182,11 @@ def run_pipeline(Xo, n_raw, n_drop, n_shap_req, slow):
                                              f"4. Giải thích SHAP: {j + 1}/{k_total} cảnh báo, còn khoảng {left:.0f} giây"))
         top = int(np.argmax(np.abs(v)))
         last.caption(f"Vừa giải thích cảnh báo #{rid}: nghi là {CL[int(pi[pos])]}, đặc trưng ảnh hưởng nhiều nhất là "
-                     f"{FEATS[top]} (SHAP {v[top]:+.2f}), tính trong {ms:.0f} ms.")
+                     f"{FEATS[top]} (SHAP {ui.so(v[top]):+.2f}), tính trong {ms:.0f} ms.")
     shap_total_s = time.perf_counter() - t_all
+    tieu_de.markdown("**Đã xử lý xong file (4/4 bước):** nạp, phân loại, xếp hàng đợi, giải thích SHAP")
     if k_total:
-        last.caption(f"Xong. Đã giải thích {k_total}/{n_al:,} cảnh báo đầu hàng đợi; các cảnh báo còn lại được giải thích khi bạn bấm vào dòng.")
+        last.caption(f"Xong. Đã giải thích {k_total}/{ui.so(n_al):,} cảnh báo đầu hàng đợi; các cảnh báo còn lại được giải thích khi bạn bấm vào dòng.")
     return {"P": P, "classify_ms": float(sum(cms)), "chunk_ms": cms, "n": n, "n_raw": n_raw, "n_drop": n_drop,
             "n_alert": n_al, "levels": cnt, "shap": sh, "shap_ms": ems, "shap_total_s": shap_total_s,
             "k_shap": k_total, "slow": bool(slow)}
@@ -216,13 +218,13 @@ missing = [f for f in FEATS if f not in raw.columns]
 if missing:
     st.error("File thiếu các cột: " + ", ".join(missing)); st.stop()
 if len(raw) > MAX_ROWS:
-    st.sidebar.warning(f"Chỉ xử lý {MAX_ROWS:,} dòng đầu.")
+    st.sidebar.warning(f"Chỉ xử lý {ui.so(MAX_ROWS):,} dòng đầu.")
     raw = raw.iloc[:MAX_ROWS]
 raw = raw.reset_index(drop=True)
 X = raw[FEATS].apply(pd.to_numeric, errors="coerce")
 ok = np.isfinite(X.to_numpy(dtype="float64")).all(axis=1)
 if (~ok).any():
-    st.sidebar.warning(f"Bỏ {int((~ok).sum()):,} dòng có giá trị thiếu hoặc vô hạn.")
+    st.sidebar.warning(f"Bỏ {ui.so(int((~ok).sum())):,} dòng có giá trị thiếu hoặc vô hạn.")
 Xo = X[ok].astype("float32")
 if len(Xo) == 0:
     st.error("Không còn dòng hợp lệ."); st.stop()
@@ -259,7 +261,7 @@ def zmat(Xin):
 ui.header("Điều tra cảnh báo",
           "Xem hàng đợi cảnh báo theo độ tin cậy, đọc giải thích và ghi quyết định của bạn vào nhật ký. "
           "SHAP là phương pháp giải thích chính; LIME chỉ để đối chiếu.",
-          [("Mô hình", ui.MAIN), ("File đang mở", fname), ("Số dòng", f"{len(Xo):,}")])
+          [("Mô hình", ui.MAIN), ("File đang mở", fname), ("Số dòng", f"{ui.so(len(Xo)):,}")])
 
 if use_pipe and pkey not in pipes:
     pipes[pkey] = run_pipeline(Xo, len(raw), int((~ok).sum()), pp_n, pp_slow)
@@ -307,7 +309,7 @@ with st.sidebar:
     st.divider()
     st.subheader("Thông số hệ thống")
     try:
-        st.write(f"Kích thước mô hình: **{os.path.getsize(ui.p(ui.MODEL_FILE)) / 2**20:.1f} MB**")
+        st.write(f"Kích thước mô hình: **{ui.so(os.path.getsize(ui.p(ui.MODEL_FILE)) / 2**20):.1f} MB**")
     except Exception:
         pass
     try:
@@ -315,7 +317,7 @@ with st.sidebar:
         st.write(f"RAM của tiến trình: **{psutil.Process().memory_info().rss / 1e6:.0f} MB**")
     except Exception:
         st.caption("Chưa cài psutil nên chưa đo được RAM (pip install psutil).")
-    st.write(f"Phân loại cả lô: **{batch_ms:.0f} ms** ({batch_ms / len(res):.3f} ms/dòng)")
+    st.write(f"Phân loại cả lô: **{batch_ms:.0f} ms** ({ui.so(batch_ms / len(res)):.3f} ms/dòng)")
     st.caption("Đo trên máy chủ web (dùng chung cho mọi người xem) tại thời điểm hiện tại. RAM gồm cả Streamlit, SHAP và dữ liệu đang nạp, "
                "không phải mức tối thiểu để chạy mô hình.")
 
@@ -323,14 +325,14 @@ with st.sidebar:
 st.markdown(f"""
 <div class="steps">
   <span class="step on">1. Đã nạp: {fname}</span> →
-  <span class="step on">2. Đã phân tích {len(res):,} dòng</span> →
+  <span class="step on">2. Đã phân tích {ui.so(len(res)):,} dòng</span> →
   <span class="step on">3. Điều tra: đã xử lý {n_done}/{n_alert}</span>
 </div>
 <div class="bar">
-  <div class="chip"><div class="l">Dòng</div><div class="v">{len(res):,}</div></div>
-  <div class="chip red"><div class="l">Cảnh báo</div><div class="v">{n_alert:,}</div></div>
-  <div class="chip"><div class="l">Cần xem xét</div><div class="v">{n_review:,}</div></div>
-  <div class="chip"><div class="l">Thời gian phân loại (cả lô)</div><div class="v">{batch_ms:,.0f} ms</div></div>
+  <div class="chip"><div class="l">Dòng</div><div class="v">{ui.so(len(res)):,}</div></div>
+  <div class="chip red"><div class="l">Cảnh báo</div><div class="v">{ui.so(n_alert):,}</div></div>
+  <div class="chip"><div class="l">Cần xem xét</div><div class="v">{ui.so(n_review):,}</div></div>
+  <div class="chip"><div class="l">Thời gian phân loại (cả lô)</div><div class="v">{ui.so(batch_ms):,.0f} ms</div></div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -342,19 +344,19 @@ if pipe is not None:
         st.dataframe(pd.DataFrame({
             "Bước": ["1. Nạp và kiểm tra", "2. Phân loại theo lô", "3. Xếp hàng đợi", "4. Giải thích SHAP"],
             "Kết quả": [
-                f"{pipe['n_raw']:,} dòng đọc được, {pipe['n_drop']:,} bỏ, {pipe['n']:,} hợp lệ",
-                f"{len(cm_)} lô, {pipe['n_alert']:,} dòng bị báo là tấn công",
-                f"{pipe['n_alert']:,} cảnh báo (Cần xem xét {pipe['levels'][0]:,}, Khá chắc {pipe['levels'][1]:,}, Rất chắc {pipe['levels'][2]:,}), tin cậy thấp xếp trước",
-                f"{pipe['k_shap']:,}/{pipe['n_alert']:,} cảnh báo đầu hàng đợi đã giải thích sẵn",
+                f"{ui.so(pipe['n_raw']):,} dòng đọc được, {ui.so(pipe['n_drop']):,} bỏ, {ui.so(pipe['n']):,} hợp lệ",
+                f"{len(cm_)} lô, {ui.so(pipe['n_alert']):,} dòng bị báo là tấn công",
+                f"{ui.so(pipe['n_alert']):,} cảnh báo (Cần xem xét {ui.so(pipe['levels'][0]):,}, Khá chắc {ui.so(pipe['levels'][1]):,}, Rất chắc {ui.so(pipe['levels'][2]):,}), tin cậy thấp xếp trước",
+                f"{ui.so(pipe['k_shap']):,}/{ui.so(pipe['n_alert']):,} cảnh báo đầu hàng đợi đã giải thích sẵn",
             ],
             "Thời gian": [
                 "—",
-                f"tổng {pipe['classify_ms']:.0f} ms, trung vị {np.median(cm_):.1f} ms mỗi lô",
+                f"tổng {pipe['classify_ms']:.0f} ms, trung vị {ui.so(np.median(cm_)):.1f} ms mỗi lô",
                 "—",
-                (f"trung vị {np.median(sm_):.0f} ms mỗi cảnh báo, tổng {pipe['shap_total_s']:.1f} giây" if sm_ else "—"),
+                (f"trung vị {np.median(sm_):.0f} ms mỗi cảnh báo, tổng {ui.so(pipe['shap_total_s']):.1f} giây" if sm_ else "—"),
             ]}), hide_index=True)
         st.caption("File được xử lý theo lô trong một tiến trình của trang này; gateway thật chạy ở trang Gateway trực tiếp. "
-                   + ("Khi bật chạy chậm, trang chờ thêm 0.12 giây giữa các lô chỉ để dễ quan sát; thời gian ở bảng là thời gian mô hình thật. "
+                   + ("Khi bật chạy chậm, trang chờ thêm 0,12 giây giữa các lô chỉ để dễ quan sát; thời gian ở bảng là thời gian mô hình thật. "
                       if pipe["slow"] else "")
                    + "Muốn xem lại từng bước, bấm Chạy lại quy trình ở thanh bên.")
 
@@ -362,8 +364,8 @@ if pipe is not None:
 try:
     R = json.load(open(ui.p("test_results.json"), encoding="utf-8"))
     mm = R["models"][R["main_model"]]
-    st.caption(f"Mô hình {R['main_model']}: trên toàn bộ test cũ chia theo dòng ({R['test_rows']:,} dòng, thăm dò) Macro-F1 = {mm['macro_f1']:.4f}, "
-               f"báo động giả (FAR) = {mm['false_alarm_rate'] * 100:.2f}%, tỷ lệ phát hiện = {mm['detection_rate'] * 100:.2f}%. "
+    st.caption(f"Mô hình {R['main_model']}: trên toàn bộ test cũ chia theo dòng ({ui.so(R['test_rows']):,} dòng, thăm dò) Macro-F1 = {ui.so(mm['macro_f1']):.4f}, "
+               f"báo động giả (FAR) = {ui.so(mm['false_alarm_rate'] * 100):.2f}%, tỷ lệ phát hiện = {ui.so(mm['detection_rate'] * 100):.2f}%. "
                "Kết quả trên một file nhỏ có thể lệch nhiều so với các số này. Đánh giá cuối (test tách theo tệp) ở trang Kết quả cuối.")
 except Exception:
     pass
@@ -375,7 +377,7 @@ if has_label:
     with st.expander("Đối chiếu với nhãn trong file (chỉ áp dụng cho file đang chọn)"):
         acc = float((res.true == res.pred).mean())
         isb = res.true == "Benign"
-        msg = f"Độ chính xác trên file này: {acc * 100:.2f}%."
+        msg = f"Độ chính xác trên file này: {ui.so(acc * 100):.2f}%."
         if isb.any():
             msg += f" Benign bị báo là tấn công: {int(res.alert[isb].sum())}/{int(isb.sum())}."
         st.write(msg)
@@ -391,17 +393,18 @@ if has_label:
             rep = rep.loc[labs + ["macro avg"], ["precision", "recall", "f1-score", "support"]]
             rep.index = labs + [f"Trung bình macro ({len(labs)} lớp có trong file)"]
             rep.columns = ["Precision", "Recall", "F1", "Số dòng"]
-            st.dataframe(rep.style.format({"Precision": "{:.3f}", "Recall": "{:.3f}", "F1": "{:.3f}", "Số dòng": "{:,.0f}"}))
+            st.dataframe(rep.style.format({"Precision": "{:.3f}", "Recall": "{:.3f}", "F1": "{:.3f}", "Số dòng": "{:,.0f}"},
+                                          **ui.VN))
             ghi = []
             if vang:
                 ghi.append("Lớp không có dòng nào trong file nên không có trong bảng và không tính vào trung bình: "
                            + ", ".join(vang) + ".")
                 n_vang = int(res.pred.isin(vang).sum())
                 if n_vang:
-                    ghi.append(f"Có {n_vang:,} dòng bị đoán là lớp không có trong file; các dòng này đã tính là sai "
+                    ghi.append(f"Có {ui.so(n_vang):,} dòng bị đoán là lớp không có trong file; các dòng này đã tính là sai "
                                "ở cột Recall của lớp thật.")
             if ngoai:
-                ghi.append(f"Có {int(res.true.isin(ngoai).sum()):,} dòng mang nhãn không thuộc các lớp của mô hình ("
+                ghi.append(f"Có {ui.so(int(res.true.isin(ngoai).sum())):,} dòng mang nhãn không thuộc các lớp của mô hình ("
                            + ", ".join(ngoai[:8]) + "), không có trong bảng.")
             if ghi:
                 st.caption(" ".join(ghi))
@@ -424,10 +427,10 @@ if n_alert:
              .add_params(pick).properties(height=max(170, 34 * len(vc))))
     st.markdown("**Cảnh báo theo loại tấn công** (bấm vào một cột để lọc hàng đợi bên dưới)")
     try:
-        evc = st.altair_chart(chart, on_select="rerun", key="cls_chart", width="stretch")
+        evc = st.altair_chart(ui.bd(chart), on_select="rerun", key="cls_chart", width="stretch")
         picked = [d["label"] for d in evc.selection.get("cls", [])]
     except Exception:
-        st.altair_chart(chart, width="stretch")
+        st.altair_chart(ui.bd(chart), width="stretch")
 
 # ---------- Hàng đợi (trái) và khu điều tra (phải) ----------
 left, right = st.columns([2, 3], gap="large")
@@ -449,29 +452,28 @@ with left:
     q = q.sort_values(["done", "p_max"], ascending=[True, True]).reset_index(drop=True)
 
     if only_todo:
-        dem = f"{len(q):,} cảnh báo chưa xử lý (đã ẩn {n_xl_q:,} cảnh báo đã có quyết định)"
+        dem = f"{ui.so(len(q)):,} cảnh báo chưa xử lý (đã ẩn {ui.so(n_xl_q):,} cảnh báo đã có quyết định)"
     elif n_xl_q:
-        dem = f"{len(q):,} cảnh báo, trong đó {n_xl_q:,} đã có quyết định (dấu ✓ ở cột Xử lý, xếp cuối hàng đợi)"
+        dem = f"{ui.so(len(q)):,} cảnh báo, trong đó {ui.so(n_xl_q):,} đã có quyết định (dấu ✓ ở cột Xử lý, xếp cuối hàng đợi)"
     else:
-        dem = f"{len(q):,} cảnh báo, chưa cảnh báo nào có quyết định"
+        dem = f"{ui.so(len(q)):,} cảnh báo, chưa cảnh báo nào có quyết định"
     st.caption(dem + ". Độ tin cậy thấp xếp trước. Bấm vào một dòng để điều tra.")
     # 25/11: bỏ ba con số 62/82/99% viết cố định (không có tệp kết quả nào chứng minh); khi file có nhãn thì tính ngay trên file.
-    cap_mtc = ("Mức tin cậy lấy từ xác suất của mô hình: Cần xem xét khi xác suất cao nhất dưới 0.6 hoặc lớp đứng thứ hai "
-               "trên 0.25 (mô hình phân vân giữa hai loại); Khá chắc từ 0.6 đến dưới 0.9; Rất chắc từ 0.9.")
+    cap_mtc = ("Mức tin cậy lấy từ xác suất của mô hình: Cần xem xét khi xác suất cao nhất dưới 0,6 hoặc lớp đứng thứ hai "
+               "trên 0,25 (mô hình phân vân giữa hai loại); Khá chắc từ 0,6 đến dưới 0,9; Rất chắc từ 0,9.")
     if has_label:
         tl = []
         for lv in LEVELS:
             m_lv = res.alert & (res.level == lv)
             if int(m_lv.sum()):
                 tl.append(f"{lv} {float((res.true[m_lv] == res.pred[m_lv]).mean()) * 100:.0f}% "
-                          f"({int(m_lv.sum()):,} cảnh báo)")
+                          f"({ui.so(int(m_lv.sum())):,} cảnh báo)")
         m_xx = res.alert & (res.level == "Cần xem xét")
         if tl:
             cap_mtc += " Trên file này, tỷ lệ đoán đúng loại theo từng mức: " + ", ".join(tl) + "."
         if int(m_xx.sum()):
             cap_mtc += (f" Trong các cảnh báo Cần xem xét, {float((res.true[m_xx] != 'Benign').mean()) * 100:.0f}% "
                         "là tấn công thật.")
-    st.caption(cap_mtc)
     view = pd.DataFrame({
         "Mã": q.row_id.to_numpy(),
         "Xử lý": np.where(q.done, "✓", ""),
@@ -481,8 +483,9 @@ with left:
     })
     if pipe is not None:
         view["SHAP"] = np.where(q.row_id.map(lambda r_: int(r_) in shap_pre).to_numpy(), "Đã giải thích", "—")
+    st.markdown('<div style="height:4px"></div>', unsafe_allow_html=True)   # 28/11: chừa chỗ cho thanh công cụ của bảng
     ev = st.dataframe(
-        view, hide_index=True, height=520,
+        view, hide_index=True, height=520, width="stretch",
         on_select="rerun", selection_mode="single-row",
         column_config={
             "Mã": st.column_config.NumberColumn("Mã", format="%d", width="small"),
@@ -491,6 +494,7 @@ with left:
             "Tin cậy (%)": st.column_config.ProgressColumn("Tin cậy (%)", min_value=0, max_value=100, format="%.0f"),
         },
     )
+    st.caption(cap_mtc)
     rows = ev.selection.rows
     if rows and not st.session_state.pop("skip_sel", False) and rows[0] < len(q):
         st.session_state["sel_id"] = (fname, int(q.row_id.iloc[rows[0]]))
@@ -522,11 +526,11 @@ with right:
         with a:
             st.markdown("**Xác suất theo lớp**")
             pdf = pr.head(5).rename_axis("label").reset_index(name="p")
-            st.altair_chart(alt.Chart(pdf).mark_bar(cornerRadiusEnd=4).encode(
+            st.altair_chart(ui.bd(alt.Chart(pdf).mark_bar(cornerRadiusEnd=4).encode(
                 y=alt.Y("label:N", sort="-x", title=None),
                 x=alt.X("p:Q", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%"), title=None),
                 color=alt.condition(alt.datum.label == "Benign", alt.value(ui.OK), alt.value(ui.ALERT)),
-                tooltip=["label", alt.Tooltip("p:Q", format=".1%")]).properties(height=190),
+                tooltip=["label", alt.Tooltip("p:Q", format=".1%")]).properties(height=190)),
                 width="stretch")
         with b:
             desc, tip = INFO.get(r0.pred, ("", ""))
@@ -546,8 +550,8 @@ with right:
             v = sv[0, :, CL.index(r0.pred)]
         o = np.argsort(-np.abs(v))[:TOPK]
         vals = row.iloc[0].to_numpy()
-        lines = [f"- **{VI.get(FEATS[i], FEATS[i])}** (`{FEATS[i]}` = {vals[i]:.4g}) "
-                 f"{'đẩy về' if v[i] > 0 else 'kéo ngược khỏi'} {r0.pred} (SHAP {v[i]:+.2f})" for i in o[:5]]
+        lines = [f"- **{VI.get(FEATS[i], FEATS[i])}** (`{FEATS[i]}` = {ui.so(vals[i]):.4g}) "
+                 f"{'đẩy về' if v[i] > 0 else 'kéo ngược khỏi'} {r0.pred} (SHAP {ui.so(v[i]):+.2f})" for i in o[:5]]
         st.markdown(f"**Vì sao hệ thống nghi là {r0.pred}?** (5 đặc trưng ảnh hưởng nhiều nhất, "
                     f"tính trong {ex_ms:.0f} ms{', đã giải thích sẵn trong quy trình' if pre is not None else ''})\n\n" + "\n".join(lines))
         st.caption("SHAP là phương pháp giải thích chính: TreeSHAP tính chính xác giá trị Shapley cho mô hình cây, "
@@ -560,18 +564,18 @@ with right:
             t = pd.DataFrame({"Đặc trưng": [FEATS[i] for i in o], "SHAP": v[o], "Giá trị": vals[o]}).set_index("Đặc trưng")
             tb = pd.DataFrame({"feature": [str(x) for x in t.index], "shap": [float(x) for x in t["SHAP"]]})
             st.altair_chart(
-                alt.Chart(tb).mark_bar(cornerRadiusEnd=3).encode(
+                ui.bd(alt.Chart(tb).mark_bar(cornerRadiusEnd=3).encode(
                     y=alt.Y("feature:N", sort=alt.EncodingSortField("shap", op="max", order="descending"), title=None),
                     x=alt.X("shap:Q", title="Đóng góp SHAP"),
                     color=alt.condition(alt.datum.shap > 0, alt.value(ui.ALERT), alt.value(ui.TEAL)),
-                    tooltip=["feature", "shap"]).properties(height=max(180, 34 * len(tb))),
+                    tooltip=["feature", alt.Tooltip("shap:Q", format="+.4f")]).properties(height=max(180, 34 * len(tb)))),
                 width="stretch")
             st.caption("Đỏ: đẩy dự đoán về nhãn này. Xanh: kéo ngược khỏi nhãn này.")
-            st.dataframe(t, column_config={"SHAP": st.column_config.NumberColumn("SHAP", format="%.4f")})
+            st.dataframe(t.style.format({"SHAP": lambda x_: f"{ui.so(x_):+.4f}", "Giá trị": ui.so_gon}), width="stretch")
 
         # ---------- LIME (tính khi bấm nút) ----------
         with st.expander("Đối chiếu với LIME (phương pháp phụ)"):
-            st.caption("LIME dựng một mô hình tuyến tính cục bộ quanh cảnh báo này từ 2,000 điểm nhiễu loạn ngẫu nhiên, "
+            st.caption("LIME dựng một mô hình tuyến tính cục bộ quanh cảnh báo này từ 2.000 điểm nhiễu loạn ngẫu nhiên, "
                        "nên kết quả thay đổi theo seed. Chỉ dùng để đối chiếu với SHAP, không dùng để kết luận. "
                        "Chậm hơn SHAP nên chỉ tính khi bạn bấm nút.")
             lkey = f"lime|{fname}|{sel}"
@@ -596,15 +600,15 @@ with right:
                     "Đặc trưng": [FEATS[i] for i in l5],
                     "Quy tắc LIME": lr["rule"][:5],
                     "Trọng số": lr["w"][:5],
-                    "Có trong top 5 SHAP": ["Có" if i in s5 else "Không" for i in l5]}), hide_index=True,
-                    column_config={"Trọng số": st.column_config.NumberColumn("Trọng số", format="%.4f")})
-                st.markdown(f"Độ trùng top 5 giữa SHAP và LIME (Jaccard@5): **{jac:.2f}**. "
+                    "Có trong top 5 SHAP": ["Có" if i in s5 else "Không" for i in l5]}).style.format(
+                    {"Trọng số": lambda x_: f"{ui.so(x_):+.4f}"}), hide_index=True, width="stretch")
+                st.markdown(f"Độ trùng top 5 giữa SHAP và LIME (Jaccard@5): **{ui.so(jac):.2f}**. "
                             f"Thời gian tính: LIME {lr['ms']:.0f} ms, SHAP {ex_ms:.0f} ms.")
-                cap = ("Trọng số dương nghĩa là đặc trưng đẩy về nhãn dự đoán. Cấu hình: 2,000 mẫu, dữ liệu nền 5,000 dòng "
+                cap = ("Trọng số dương nghĩa là đặc trưng đẩy về nhãn dự đoán. Cấu hình: 2.000 mẫu, dữ liệu nền 5.000 dòng "
                        "của tập train, seed 42, tham số mặc định của thư viện lime. Độ trùng thấp không cho biết phương pháp nào đúng.")
                 try:
                     jm = json.load(open(ui.p("lime_jaccard_results.json"), encoding="utf-8"))["summary"]["j5_mean"]
-                    cap += f" Trung bình ngoại tuyến trên các mẫu đã đo: Jaccard@5 = {jm:.2f}."
+                    cap += f" Trung bình ngoại tuyến trên các mẫu đã đo: Jaccard@5 = {ui.so(jm):.2f}."
                 except Exception:
                     pass
                 st.caption(cap)
@@ -628,10 +632,10 @@ with right:
             })
             if has_label:
                 simdf["Nhãn trong file"] = res.true.to_numpy()[nn]
-            st.dataframe(simdf, hide_index=True, column_config={
+            st.dataframe(simdf.style.format({"Khoảng cách": "{:.4f}"}, **ui.VN), hide_index=True, width="stretch", column_config={
                 "Mã": st.column_config.NumberColumn("Mã", format="%d"),
                 "Tin cậy (%)": st.column_config.ProgressColumn("Tin cậy (%)", min_value=0, max_value=100, format="%.0f"),
-                "Khoảng cách": st.column_config.NumberColumn("Khoảng cách", format="%.4f"),
+                "Khoảng cách": st.column_config.NumberColumn("Khoảng cách"),
             })
             same = int((pred_arr[nn] == r0.pred).sum())
             st.caption(f"{same}/5 dòng gần nhất cũng được dự đoán là {r0.pred}. Khoảng cách tính trên các đặc trưng "
@@ -662,8 +666,9 @@ with right:
                     f"SHAP #{sel} ({r0.pred})": v[oo],
                     f"SHAP #{other} ({r1.pred})": v1[oo],
                 })
-                st.dataframe(cmp_df, hide_index=True, column_config={
-                    c_: st.column_config.NumberColumn(c_, format="%.4f") for c_ in cmp_df.columns if c_.startswith("SHAP")})
+                st.dataframe(cmp_df.style.format({c_: ((lambda x_: f"{ui.so(x_):+.4f}") if c_.startswith("SHAP") else ui.so_gon)
+                                                  for c_ in cmp_df.columns if c_ != "Đặc trưng"}),
+                             hide_index=True, width="stretch")
                 st.caption("Hai cảnh báo " + ("cùng" if r0.pred == r1.pred else "khác") + " loại dự đoán. "
                            "SHAP mỗi cảnh báo tính cho lớp mà mô hình dự đoán; chỉ so sánh độ lớn giữa hai cảnh báo khi cùng lớp.")
 
@@ -713,9 +718,10 @@ with st.expander("Nhật ký quyết định đã lưu"):
         bang_nk = bang_nk.rename(columns={"time": "Thời điểm", "file": "File", "row_id": "Mã cảnh báo", "pred": "Dự đoán",
                                           "level": "Mức", "p": "Tin cậy (%)", "decision": "Quyết định", "note": "Ghi chú",
                                           "nguon": "Nguồn"})
-        st.dataframe(bang_nk, hide_index=True, column_config={
+        st.dataframe(bang_nk.style.format({"Tin cậy (%)": "{:.1f}"} if "Tin cậy (%)" in bang_nk.columns else {}, **ui.VN),
+                     hide_index=True, width="stretch", column_config={
             "Mã cảnh báo": st.column_config.NumberColumn("Mã cảnh báo", format="%d"),
-            "Tin cậy (%)": st.column_config.NumberColumn("Tin cậy (%)", format="%.1f")})
+            "Tin cậy (%)": st.column_config.NumberColumn("Tin cậy (%)")})
         if WEB:
             data_nk = "".join(json.dumps({k_: v_ for k_, v_ in e_.items() if k_ != "nguon"}, ensure_ascii=False) + "\n"
                               for e_ in dec_all).encode("utf-8")

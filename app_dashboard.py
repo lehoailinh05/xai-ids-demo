@@ -57,9 +57,10 @@ nav = st.navigation(pages)
 
 
 @st.fragment(run_every=1)
-def thanh_trang_thai():
-    """Thanh trạng thái tự cập nhật mỗi giây (đồng hồ, mức đe dọa, chế độ gateway) mà không chạy lại cả trang."""
-    ui.status_bar()
+def thanh_trang_thai(nhom=None):
+    """Thanh trạng thái tự cập nhật mỗi giây (đồng hồ, mức đe dọa, chế độ gateway) mà không chạy lại cả trang.
+    (gom_demo_len_web, 28/11) Nhóm Kiểm chứng có thanh riêng: mô hình đã khóa, không có mức đe dọa và chuông."""
+    ui.status_bar(nhom)
 
 
 @st.fragment(run_every=2)
@@ -67,7 +68,7 @@ def the_may():
     ui.sidebar_may()
 
 
-thanh_trang_thai()
+thanh_trang_thai("kiem_chung" if nav.title in {x.title for x in pages.get("Kiểm chứng", [])} else None)
 with st.sidebar:
     the_may()
 nav.run()

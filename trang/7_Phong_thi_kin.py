@@ -24,6 +24,16 @@ KHO = os.path.join(PT, "that")
 NHAT_KY = os.path.join(KHO, "nhat_ky.jsonl")
 NIST_DIR = os.path.join(PT, "nist")
 KIEM_TRA = os.path.join(PT, "kiem_tra_phong_thi.py")
+_GOC_APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def ngan(s):
+    """28/11: hiện đường dẫn ngắn: bỏ thư mục chứa ứng dụng trên máy chạy (vd /mount/src/xai-ids-demo/ trên web)."""
+    s = str(s)
+    for goc, thay in ((_GOC_APP, "."), (tempfile.gettempdir(), "<thư mục tạm>")):
+        for sep in {os.sep, "/"}:
+            s = s.replace(goc + sep, thay + sep)
+    return s
 GHI_CHU = os.path.join(PT, "ghi_chu_thi_that.json")
 MAU_NIST = re.compile(r"^nist-(\d+)-(\d+):([0-9A-Fa-f]{128})$")
 LOP4 = ["Benign", "DDoS", "DoS", "Mirai"]
@@ -206,11 +216,11 @@ with tabs["Kết quả từng lần"]:
     dl = df.melt(id_vars=["lan"], value_vars=cot_r, var_name="Lớp", value_name="Recall")
     dl["Lớp"] = dl["Lớp"].str.replace("recall_", "", regex=False)
     st.altair_chart(
-        alt.Chart(dl).mark_line(point=True).encode(
+        ui.bd(alt.Chart(dl).mark_line(point=True).encode(
             x=alt.X("lan:O", title="Lần thi", axis=alt.Axis(labelAngle=0)),
             y=alt.Y("Recall:Q", scale=alt.Scale(domain=[0, 1])),
             color=alt.Color("Lớp:N", scale=alt.Scale(domain=LOP4, range=["#9AA7B4", ui.TEAL, ui.ALERT, ui.OK])),
-            tooltip=[alt.Tooltip("lan:O", title="Lần"), "Lớp", alt.Tooltip("Recall:Q", format=".4f")]).properties(height=300),
+            tooltip=[alt.Tooltip("lan:O", title="Lần"), "Lớp", alt.Tooltip("Recall:Q", format=".4f")]).properties(height=300)),
         width="stretch")
     ui.note("Các lần rất sát nhau vì 20 đề đều trộn từ cùng 31 tệp nguồn. Độ lệch nhỏ chỉ phản ánh việc rút dòng, không phản ánh "
             "khác biệt giữa các tệp, nên các lần thi không phải các tập test độc lập.")
@@ -239,12 +249,12 @@ with tabs["So với diễn tập"]:
                            for c in LOP4 if f"recall_{c}" in tk and f"recall_{c}" in df.columns
                            for ng, val in ((NGUON[0], tk[f"recall_{c}"]["trung_binh"]), (NGUON[1], d10[f"recall_{c}"].mean()))])
         st.altair_chart(
-            alt.Chart(bd).mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
+            ui.bd(alt.Chart(bd).mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
                 x=alt.X("Lớp:N", sort=LOP4, title=None, axis=alt.Axis(labelAngle=0)),
                 xOffset=alt.XOffset("Nguồn đề:N", sort=NGUON),
                 y=alt.Y("Recall:Q", scale=alt.Scale(domain=[0, 1])),
                 color=alt.Color("Nguồn đề:N", scale=alt.Scale(domain=NGUON, range=["#9AA7B4", ui.TEAL])),
-                tooltip=["Lớp", "Nguồn đề", alt.Tooltip("Recall:Q", format=".4f")]).properties(height=320),
+                tooltip=["Lớp", "Nguồn đề", alt.Tooltip("Recall:Q", format=".4f")]).properties(height=320)),
             width="stretch")
         chenh = {c: d10[f"recall_{c}"].mean() - tk[f"recall_{c}"]["trung_binh"]
                  for c in LOP4 if f"recall_{c}" in tk and f"recall_{c}" in df.columns}
@@ -333,9 +343,9 @@ with tabs["Kiểm tra độc lập"]:
     kiem_tep = st.checkbox("Tính lại mã băm các tệp đề, kết quả, dự đoán và mô hình (--kiem-tep)", value=True, key="pt_tep")
     them = ((["--kiem-tep"] if kiem_tep else []) + (["--ma-niem-phong", np_nhap.strip()] if np_nhap.strip() else [])
             + (["--ma-cuoi", cuoi_nhap.strip()] if cuoi_nhap.strip() else []))
-    st.code("python " + " ".join([KIEM_TRA, KHO] + them), language="text")
+    st.code(ngan("python " + " ".join([KIEM_TRA, KHO] + them)), language="text")
     if not os.path.exists(KIEM_TRA):
-        ui.note(f"Không thấy {KIEM_TRA}.", "warn")
+        ui.note(f"Không thấy {ngan(KIEM_TRA)}.", "warn")
     elif st.button("Chạy kiểm tra", type="primary", key="pt_chay"):
         with st.spinner("Đang kiểm tra..."):
             st.session_state["pt_kq"] = chay_kiem_tra(KHO, them)
@@ -347,7 +357,7 @@ with tabs["Kiểm tra độc lập"]:
                       ("LƯU Ý", str(k[2]), "", "warn" if k[2] else "ok"), ("Kết luận", "KHỚP TOÀN BỘ", "", "ok")])
         else:
             ui.alert_bar("CÓ SAI LỆCH: xem các dòng [SAI] trong kết quả bên dưới", blink=False)
-        st.code(out, language="text")
+        st.code(ngan(out), language="text")
 
 # ------------------------------------------------------------------ thử sửa nhật ký
 with tabs["Thử sửa nhật ký"]:
@@ -399,7 +409,7 @@ with tabs["Thử sửa nhật ký"]:
         ui.note(f"Nhật ký gốc: SHA-256 trước {r['goc_truoc'][:16]}…, sau {r['goc_sau'][:16]}…, "
                 + ("không đổi." if giong else "ĐÃ ĐỔI, dừng lại và kiểm tra ngay."), "ok" if giong else "alert")
         with st.expander("Toàn bộ kết quả của script trên bản sao"):
-            st.code(r["out"], language="text")
+            st.code(ngan(r["out"]), language="text")
     ui.note("Phép thử này chỉ sửa một dòng nên móc xích bị đứt và script phát hiện ngay. Nếu toàn bộ nhật ký và giấy chứng "
             "nhận bị viết lại cho khớp nhau, chỉ đối chiếu với mã dòng cuối đã được lưu giữ độc lập từ trước mới phát hiện "
             "được; tình huống này đã được thử ở bước thử phá (thẻ Cách thi và giới hạn).")

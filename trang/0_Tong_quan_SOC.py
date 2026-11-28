@@ -37,7 +37,7 @@ if os.path.exists(ui.p("nhat_ky_quyet_dinh.jsonl")):
     with open(ui.p("nhat_ky_quyet_dinh.jsonl"), encoding="utf-8") as f:
         QD = [json.loads(x) for x in f if x.strip()]
 KHOA = any(q.get("ten") == "khoa_cau_hinh" for q in QD)
-f4 = lambda x: f"{x:.4f}" if isinstance(x, (int, float)) else "–"
+f4 = lambda x: f"{ui.so(x):.4f}" if isinstance(x, (int, float)) else "–"
 KY_NGAN = next((v for k_, v in (("_sqrtw", "trọng số √balanced"), ("_cw", "trọng số balanced"), ("_smote", "SMOTE"))
                 if ui.MAIN.endswith(k_)), "trọng số balanced" if ui.MAIN in ("DecisionTree", "RandomForest") else "không")
 SO_SU_KIEN = 14          # số dòng trong luồng sự kiện
@@ -47,7 +47,7 @@ ui.header("Trung tâm giám sát",
           "Gateway phát lại vector đặc trưng đã trích sẵn của tập test cũ (chia theo dòng), phân loại từng dòng bằng ML và giải thích cảnh báo bằng SHAP. "
           "Chạy gateway ngay tại đây, hoặc chiếu lại một phiên đã ghi đúng nhịp thời gian. Độ trễ là thời gian suy luận trên máy chạy gateway (phiên ghi sẵn: PC của nhóm; chạy trên web: máy chủ web dùng chung), "
           "một luồng CPU; chưa gồm bắt gói và trích đặc trưng.",
-          [("Mô hình", ui.MAIN), ("Dòng test", f"{TR.get('test_rows', 0):,}"), ("Macro-F1 test cũ", f4(MM.get("macro_f1")))])
+          [("Mô hình", ui.MAIN), ("Dòng test", f"{ui.so(TR.get('test_rows', 0)):,}"), ("Macro-F1 test cũ", f4(MM.get("macro_f1")))])
 ui.note("Trang này minh họa chuỗi phát hiện và giải thích, chạy trên HGB_B và tập test cũ (chia theo dòng) của thực nghiệm thăm dò. "
         "Đánh giá cuối của đề tài (test tách theo tệp, chấm một lần) nằm ở trang Kết quả cuối.")
 
@@ -141,7 +141,9 @@ def dung_gateway():
 thieu = [f for f in ("test.parquet", ui.MODEL_FILE, "selected_features.json") if not os.path.exists(ui.p(f))]
 if not os.path.exists(CLI):
     thieu.append("gateway_cli.py")
-c1, c2, c3, c4 = st.columns([2.1, 1.45, 1.75, 2.3], vertical_alignment="bottom")
+# 28/11: hai hàng điều khiển (phát lại phiên đã ghi / gateway thật) để nút không bị cắt chữ khi khung hẹp
+# (ví dụ màn hình 1440px, zoom 100%, mở thanh bên).
+c1, c2, c3, c4 = st.columns([2.2, 1.5, 1, 1], vertical_alignment="bottom")
 with c1:
     if logs:
         st.selectbox("Phiên đã ghi để phát lại", logs, key="nguon", on_change=doi_nguon, format_func=ui.ten_phien,
@@ -151,24 +153,22 @@ with c2:
         st.segmented_control("Tốc độ phát lại", [1, 2, 5, 10], key="toc_sel", required=True, format_func=lambda x: f"×{x}",
                              on_change=doi_toc, disabled=live_chay,
                              help="×1 là đúng nhịp thời gian lúc ghi. Các tốc độ khác chỉ tua nhanh, không đổi sự kiện.")
-with c3:
-    b1, b2 = st.columns(2)
-    b1.button("Từ đầu", icon=":material/replay:", on_click=tu_dau, disabled=live_chay or not logs, width="stretch")
-    b2.button("Tới cuối", icon=":material/skip_next:", on_click=toi_cuoi, disabled=live_chay or not logs, width="stretch")
-with c4:
-    d1, d2 = st.columns([1.55, 1])
-    if live_chay:
-        d1.button("Dừng gateway", icon=":material/stop_circle:", on_click=dung_gateway, width="stretch")
-    else:
-        d1.button("Chạy gateway thật", icon=":material/play_arrow:", type="primary", on_click=bat_gateway,
-                  disabled=bool(thieu), width="stretch",
-                  help=("Thiếu: " + ", ".join(thieu)) if thieu else
-                  "Khởi động gateway thật: mô hình phân loại từng dòng của tập test ngay lúc này, SHAP giải thích cảnh báo.")
-    with d2.popover("Tham số", icon=":material/tune:", width="stretch", disabled=live_chay):
-        st.select_slider("Tốc độ gateway (dòng/giây)", [5, 10, 20], value=10, key="lv_rate")
-        st.select_slider("Số dòng phát", [500, 1000, 2000, 5000], value=1000, key="lv_n")
-        st.caption("Dòng lấy ngẫu nhiên (seed 42) từ tập test cũ (chia theo dòng). Nhật ký ghi vào thư mục dữ liệu với nhãn "
-                   "'chạy từ ứng dụng'; phiên đo cho báo cáo (chạy bằng dòng lệnh) không bị ghi đè.")
+c3.button("Từ đầu", icon=":material/replay:", on_click=tu_dau, disabled=live_chay or not logs, width="stretch")
+c4.button("Tới cuối", icon=":material/skip_next:", on_click=toi_cuoi, disabled=live_chay or not logs, width="stretch")
+d1, d2, d3 = st.columns([1.5, 1.1, 3.1], vertical_alignment="center")
+d3.caption("Gateway thật: mô hình phân loại từng dòng ngay lúc này, SHAP giải thích cảnh báo (khác với phát lại phiên đã ghi).")
+if live_chay:
+    d1.button("Dừng gateway", icon=":material/stop_circle:", on_click=dung_gateway, width="stretch")
+else:
+    d1.button("Chạy gateway thật", icon=":material/play_arrow:", type="primary", on_click=bat_gateway,
+              disabled=bool(thieu), width="stretch",
+              help=("Thiếu: " + ", ".join(thieu)) if thieu else
+              "Khởi động gateway thật: mô hình phân loại từng dòng của tập test ngay lúc này, SHAP giải thích cảnh báo.")
+with d2.popover("Tham số", icon=":material/tune:", width="stretch", disabled=live_chay):
+    st.select_slider("Tốc độ gateway (dòng/giây)", [5, 10, 20], value=10, key="lv_rate")
+    st.select_slider("Số dòng phát", [500, 1000, 2000, 5000], value=1000, key="lv_n")
+    st.caption("Dòng lấy ngẫu nhiên (seed 42) từ tập test cũ (chia theo dòng). Nhật ký ghi vào thư mục dữ liệu với nhãn "
+               "'chạy từ ứng dụng'; phiên đo cho báo cáo (chạy bằng dòng lệnh) không bị ghi đè.")
 loi = st.session_state.pop("lv_loi", None)
 if loi:
     ui.note(f"Không khởi động được gateway: {loi}", "alert")
@@ -176,7 +176,7 @@ if loi:
 
 def tg(x):
     """Thời điểm theo đồng hồ phiên: +mm:ss.s"""
-    return f"+{int(x // 60):02d}:{x % 60:04.1f}"
+    return f"+{int(x // 60):02d}:{ui.so(x % 60):04.1f}"
 
 
 def luong_su_kien(det, exp, dt, ys, chi_canh_bao, moc):
@@ -199,18 +199,18 @@ def luong_su_kien(det, exp, dt, ys, chi_canh_bao, moc):
                 cls, ms = "a", "CẢNH BÁO"
             else:
                 cls, ms = "b", "cho qua"
-            ms += f" · {r.detect_ms:.1f} ms"
+            ms += f" · {ui.so(r.detect_ms):.1f} ms"
             y = ys[r.id] if ys is not None and r.id < len(ys) else None
             th = (f'<span class="th {"ok" if y == r.pred else "sai"}">{ui.esc(y)} {"✓" if y == r.pred else "✗"}</span>'
                   if y is not None else '<span class="th">–</span>')
             rows.append(f'<div class="ev {cls}{moi}"><span>{tg(t_)}</span><span>#{r.id}</span><span class="lb">{ui.esc(r.pred)}</span>'
-                        f'<span>{r.p:.3f}</span><span class="ms">{ui.esc(ms)}</span>{th}</div>')
+                        f'<span>{ui.so(r.p):.3f}</span><span class="ms">{ui.esc(ms)}</span>{th}</div>')
         else:
             i, e = x
-            top = " · ".join(f"{f_['feature']} {f_['shap']:+.2f}" for f_ in e.get("top", [])[:2])
+            top = " · ".join(f"{f_['feature']} {ui.so(f_['shap']):+.2f}" for f_ in e.get("top", [])[:2])
             rows.append(f'<div class="ev x{moi}"><span>{tg(t_)}</span><span>#{i}</span><span class="lb">SHAP</span>'
                         f'<span>{e["explain_ms"]:.0f} ms</span><span class="ms">{ui.esc(top)}</span>'
-                        f'<span class="th">trễ {e["delay_ms"]:,.0f} ms</span></div>')
+                        f'<span class="th">trễ {ui.so(e["delay_ms"]):,.0f} ms</span></div>')
     return '<div class="feed">' + "".join(rows) + "</div>", (evs[0][0] if evs else moc)
 
 
@@ -284,7 +284,7 @@ def man_hinh(che_do, dang_chay):
     ghi_luc = time.strftime("%d/%m %H:%M", time.localtime(os.path.getmtime(path)))
     if che_do == "live":
         chip = ui.status_chip("Trực tiếp", "ok", live=True)
-        mo_ta = f"<b>Gateway đang chạy</b> · {rate:g} dòng/s · {ui.esc(ui.MAIN)} phân loại từng dòng ngay lúc này"
+        mo_ta = f"<b>Gateway đang chạy</b> · {ui.so(rate):g} dòng/s · {ui.esc(ui.MAIN)} phân loại từng dòng ngay lúc này"
     elif dang_phat:
         chip = ui.status_chip(f"Phát lại ×{toc}", "info", live=True)
         mo_ta = (f"<b>Chiếu lại nhật ký</b> {ui.esc(ui.ten_phien(path))} · ghi lúc {ghi_luc} · "
@@ -295,18 +295,18 @@ def man_hinh(che_do, dang_chay):
     tien_do = min(n / N, 1.0) if N else 0.0
     st.markdown(
         f'<div class="live"><div class="lr">{chip}<span class="lt">{mo_ta}</span><span class="sp"></span>'
-        f'<span class="lc">đồng hồ phiên <b>{ui.dong_ho(t)}</b> / {ui.dong_ho(T)} · <b>{n:,}</b>/{N:,} dòng</span>'
+        f'<span class="lc">đồng hồ phiên <b>{ui.dong_ho(t)}</b> / {ui.dong_ho(T)} · <b>{ui.so(n):,}</b>/{ui.so(N):,} dòng</span>'
         f'<span class="clk">{time.strftime("%H:%M:%S")}</span></div>'
         f'<div class="pg"><i style="width:{tien_do * 100:.1f}%;background:{ui.OK if che_do == "live" else ui.BLUE}"></i></div></div>',
         unsafe_allow_html=True)
 
     ui.strip([
         ("Trạng thái IDS", muc, f"{k}/{m} dòng gần nhất bị báo tấn công", "big " + tone),
-        ("Dòng đã xử lý", f"{n:,}", f"trên {N:,} dòng của phiên", ""),
-        ("Tốc độ 5 giây qua", f"{r5:.1f} dòng/s" if r5 else "–", f"đặt {rate:g} dòng/s, đồng hồ phiên", ""),
-        ("Phát hiện p50", f"{p50:.1f} ms", f"p95 {p95:.1f} ms, 1 luồng CPU", ""),
-        ("Cảnh báo", f"{alerts:,}", f"+{moi10} trong 10 giây qua", "alert" if alerts else "ok"),
-        ("Giải thích SHAP", f"{n_exp:,}/{alerts:,}", f"chưa xong {pend} · bị bỏ {n_drop}", "warn" if n_drop else "ok"),
+        ("Dòng đã xử lý", f"{ui.so(n):,}", f"trên {ui.so(N):,} dòng của phiên", ""),
+        ("Tốc độ 5 giây qua", f"{ui.so(r5):.1f} dòng/s" if r5 else "–", f"đặt {ui.so(rate):g} dòng/s, đồng hồ phiên", ""),
+        ("Phát hiện p50", f"{ui.so(p50):.1f} ms", f"p95 {ui.so(p95):.1f} ms, 1 luồng CPU", ""),
+        ("Cảnh báo", f"{ui.so(alerts):,}", f"+{moi10} trong 10 giây qua", "alert" if alerts else "ok"),
+        ("Giải thích SHAP", f"{ui.so(n_exp):,}/{ui.so(alerts):,}", f"chưa xong {pend} · bị bỏ {n_drop}", "warn" if n_drop else "ok"),
     ])
 
     left, right = st.columns([2.15, 1], gap="medium")
@@ -317,13 +317,13 @@ def man_hinh(che_do, dang_chay):
         tong_kd, lech_kd = (KD or {}).get("tong"), (KD or {}).get("lech")
         last = det.iloc[-1]
         nodes = [
-            dict(ten="Nguồn phát lại", icon="db", phu=f"test cũ (chia theo dòng), {TR.get('test_rows', 0):,} dòng", hang=1, cot=1, noi_phai=True,
-                 pct=tien_do, nhan_pct=f"{n:,}/{N:,}", mau=ui.OK,
+            dict(ten="Nguồn phát lại", icon="db", phu=f"test cũ (chia theo dòng), {ui.so(TR.get('test_rows', 0)):,} dòng", hang=1, cot=1, noi_phai=True,
+                 pct=tien_do, nhan_pct=f"{ui.so(n):,}/{ui.so(N):,}", mau=ui.OK,
                  goi_y="Dòng lấy ngẫu nhiên (seed 42) từ tập test cũ (chia theo dòng), mô hình chưa từng thấy khi huấn luyện"),
-            dict(ten="Gateway", icon="router", phu=f"đặt {rate:g} dòng/s", hang=1, cot=2, noi_phai=True,
-                 pct=(r5 / rate) if r5 else None, nhan_pct=f"{r5:.1f} dòng/s" if r5 else "",
+            dict(ten="Gateway", icon="router", phu=f"đặt {ui.so(rate):g} dòng/s", hang=1, cot=2, noi_phai=True,
+                 pct=(r5 / rate) if r5 else None, nhan_pct=f"{ui.so(r5):.1f} dòng/s" if r5 else "",
                  mau=ui.OK if not r5 or r5 >= 0.9 * rate else ui.WARN),
-            dict(ten="Phân loại", icon="cpu", phu=f"#{int(last['id'])} → {last['pred']} ({last['p']:.1%})", hang=1, cot=3,
+            dict(ten="Phân loại", icon="cpu", phu=f"#{int(last['id'])} → {last['pred']} ({ui.so(last['p']):.1%})", hang=1, cot=3,
                  noi_phai=True, pct=alerts / n, nhan_pct=f"cảnh báo {alerts / n:.0%}", mau=ui.ALERT if alerts else ui.OK,
                  hot=bool(last["alert"]) and dang_phat, goi_y=f"{ui.MAIN}, {len(FEATS)} đặc trưng. Thanh: tỷ lệ dòng bị báo tấn công"),
             dict(ten="Hàng đợi", icon="queue", phu=f"tối đa {gw.QMAX}, đang chờ {cho}{' + 1 đang giải thích' if dang_gt else ''}",
@@ -331,11 +331,11 @@ def man_hinh(che_do, dang_chay):
                  mau=ui.WARN if n_drop or cho >= 0.6 * gw.QMAX else ui.OK,
                  goi_y=f"Cảnh báo chờ tính SHAP, tối đa {gw.QMAX}. Hàng đợi đầy thì cảnh báo mới vẫn được ghi nhưng không được giải thích (bị bỏ)."),
             dict(ten="Nhật ký", icon="log", phu=os.path.basename(path).replace("gateway_log_", ""), hang=1, cot=5, pct=tien_do,
-                 nhan_pct=f"{n + n_exp:,} sự kiện", mau=ui.OK),
+                 nhan_pct=f"{ui.so(n + n_exp):,} sự kiện", mau=ui.OK),
             dict(ten="Kiểm chứng", icon="check", phu=f"Macro-F1 test cũ {f4(MM.get('macro_f1'))}", hang=2, cot=3, noi_tren=True,
                  pct=MM.get("macro_f1"), nhan_pct=f"xác nhận {f4(XN['ket_qua'][ui.MAIN]['macro_f1'])}" if XN else "",
                  mau=ui.OK if tong_kd and lech_kd == 0 else ui.WARN, goi_y="Đánh giá cuối (test tách theo tệp): xem trang Kết quả cuối"),
-            dict(ten="Điều tra", icon="log", phu=f"{thap:,} cảnh báo p < 0,6 cần người xem", hang=2, cot=5, noi_tren=True,
+            dict(ten="Điều tra", icon="log", phu=f"{ui.so(thap):,} cảnh báo p < 0,6 cần người xem", hang=2, cot=5, noi_tren=True,
                  pct=None, mau=ui.WARN if thap else ui.OK, goi_y="Xem ở trang Điều tra cảnh báo"),
         ]
         lg = (f'<div class="lg"><span><i style="background:{ui.OK}"></i>Hoạt động</span><span><i style="background:{ui.BLUE}"></i>Luồng dữ liệu</span>'
@@ -356,13 +356,13 @@ def man_hinh(che_do, dang_chay):
                  .groupby(["giay", "loai"]).size().reset_index(name="so"))
             ymax = max(float(np.ceil(rate * 1.3)), float(g.groupby("giay")["so"].sum().max()) if len(g) else 1.0)
             with g1:
-                st.altair_chart(alt.Chart(g).mark_bar(size=6).encode(
+                st.altair_chart(ui.bd(alt.Chart(g).mark_bar(size=6).encode(
                     x=alt.X("giay:Q", scale=alt.Scale(domain=[-CUA_SO, 0.5]), title="giây (đồng hồ phiên)"),
                     y=alt.Y("so:Q", stack=True, scale=alt.Scale(domain=[0, ymax]), title="dòng / giây"),
                     color=alt.Color("loai:N", scale=alt.Scale(domain=["Benign", "Tấn công"], range=[ui.OK, ui.ALERT]),
                                     legend=alt.Legend(orient="top", title=None)),
                     tooltip=[alt.Tooltip("giay:Q", title="Giây"), alt.Tooltip("loai:N", title="Loại"),
-                             alt.Tooltip("so:Q", title="Số dòng")]).properties(height=200), width="stretch")
+                             alt.Tooltip("so:Q", title="Số dòng")]).properties(height=200)), width="stretch")
             with g2:
                 dl = det.tail(200)[["id", "detect_ms"]]
                 base = alt.Chart(dl).mark_line(color=ui.TEAL, strokeWidth=1.4).encode(
@@ -370,10 +370,10 @@ def man_hinh(che_do, dang_chay):
                     y=alt.Y("detect_ms:Q", title="phát hiện (ms)"),
                     tooltip=[alt.Tooltip("id:Q", title="Dòng"), alt.Tooltip("detect_ms:Q", title="ms", format=".2f")])
                 rule = alt.Chart(pd.DataFrame({"p95": [p95]})).mark_rule(color=ui.ALERT, strokeDash=[4, 3]).encode(y="p95:Q")
-                st.altair_chart((base + rule).properties(height=200), width="stretch")
+                st.altair_chart(ui.bd((base + rule).properties(height=200)), width="stretch")
 
         with st.container(border=True):
-            h1, h2 = st.columns([3, 1.2], vertical_alignment="center")
+            h1, h2 = st.columns([2.5, 1.7], vertical_alignment="center")
             h1.markdown(ui.panel_head("Luồng sự kiện", "Mỗi dòng được phân loại, mới nhất ở trên"),
                         unsafe_allow_html=True)
             chi_cb = h2.toggle("Chỉ cảnh báo", key="feed_cb")
@@ -391,17 +391,17 @@ def man_hinh(che_do, dang_chay):
         box = (f'<div class="box2"><div><div class="bl">Trạng thái hiện tại</div>'
                f'<div class="bv" style="color:{mau_last}"><span class="d"></span>{"BENIGN" if last["pred"] == "Benign" else "TẤN CÔNG"}</div></div>'
                f'<div><div class="bl">Dự đoán gần nhất</div><div class="bv"><span class="tag" style="color:{mau_last}">{ui.esc(last["pred"])}</span>'
-               f'<span class="mono">{last["p"]:.1%}</span></div></div>'
+               f'<span class="mono">{ui.so(last["p"]):.1%}</span></div></div>'
                + (f'<div class="full"><div class="bl">Tấn công gần nhất</div><div class="bv" style="justify-content:space-between">'
                   f'<span style="color:{ui.ALERT}">{ui.esc(al_last["pred"])}</span><span class="mono" style="color:{ui.MUTED};font-weight:500">'
-                  f'#{int(al_last["id"])} · {tg(float(al_last["id"]) * dt)}</span><span class="mono">{al_last["p"]:.1%}</span></div></div>'
+                  f'#{int(al_last["id"])} · {tg(float(al_last["id"]) * dt)}</span><span class="mono">{ui.so(al_last["p"]):.1%}</span></div></div>'
                   if al_last is not None else "")
                + "</div>")
         kv = [("Mô hình", ui.MAIN, ""),
               ("Xử lý mất cân bằng", KY_NGAN, ""),
               ("Số đặc trưng", str(len(FEATS)), ""),
               ("Cấu hình", "ĐÃ KHÓA" if KHOA else "–", "ok" if KHOA else ""),
-              ("Dự đoán / phút", f"{r5 * 60:,.0f}" if r5 else "–", ""),
+              ("Dự đoán / phút", f"{ui.so(r5 * 60):,.0f}" if r5 else "–", ""),
               ("Macro-F1 test cũ (chia theo dòng)", f4(MM.get("macro_f1")), ""),
               ("Đánh giá cuối", "xem trang Kết quả cuối", "")]
         if XN:
@@ -418,11 +418,11 @@ def man_hinh(che_do, dang_chay):
             dung = float((pr == yt).mean())
             far = float(al[isb].mean()) if isb.any() else None
             dr = float((pr[~isb] != "Benign").mean()) if (~isb).any() else None
-            kv2 = [("Dòng đã có nhãn thật", f"{n:,}", ""),
-                   ("Đúng lớp (8 lớp)", f"{dung:.2%}", ""),
-                   ("Báo động giả (FAR)", f"{far:.2%}" if far is not None else "–", "warn" if far and far > 0.1 else ""),
-                   ("Tỷ lệ phát hiện tấn công", f"{dr:.2%}" if dr is not None else "–", "ok" if dr and dr > 0.95 else ""),
-                   ("Tấn công bị bỏ sót", f"{int(((pr == 'Benign') & ~isb).sum()):,}", "")]
+            kv2 = [("Dòng đã có nhãn thật", f"{ui.so(n):,}", ""),
+                   ("Đúng lớp (8 lớp)", f"{ui.so(dung):.2%}", ""),
+                   ("Báo động giả (FAR)", f"{ui.so(far):.2%}" if far is not None else "–", "warn" if far and far > 0.1 else ""),
+                   ("Tỷ lệ phát hiện tấn công", f"{ui.so(dr):.2%}" if dr is not None else "–", "ok" if dr and dr > 0.95 else ""),
+                   ("Tấn công bị bỏ sót", f"{ui.so(int(((pr == 'Benign') & ~isb).sum())):,}", "")]
             st.markdown('<div class="panel">' + ui.panel_head("Độ chính xác trên luồng", "Cập nhật theo từng dòng đã phát")
                         + ui.kv_rows(kv2) + "</div>", unsafe_allow_html=True)
             st.caption("Nhãn thật lấy lại từ tập test theo đúng cách gateway chọn dòng (seed 42). Ở cuối phiên, FAR và tỷ lệ "
@@ -430,12 +430,12 @@ def man_hinh(che_do, dang_chay):
 
         vc = det["pred"].value_counts().rename_axis("nhan").reset_index(name="so_dong")
         with st.container(border=True):
-            st.markdown(ui.panel_head("Phân bố nhãn dự đoán", f"{n:,} dòng đã phát"), unsafe_allow_html=True)
-            st.altair_chart(alt.Chart(vc).mark_bar(cornerRadiusEnd=3).encode(
+            st.markdown(ui.panel_head("Phân bố nhãn dự đoán", f"{ui.so(n):,} dòng đã phát"), unsafe_allow_html=True)
+            st.altair_chart(ui.bd(alt.Chart(vc).mark_bar(cornerRadiusEnd=3).encode(
                 y=alt.Y("nhan:N", sort="-x", title=None, axis=alt.Axis(labelOverlap=False)), x=alt.X("so_dong:Q", title=None),
                 color=alt.condition(alt.datum.nhan == "Benign", alt.value(ui.OK), alt.value(ui.ALERT)),
                 tooltip=[alt.Tooltip("nhan:N", title="Nhãn"), alt.Tooltip("so_dong:Q", title="Số dòng")]
-            ).properties(height=max(150, 26 * len(vc))), width="stretch")
+            ).properties(height=max(150, 26 * len(vc)))), width="stretch")
 
 
 if live_chay:
@@ -472,11 +472,10 @@ with st.container(border=True):
         ui.note("Thiếu test.parquet hoặc file mô hình trong thư mục dữ liệu.", "warn")
     else:
         te = du_lieu_test(tuple(FEATS))
-        a, b, _ = st.columns([1.4, 1, 3])
+        a, b, _ = st.columns([1.6, 1.3, 2.5], vertical_alignment="bottom")
         with a:
             lop = st.selectbox("Lớp thật của dòng", ["Ngẫu nhiên"] + sorted(te["category"].astype(str).unique()))
         with b:
-            st.write("")
             if st.button("Lấy dòng mới", type="primary", width="stretch"):
                 st.session_state["thu_k"] = st.session_state.get("thu_k", 0) + 1
         k = st.session_state.get("thu_k", 0)
@@ -501,17 +500,17 @@ with st.container(border=True):
                 f'<div class="bv"><span class="tag" style="color:{ui.OK if that == "Benign" else ui.ALERT}">{ui.esc(that)}</span></div></div>'
                 '<div><div class="bl">Mô hình dự đoán</div>'
                 f'<div class="bv"><span class="tag" style="color:{ui.OK if cl[j] == "Benign" else ui.ALERT}">{ui.esc(cl[j])}</span>'
-                f'<span class="mono">{P[j]:.1%}</span></div></div>'
+                f'<span class="mono">{ui.so(P[j]):.1%}</span></div></div>'
                 f'<div class="full"><div class="bl">Kết quả</div><div class="bv" style="color:{ui.OK if dung else ui.WARN}">'
                 f'<span class="d"></span>{"Đúng" if dung else "Sai"} · dòng #{i} của test cũ (chia theo dòng)</div></div></div>'
-                + ui.kv_rows([(f"P({cl[t]})", f"{P[t]:.3f}", "") for t in top3]), unsafe_allow_html=True)
+                + ui.kv_rows([(f"P({cl[t]})", f"{ui.so(P[t]):.3f}", "") for t in top3]), unsafe_allow_html=True)
         with l2:
             sd = pd.DataFrame({"dac_trung": [FEATS[t] for t in o], "shap": v[o], "gia_tri": X.iloc[0].to_numpy()[o]})
-            st.altair_chart(alt.Chart(sd).mark_bar(cornerRadiusEnd=3).encode(
+            st.altair_chart(ui.bd(alt.Chart(sd).mark_bar(cornerRadiusEnd=3).encode(
                 y=alt.Y("dac_trung:N", sort=alt.EncodingSortField("shap", op="max", order="descending"), title=None),
                 x=alt.X("shap:Q", title=f"Đóng góp SHAP vào lớp {cl[j]}"),
                 color=alt.condition(alt.datum.shap > 0, alt.value(ui.ALERT), alt.value(ui.TEAL)),
                 tooltip=[alt.Tooltip("dac_trung:N", title="Đặc trưng"), alt.Tooltip("gia_tri:Q", title="Giá trị", format=".4g"),
-                         alt.Tooltip("shap:Q", title="SHAP", format="+.3f")]).properties(height=230), width="stretch")
+                         alt.Tooltip("shap:Q", title="SHAP", format="+.3f")]).properties(height=230)), width="stretch")
             st.caption("Đỏ: đẩy dự đoán về lớp này; xanh: kéo ra khỏi lớp này. SHAP mô tả cách mô hình dùng đặc trưng, "
                        "không phải nguyên nhân thật của tấn công.")

@@ -11,3 +11,6 @@ toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false
+
+[server]
+maxUploadSize = 20   # (gom_demo_len_web) MB; Hộp đen công khai nhận tối đa 20 MB
