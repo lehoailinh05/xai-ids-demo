@@ -1,7 +1,7 @@
 {
- "luc": "2026-11-28T16:51:16",
+ "luc": "2026-11-29T22:52:57",
  "may": "DESKTOP-BGFJA8E",
- "tong_byte": 123429361,
+ "tong_byte": 123435674,
  "da_chep": [
   {
    "tep": "app_dashboard.py",
@@ -47,10 +47,10 @@
   },
   {
    "tep": "gom_demo_len_web.py",
-   "byte": 141907,
-   "sha256": "1b6137a88c7544fbe6ee17771074962381230c30d624990c19db368eeac8b60c",
+   "byte": 147848,
+   "sha256": "04c2830f2c44bf42b1e83cae92815ff3b04dbeb6f8bf0ca16a5b08fbcdd7c209",
    "ghi_chu": "",
-   "mtime": 1795859416.444
+   "mtime": 1795966754.566
   },
   {
    "tep": "gw_live.py",
@@ -586,10 +586,10 @@
   },
   {
    "tep": "trang/8_Phong_thi.py",
-   "byte": 33250,
-   "sha256": "6effb8cabeef28e4994594cb8775fe0e19dfd35e82201345ded3aca23fd3b639",
+   "byte": 33265,
+   "sha256": "7ea177a126a46b77bca885d4c126ceb9c2af58411692b5f4b833cbb4d72efd3c",
    "ghi_chu": "",
-   "mtime": 1795859416.442
+   "mtime": 1795966754.564
   },
   {
    "tep": "du_lieu/processed/app_analysis_log.jsonl",
@@ -1285,10 +1285,10 @@
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/nhat_ky_doc_kho.txt",
-   "byte": 4127,
-   "sha256": "dbff2cb3cbb29c364f013ce65bff2cfd7b897d7460729e4aeca869a74a38be9a",
+   "byte": 4484,
+   "sha256": "0030e55160ebd2764f8c5516ee1e77a04317cc579c6912be035cd56f8ba9fd7f",
    "ghi_chu": "",
-   "mtime": 1795832245.078
+   "mtime": 1795859474.584
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/phan_tich_cac_de_da_thi_20261123_154933.json",
@@ -2458,43 +2458,43 @@
   },
   {
    "tep": "ui_common.py",
-   "ket_qua": "đã thay (lần 9)",
+   "ket_qua": "đã thay (lần 10)",
    "mo_ta": "phần chung: số kiểu Việt Nam, thanh trạng thái theo nhóm trang, thẻ số chia đều, sơ đồ luồng co theo khung, ô tải tệp"
   },
   {
    "tep": "trang/0_Tong_quan_SOC.py",
-   "ket_qua": "đã thay (lần 9)",
+   "ket_qua": "đã thay (lần 10)",
    "mo_ta": "Tổng quan SOC: nút điều khiển 2 hàng, số kiểu Việt Nam"
   },
   {
    "tep": "trang/1_Giam_sat_gateway.py",
-   "ket_qua": "đã thay (lần 9)",
-   "mo_ta": "Giám sát Gateway: bảng rộng, làm tròn SHAP, số kiểu Việt Nam"
+   "ket_qua": "đã thay (lần 10)",
+   "mo_ta": "Giám sát Gateway: bảng rộng, làm tròn SHAP, tên cột so sánh ngắn, số kiểu Việt Nam"
   },
   {
    "tep": "trang/2_Ket_qua_mo_hinh.py",
-   "ket_qua": "đã thay (lần 9)",
+   "ket_qua": "đã thay (lần 10)",
    "mo_ta": "Hiệu năng mô hình: tiêu đề, biểu đồ SHAP nền tối theo lớp, số kiểu Việt Nam"
   },
   {
    "tep": "trang/3_Phan_tich_va_dieu_tra.py",
-   "ket_qua": "đã thay (lần 9)",
-   "mo_ta": "Điều tra cảnh báo: báo xong 4/4 bước, chú thích dưới bảng, số kiểu Việt Nam"
+   "ket_qua": "đã thay (lần 10)",
+   "mo_ta": "Điều tra cảnh báo: báo xong 4/4 bước, bộ lọc dạng nút, bảng LIME rộng, số kiểu Việt Nam"
   },
   {
    "tep": "trang/4_Gateway_truc_tiep.py",
-   "ket_qua": "đã thay (lần 9)",
+   "ket_qua": "đã thay (lần 10)",
    "mo_ta": "Gateway trực tiếp: nhãn ô tích ngắn, số kiểu Việt Nam"
   },
   {
    "tep": "trang/6_Ket_qua_cuoi.py",
-   "ket_qua": "đã thay (lần 9)",
-   "mo_ta": "Kết quả cuối: biểu đồ dấu phẩy, chú thích nhật ký gốc"
+   "ket_qua": "đã thay (lần 10)",
+   "mo_ta": "Kết quả cuối: biểu đồ dấu phẩy, nhật ký gốc hiện đường dẫn rút gọn"
   },
   {
    "tep": "trang/7_Phong_thi_kin.py",
-   "ket_qua": "đã thay (lần 9)",
-   "mo_ta": "Buồng kiểm chứng độc lập: đường dẫn ngắn, biểu đồ dấu phẩy"
+   "ket_qua": "đã thay (lần 10)",
+   "mo_ta": "Buồng kiểm chứng độc lập: đường dẫn ngắn (cả giấy chứng nhận, tệp thử phá), biểu đồ dấu phẩy"
   },
   {
    "tep": "app_dashboard.py",

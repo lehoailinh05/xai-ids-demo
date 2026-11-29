@@ -107,7 +107,7 @@ b1, b2, _ = st.columns([1, 1, 3])
 go = b1.button("Bắt đầu", type="primary", disabled=running or (mode_file and not up_path), width="stretch")
 stop = b2.button("Dừng", disabled=not running, width="stretch")
 if n:
-    st.caption(f"Phát {ui.so(n):,} dòng ở {rate} dòng/giây mất ít nhất {n / rate:.0f} giây, chưa kể thời gian nạp mô hình lúc khởi động.")
+    st.caption(f"Phát {ui.so(n):,} dòng ở {rate} dòng/giây mất ít nhất {ui.so(n / rate):,.0f} giây, chưa kể thời gian nạp mô hình lúc khởi động.")
 if stress:
     ui.note("Thử tải giả lập thêm độ trễ nhân tạo cho bước giải thích để kiểm tra hàng đợi. Không phải số đo thật.", "warn")
 
@@ -173,7 +173,7 @@ def live_panel():
     elapsed = time.time() - S_["t0"]
     if prog is None:
         if alive:
-            ui.note(f"Đang khởi động: nạp mô hình và dữ liệu ({elapsed:.0f} giây).")
+            ui.note(f"Đang khởi động: nạp mô hình và dữ liệu ({ui.so(elapsed):,.0f} giây).")
         else:
             ui.note("Gateway dừng trước khi ghi được dòng nào. Nội dung báo lỗi:", "alert")
             st.code(gw.tail_text(S_["stdout"]) or "(không có nội dung)")
@@ -235,10 +235,10 @@ def live_panel():
                      ("Tốc độ thực", f"{ui.so(s['rows'] / s['stream_seconds']):.1f} dòng/s",
                       "thấp hơn tốc độ đặt nghĩa là đã bão hòa", "")]
             if s.get("explain_ms"):
-                cells.append(("Giải thích p50", f"{s['explain_ms']['p50']:.0f} ms", "", ""))
+                cells.append(("Giải thích p50", f"{ui.so(s['explain_ms']['p50']):,.0f} ms", "", ""))
             if s.get("explain_delay_ms"):
                 cells.append(("Trễ giải thích p95", f"{ui.so(s['explain_delay_ms']['p95']):,.0f} ms", "", ""))
-            cells.append(("RAM đỉnh (gateway)", f"{s['ram_peak_mb']:.0f} MB", "", ""))
+            cells.append(("RAM đỉnh (gateway)", f"{ui.so(s['ram_peak_mb']):,.0f} MB", "", ""))
             if S_.get("nguon") == "file" and s.get("stream_far") is not None and s.get("stream_detection") is not None:
                 cells += [("FAR trên luồng", f"{ui.so(s['stream_far'] * 100):.2f}%", "Benign bị báo là tấn công", ""),
                           ("Phát hiện tấn công", f"{ui.so(s['stream_detection'] * 100):.2f}%", "tấn công không bị đoán là Benign", "")]

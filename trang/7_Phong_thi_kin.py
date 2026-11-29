@@ -33,7 +33,7 @@ def ngan(s):
     for goc, thay in ((_GOC_APP, "."), (tempfile.gettempdir(), "<thư mục tạm>")):
         for sep in {os.sep, "/"}:
             s = s.replace(goc + sep, thay + sep)
-    return s
+    return ui.ngan_may(s)   # 29/11: cả đường dẫn D:\\doan\\..., C:\\Users\\... ghi trong niêm phong và tệp thử phá
 GHI_CHU = os.path.join(PT, "ghi_chu_thi_that.json")
 MAU_NIST = re.compile(r"^nist-(\d+)-(\d+):([0-9A-Fa-f]{128})$")
 LOP4 = ["Benign", "DDoS", "DoS", "Mirai"]
@@ -154,7 +154,7 @@ ui.header("Buồng kiểm chứng độc lập: thi thật trên tệp mới",
            ("Số lần thi", f"{n_lan} · {len(d10)} đúng quy trình" if n_lan else "–"),
            ("Kho đề", f"{len(BK.get('de', []))} đề · {nghin(4 * BK.get('dong_moi_lop', 0))} dòng/đề" if BK else "–")])
 if not E or TH is None or not n_lan:
-    ui.note(f"Chưa thấy nhật ký hoặc tong_hop.json trong {KHO}. Chạy 'python phong_thi.py tong-hop --kho that', hoặc đặt biến "
+    ui.note(f"Chưa thấy nhật ký hoặc tong_hop.json trong {ngan(KHO)}. Chạy 'python phong_thi.py tong-hop --kho that', hoặc đặt biến "
             "môi trường XAIIDS_PHONG_THI trỏ tới thư mục phong_thi (mặc định D:\\doan\\phong_thi) rồi mở lại trang.", "warn")
     st.stop()
 
@@ -197,11 +197,12 @@ with tabs["Kết quả từng lần"]:
                                 format_func=lambda q: "Lần " + str(int(os.path.basename(q)[20:23])))
             with open(chon, encoding="utf-8", errors="replace") as f:
                 gcn_txt = f.read()
-            st.code(gcn_txt.replace("Gửi mã dòng cuối này cho thầy. Thầy kiểm tra bằng:",
-                                    "Mã dòng cuối dùng để đối chiếu. Kiểm tra bằng:"), language="text")
+            # 29/11: dòng lệnh cuối giấy ghi đường dẫn kho trên máy nhóm (D:\\doan\\phong_thi\\that): hiện dạng rút gọn
+            st.code(ngan(gcn_txt.replace("Gửi mã dòng cuối này cho thầy. Thầy kiểm tra bằng:",
+                                         "Mã dòng cuối dùng để đối chiếu. Kiểm tra bằng:")), language="text")
             st.caption("Giấy chứng nhận do chương trình thi in sau mỗi lần thi. Bản hiển thị giữ nguyên mọi số liệu và mã, "
-                       "chỉ viết gọn câu hướng dẫn ở cuối giấy; script kiểm tra đối chiếu từng dòng của tệp giấy gốc "
-                       "với nhật ký và tệp kết quả.")
+                       "chỉ viết gọn câu hướng dẫn và đường dẫn thư mục ở cuối giấy; script kiểm tra đối chiếu từng dòng "
+                       "của tệp giấy gốc với nhật ký và tệp kết quả.")
     ui.section("Tổng hợp", f"Trung bình ± độ lệch chuẩn: {len(d10)} lần đúng quy trình và cả {n_lan} lần.")
     hang = []
     for nhan, c in CHI_SO:
@@ -454,5 +455,8 @@ with tabs["Cách thi và giới hạn"]:
     if tp:
         with st.expander(f"Kết quả thử phá trên bản sao kho diễn tập ({os.path.basename(tp[-1])})"):
             # Tệp do thu_pha_dien_tap.py ghi trên Windows có cả \r\r\n (thành một dòng trống sau mỗi dòng): gộp về \n trước khi hiện.
-            with open(tp[-1], encoding="utf-8", errors="replace", newline="") as f:
-                st.code(re.sub(r"\r+\n?", "\n", f.read()), language="text")
+            with open(tp[-1], "rb") as f:
+                goc_tp = f.read()
+            st.code(ngan(re.sub(r"\r+\n?", "\n", goc_tp.decode("utf-8", errors="replace"))), language="text")
+            st.caption("Đường dẫn thư mục trên máy của nhóm được rút gọn khi hiển thị; nội dung khác giữ nguyên văn.")
+            st.download_button("Tải tệp gốc", goc_tp, file_name=os.path.basename(tp[-1]), mime="text/plain")

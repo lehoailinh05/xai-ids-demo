@@ -67,7 +67,7 @@ ui.header("Giám sát Gateway",
           "Phát lại luồng mạng, phân loại từng dòng, đưa cảnh báo vào hàng đợi giải thích và ghi nhật ký.", facts)
 
 if S and S.get("extra_explain_delay_ms"):
-    ui.note(f"Đây là phiên thử tải giả lập: thêm {S['extra_explain_delay_ms']:.0f} ms cho mỗi lần giải thích "
+    ui.note(f"Đây là phiên thử tải giả lập: thêm {ui.so(S['extra_explain_delay_ms']):,.0f} ms cho mỗi lần giải thích "
             "để kiểm tra hàng đợi. Không phải số đo thật của hệ thống.", "warn")
 
 tab_ov, tab_al, tab_cmp = st.tabs(["Tổng quan phiên", "Cảnh báo và giải thích", "So sánh các phiên"])
@@ -96,7 +96,7 @@ with tab_ov:
     if S:
         ui.strip([
             ("Dung lượng mô hình", f"{ui.so(S['model_mb']):.1f} MB", "", ""),
-            ("RAM đỉnh của tiến trình", f"{S['ram_peak_mb']:.0f} MB", "gồm cả SHAP và dữ liệu đã nạp", ""),
+            ("RAM đỉnh của tiến trình", f"{ui.so(S['ram_peak_mb']):,.0f} MB", "gồm cả SHAP và dữ liệu đã nạp", ""),
             ("Hàng đợi tối đa", f"{S['queue_max']}", "cảnh báo chờ giải thích", ""),
             ("Thời gian phát", f"{ui.so(S['stream_seconds']):.1f} s", "", ""),
         ], title="Tài nguyên")
@@ -207,24 +207,39 @@ with tab_cmp:
         label = pretty(os.path.basename(f).replace("gateway_summary_", "gateway_log_").replace(".json", ".jsonl"))
         rows_.append({
             "Phiên": label,
-            "Tốc độ đặt (dòng/s)": s.get("rate_per_s"),
-            "Tốc độ thực (dòng/s)": s.get("rows", float("nan")) / sec,
-            "Phát hiện p50 (ms)": s["detect_ms"]["p50"], "p95 (ms)": s["detect_ms"]["p95"],
-            "p99 (ms)": s["detect_ms"]["p99"],
-            "Giải thích p50 (ms)": ex.get("p50"), "Trễ giải thích p50 (ms)": ed.get("p50"),
+            "Đặt (dòng/s)": s.get("rate_per_s"),
+            "Thực (dòng/s)": s.get("rows", float("nan")) / sec,
+            "Phát hiện p50": s["detect_ms"]["p50"], "p95": s["detect_ms"]["p95"],
+            "p99": s["detect_ms"]["p99"],
+            "Tính SHAP p50": ex.get("p50"), "Chờ SHAP p50": ed.get("p50"),
             "Đã giải thích": c.get("explained"), "Bị bỏ": c.get("dropped"),
-            "Tỷ lệ bỏ (%)": c.get("dropped", 0) / max(s.get("alerts", 1), 1) * 100,
-            "RAM đỉnh (MB)": s.get("ram_peak_mb"),
+            "Bỏ (%)": c.get("dropped", 0) / max(s.get("alerts", 1), 1) * 100,
+            "RAM (MB)": s.get("ram_peak_mb"),
         })
     if not rows_:
         ui.note("Chưa có file tóm tắt phiên (gateway_summary_rate*.json).", "warn")
     else:
         cmp_df = pd.DataFrame(rows_).set_index("Phiên")
-        fmt = {"Tốc độ đặt (dòng/s)": "{:g}", "Tốc độ thực (dòng/s)": "{:.1f}", "Phát hiện p50 (ms)": "{:.1f}",
-               "p95 (ms)": "{:.1f}", "p99 (ms)": "{:.1f}", "Giải thích p50 (ms)": "{:.0f}",
-               "Trễ giải thích p50 (ms)": "{:,.0f}", "Đã giải thích": "{:,.0f}", "Bị bỏ": "{:,.0f}",
-               "Tỷ lệ bỏ (%)": "{:.1f}", "RAM đỉnh (MB)": "{:.0f}"}
-        st.dataframe(cmp_df.style.format(fmt, na_rep="-", **ui.VN))
+        fmt = {"Đặt (dòng/s)": "{:g}", "Thực (dòng/s)": "{:.1f}", "Phát hiện p50": "{:.1f}",
+               "p95": "{:.1f}", "p99": "{:.1f}", "Tính SHAP p50": "{:,.0f}",
+               "Chờ SHAP p50": "{:,.0f}", "Đã giải thích": "{:,.0f}", "Bị bỏ": "{:,.0f}",
+               "Bỏ (%)": "{:.1f}", "RAM (MB)": "{:,.0f}"}
+        # 29/11: tên cột ngắn để bảng 11 cột không bị cắt chữ; nghĩa đầy đủ hiện khi rê chuột lên tên cột
+        goi_y = {"Đặt (dòng/s)": "Tốc độ phát đặt cho gateway (dòng/giây)",
+                 "Thực (dòng/s)": "Tốc độ phát đo được (dòng/giây)",
+                 "Phát hiện p50": "Thời gian phân loại một dòng, trung vị (ms)",
+                 "p95": "Thời gian phân loại một dòng, phân vị 95 (ms)",
+                 "p99": "Thời gian phân loại một dòng, phân vị 99 (ms)",
+                 "Tính SHAP p50": "Thời gian tính một giải thích SHAP, trung vị (ms)",
+                 "Chờ SHAP p50": "Từ lúc có cảnh báo đến lúc có giải thích, gồm thời gian đợi trong hàng đợi, trung vị (ms)",
+                 "Đã giải thích": "Số cảnh báo đã có giải thích SHAP",
+                 "Bị bỏ": "Số cảnh báo bị bỏ giải thích vì hàng đợi đầy",
+                 "Bỏ (%)": "Tỷ lệ cảnh báo bị bỏ giải thích",
+                 "RAM (MB)": "RAM đỉnh của tiến trình gateway"}
+        st.dataframe(cmp_df.style.format(fmt, na_rep="-", **ui.VN), width="stretch",
+                     column_config={k_: st.column_config.NumberColumn(k_, help=v_) for k_, v_ in goi_y.items()})
+        st.caption("Thời gian tính bằng ms. Phát hiện: phân loại một dòng. Tính SHAP: tính một giải thích. Chờ SHAP: từ lúc có "
+                   "cảnh báo đến lúc có giải thích, gồm thời gian đợi trong hàng đợi. Rê chuột lên tên cột để xem giải thích.")
         st.download_button("Tải bảng so sánh (CSV)", cmp_df.to_csv().encode("utf-8-sig"),
                            file_name="so_sanh_cac_phien_gateway.csv")
         ui.note("Khi tốc độ thực thấp hơn tốc độ đặt, hệ thống đã bão hòa. Không ghi kết quả của phiên đó "

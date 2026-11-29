@@ -209,7 +209,7 @@ def luong_su_kien(det, exp, dt, ys, chi_canh_bao, moc):
             i, e = x
             top = " · ".join(f"{f_['feature']} {ui.so(f_['shap']):+.2f}" for f_ in e.get("top", [])[:2])
             rows.append(f'<div class="ev x{moi}"><span>{tg(t_)}</span><span>#{i}</span><span class="lb">SHAP</span>'
-                        f'<span>{e["explain_ms"]:.0f} ms</span><span class="ms">{ui.esc(top)}</span>'
+                        f'<span>{ui.so(e["explain_ms"]):,.0f} ms</span><span class="ms">{ui.esc(top)}</span>'
                         f'<span class="th">trễ {ui.so(e["delay_ms"]):,.0f} ms</span></div>')
     return '<div class="feed">' + "".join(rows) + "</div>", (evs[0][0] if evs else moc)
 
@@ -231,11 +231,11 @@ def man_hinh(che_do, dang_chay):
             st.rerun()                                     # gateway vừa dừng: chạy lại cả trang để chuyển sang xem toàn phiên
         path = ui.p(L_["log"])
         if not os.path.exists(path) or os.path.getsize(path) == 0:
-            ui.note(f"Đang khởi động gateway: nạp mô hình, tập test và SHAP ({now - L_['t0']:.0f} giây)…")
+            ui.note(f"Đang khởi động gateway: nạp mô hình, tập test và SHAP ({ui.so(now - L_['t0']):,.0f} giây)…")
             return
         det_all, exp_all, S = ui.doc_phien(path, os.path.getmtime(path))
         if det_all.empty:
-            ui.note(f"Đang khởi động gateway ({now - L_['t0']:.0f} giây)…")
+            ui.note(f"Đang khởi động gateway ({ui.so(now - L_['t0']):,.0f} giây)…")
             return
         dt, N, rate = 1.0 / L_["rate"], int(L_["n"]), float(L_["rate"])
         det, exp = det_all, exp_all

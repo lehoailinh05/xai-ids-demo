@@ -245,9 +245,12 @@ with tabs["Kiểm chứng và giới hạn"]:
                 f'SHA-256 dự đoán đã lưu (theo script): <code>{ui.esc(R.get("predictions_sha256", "–"))}</code></div>', unsafe_allow_html=True)
     ui.section("Nhật ký sử dụng tập test", "Script chỉ chạy đúng một lần: có tệp kết quả thì từ chối chạy lại.")
     try:
-        with open(os.path.join(TEST_DIR, "test_usage_log.txt"), encoding="utf-8-sig") as f:
-            st.code(f.read(), language="text")
-        st.caption("Nhật ký gốc do script chấm ghi trên máy của nhóm, hiện nguyên văn (D:\\doan là thư mục đồ án trên máy đó).")
+        with open(os.path.join(TEST_DIR, "test_usage_log.txt"), "rb") as f:
+            goc_log = f.read()
+        st.code(ui.ngan_may(goc_log.decode("utf-8-sig", errors="replace")), language="text")
+        st.caption("Nhật ký gốc do script chấm ghi trên máy của nhóm. Khi hiển thị, đường dẫn thư mục trên máy đó được rút gọn; "
+                   "nội dung khác giữ nguyên văn. Bản gốc đầy đủ tải ở nút bên dưới.")
+        st.download_button("Tải nhật ký gốc (test_usage_log.txt)", goc_log, file_name="test_usage_log.txt", mime="text/plain")
     except Exception:
         ui.note("Chưa thấy test_usage_log.txt.", "warn")
     ui.section("Giới hạn của đánh giá cuối")

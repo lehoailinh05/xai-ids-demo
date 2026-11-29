@@ -9,6 +9,7 @@ import html
 import json
 import numbers
 import os
+import re
 import time
 
 import numpy as np
@@ -72,6 +73,34 @@ def so_gon(v):
         return "–"
     s = f"{x:,.0f}" if abs(x) >= 1000 else (f"{x:.0f}" if x == int(x) else f"{x:.4g}")
     return s.translate(_DOI_DAU)
+
+
+# 29/11: nhật ký gốc ghi trên máy Windows của nhóm có đường dẫn D:\doan\..., C:\Users\<tên>\AppData\Local\Temp\...
+# Khi hiển thị thì rút gọn (tệp gốc không đổi, vẫn tải được nguyên văn).
+_MAY_NHOM = [
+    (re.compile(r"[A-Za-z]:[\\/]Users[\\/][^\\/\s]+[\\/]AppData[\\/]Local[\\/]Temp(?=[\\/\s]|$)"), "<thư mục tạm>"),
+    (re.compile(r"[A-Za-z]:[\\/]Users[\\/][^\\/\s]+(?=[\\/\s]|$)"), "<thư mục người dùng>"),
+    (re.compile(r"[A-Za-z]:[\\/]doan[\\/]"), ""),
+    (re.compile(r"[A-Za-z]:[\\/]doan(?=[\s,.;:)\]|]|$)"), "<thư mục đồ án>"),
+]
+
+
+def ngan_may(s):
+    """Rút gọn đường dẫn trên máy nhóm khi hiển thị: D:\\doan\\test_moi\\x -> test_moi\\x;
+    C:\\Users\\<tên>\\AppData\\Local\\Temp\\y -> <thư mục tạm>\\y."""
+    s = str(s)
+    for mau, thay in _MAY_NHOM:
+        s = mau.sub(thay, s)
+    return s
+
+
+_SO_CHAM = re.compile(r"(?<![\w.])(-?\d+)\.(\d+)(?![\w.])")
+
+
+def so_trong_chu(s):
+    """Số thập phân dấu chấm trong câu chữ do thư viện sinh ra (vd quy tắc LIME "0.00 < rst_flag_number <= 1.00")
+    ghi lại bằng dấu phẩy. Không đụng tên tệp (x.csv) hay số phiên bản (1.2.3)."""
+    return _SO_CHAM.sub(r"\1,\2", str(s))
 
 
 _LOCALE_VN = {"number": {"decimal": ",", "thousands": ".", "grouping": [3], "currency": ["", " ₫"]}}
@@ -254,6 +283,10 @@ a.bell{text-decoration:none;cursor:pointer} a.bell:hover{border-color:var(--teal
 [data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"]{font-size:0 !important}
 [data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"] > *{display:none !important}
 [data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"]::after{content:"Chọn tệp";font-size:.875rem;line-height:1.6}
+/* 29/11: dòng phụ "20MB per file • ..." của Streamlit ghi tiếng Việt (bỏ qua nếu khung này có chứa nút) */
+[data-testid="stFileUploaderDropzoneInstructions"]:not(:has(button)){font-size:0 !important}
+[data-testid="stFileUploaderDropzoneInstructions"]:not(:has(button)) > *{display:none !important}
+[data-testid="stFileUploaderDropzoneInstructions"]:not(:has(button))::after{content:"Tối đa 20 MB mỗi tệp";font-size:.82rem;color:var(--muted)}
 [data-testid="stExpander"]{background:var(--panel);border-radius:10px}
 [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"]){background:var(--panel)}
 [data-testid="stVerticalBlock"][height], [data-testid="stVerticalBlockBorderWrapper"]{border-color:var(--line) !important;border-radius:12px !important}

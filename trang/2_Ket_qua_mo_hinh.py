@@ -220,7 +220,7 @@ if has_shap:
             with gl:
                 st.altair_chart(
                     ui.bd(alt.Chart(imp).mark_bar(cornerRadiusEnd=3, color=ui.TEAL).encode(
-                        y=alt.Y("feature:N", sort=list(imp.feature), title=None),
+                        y=alt.Y("feature:N", sort=list(imp.feature), title=None, axis=alt.Axis(labelOverlap=False, labelLimit=220)),
                         x=alt.X("value:Q", title="Trung bình |SHAP|, trung bình đều các lớp"),
                         tooltip=["feature", alt.Tooltip("value:Q", format=".4f")]).properties(height=max(220, 26 * len(imp)))),
                     width="stretch")
@@ -235,21 +235,28 @@ if has_shap:
         if PC_:
             ui.section("Theo từng lớp", "Trung bình |SHAP| của đầu ra lớp đó, tính trên các mẫu có nhãn thật là lớp đó "
                        "(cùng tệp kết quả, không tính lại).")
+            # 29/11: biểu đồ hiện đủ tên 10 đặc trưng (không ẩn xen kẽ); bảng bên phải là lớp đang chọn; bảng 8 lớp để rộng hết
+            # khung bên dưới cho khỏi cắt chữ.
+            lop_ = st.selectbox("Lớp", list(PC_.keys()), key="shap_theo_lop")
+            d_ = pd.DataFrame({"feature": list(PC_[lop_].keys()), "value": [float(x_) for x_ in PC_[lop_].values()]})
+            d_ = d_.sort_values("value", ascending=False).reset_index(drop=True)
+            d10_ = d_.head(10)
             pl, pr_ = st.columns([3, 2])
             with pl:
-                lop_ = st.selectbox("Lớp", list(PC_.keys()), key="shap_theo_lop")
-                d_ = pd.DataFrame({"feature": list(PC_[lop_].keys()), "value": [float(x_) for x_ in PC_[lop_].values()]})
-                d_ = d_.sort_values("value", ascending=False).head(10)
                 st.altair_chart(
-                    ui.bd(alt.Chart(d_).mark_bar(cornerRadiusEnd=3, color=ui.BLUE).encode(
-                        y=alt.Y("feature:N", sort=list(d_.feature), title=None),
-                        x=alt.X("value:Q", title=f"Trung bình |SHAP| cho lớp {lop_}"),
-                        tooltip=["feature", alt.Tooltip("value:Q", format=".4f")]).properties(height=max(200, 26 * len(d_)))),
+                    ui.bd(alt.Chart(d10_).mark_bar(cornerRadiusEnd=3, color=ui.BLUE).encode(
+                        y=alt.Y("feature:N", sort=list(d10_.feature), title=None,
+                                axis=alt.Axis(labelOverlap=False, labelLimit=220)),
+                        x=alt.X("value:Q", title=f"Trung bình |SHAP| cho lớp {lop_}", axis=alt.Axis(tickCount=6)),
+                        tooltip=["feature", alt.Tooltip("value:Q", format=".4f")]).properties(height=max(260, 30 * len(d10_)))),
                     width="stretch")
             with pr_:
-                st.dataframe(pd.DataFrame([{"Lớp": c_, "5 đặc trưng ảnh hưởng nhiều nhất": "; ".join(
-                    f"{f_} ({ui.so(float(v_)):.2f})" for f_, v_ in sorted(PC_[c_].items(), key=lambda z_: -float(z_[1]))[:5])}
-                    for c_ in PC_]), hide_index=True, width="stretch")
+                st.dataframe(d_.rename(columns={"feature": "Đặc trưng", "value": f"Trung bình |SHAP| ({lop_})"})
+                             .style.format({f"Trung bình |SHAP| ({lop_})": "{:.4f}"}, **ui.VN), hide_index=True, width="stretch")
+            st.dataframe(pd.DataFrame([{"Lớp": c_, "5 đặc trưng ảnh hưởng nhiều nhất (trung bình |SHAP|)": "; ".join(
+                f"{f_} ({ui.so(float(v_)):.2f})" for f_, v_ in sorted(PC_[c_].items(), key=lambda z_: -float(z_[1]))[:5])}
+                for c_ in PC_]), hide_index=True, width="stretch",
+                column_config={"Lớp": st.column_config.TextColumn("Lớp", width="small")})
         byc = next(((k_, v_) for k_, v_ in SJ.items()
                     if isinstance(v_, dict) and v_ and all(isinstance(x_, list) for x_ in v_.values())), None)
         if byc:
