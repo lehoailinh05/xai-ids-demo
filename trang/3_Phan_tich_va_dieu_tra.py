@@ -566,6 +566,77 @@ with right:
                    "tổng các đóng góp cộng giá trị nền bằng đúng đầu ra của mô hình và chạy lại cho cùng kết quả. "
                    "SHAP mô tả cách mô hình dùng các đặc trưng để ra dự đoán, không phải nguyên nhân thật "
                    "của cuộc tấn công. LIME bên dưới chỉ để đối chiếu.")
+        # [NHOM1_SHAP_LOGIT_CONTRASTIVE]
+        _ev = np.asarray(expl.expected_value, dtype=float).ravel()
+        _c1 = CL.index(r0.pred)
+        _phi0_1 = float(_ev[_c1])
+        _sum_phi_1 = float(np.sum(v))
+        _z1_shap = _phi0_1 + _sum_phi_1
+        _mdl_ref = getattr(getattr(expl, "model", None), "original_model", None)
+        _z1_txt = ""
+        if _mdl_ref is not None and hasattr(_mdl_ref, "decision_function"):
+            try:
+                _z1_mod = float(_mdl_ref.decision_function(row)[0, _c1])
+                _z1_txt = f" (khớp điểm thô mô hình `{ui.so(_z1_mod):+.4f}`)"
+            except Exception:
+                pass
+        st.caption(
+            f"**Đơn vị SHAP & kiểm cộng tính (lớp {r0.pred}):** SHAP tính trên điểm thô (**logit** trước softmax). "
+            f"Giá trị nền φ₀ = `{ui.so(_phi0_1):+.4f}` + tổng 18 đóng góp SHAP `{ui.so(_sum_phi_1):+.4f}` "
+            f"= **`{ui.so(_z1_shap):+.4f}`**{_z1_txt}; kết hợp cùng điểm thô của 7 lớp còn lại qua hàm softmax "
+            f"cho ra xác suất **{ui.so(float(pr.iloc[0]) * 100):.1f}%**."
+        )
+
+        # SHAP doi chieu Lop 1 vs Lop 2 cho canh bao "Can xem xet"
+        if r0.level == "Cần xem xét" and len(pr) >= 2:
+            _c2_name = str(pr.index[1])
+            _c2 = CL.index(_c2_name)
+            _sv8_key = f"sv8|{fname}|{sel}"
+            _sv8 = st.session_state.get(_sv8_key)
+            if _sv8 is None:
+                _sv_raw = expl.shap_values(row)
+                _sv8 = (np.stack(_sv_raw, axis=2) if isinstance(_sv_raw, list) else np.asarray(_sv_raw))[0]
+                st.session_state[_sv8_key] = _sv8
+            _d_phi0 = float(_ev[_c1] - _ev[_c2])
+            _d_phi = _sv8[:, _c1] - _sv8[:, _c2]
+            _d_sum = float(np.sum(_d_phi))
+            _d_tot = _d_phi0 + _d_sum
+            _log_r = float(np.log(max(float(pr.iloc[0]), 1e-12) / max(float(pr.iloc[1]), 1e-12)))
+            with st.expander(
+                f"SHAP đối chiếu trực tiếp: {r0.pred} ({ui.so(float(pr.iloc[0])*100):.0f}%) vs "
+                f"{_c2_name} ({ui.so(float(pr.iloc[1])*100):.0f}%)",
+                expanded=True,
+            ):
+                st.caption(
+                    f"Hiệu giữa hai lớp trên thang logit: "
+                    f"(φ₀,{r0.pred} − φ₀,{_c2_name}) = `{ui.so(_d_phi0):+.4f}` + tổng hiệu SHAP `{ui.so(_d_sum):+.4f}` "
+                    f"= **`{ui.so(_d_tot):+.4f}`** (bằng chính xác log(p₁/p₂) = `{ui.so(_log_r):+.4f}`). "
+                    f"Thanh đỏ đẩy về **{r0.pred}**; thanh xanh đẩy về **{_c2_name}**."
+                )
+                _od = np.argsort(-np.abs(_d_phi))[:TOPK]
+                _cdf = pd.DataFrame({
+                    "feature": [FEATS[i] for i in _od],
+                    "delta": [float(_d_phi[i]) for i in _od],
+                })
+                st.altair_chart(
+                    ui.bd(alt.Chart(_cdf).mark_bar(cornerRadiusEnd=3).encode(
+                        y=alt.Y("feature:N", sort=alt.EncodingSortField("delta", op="max", order="descending"), title=None),
+                        x=alt.X("delta:Q", title=f"Hiệu SHAP (logit): + đẩy về {r0.pred}, − đẩy về {_c2_name}"),
+                        color=alt.condition(alt.datum.delta > 0, alt.value(ui.ALERT), alt.value(ui.TEAL)),
+                        tooltip=["feature", alt.Tooltip("delta:Q", format="+.4f")],
+                    ).properties(height=max(180, 32 * len(_cdf)))),
+                    width="stretch",
+                )
+                _tbl_d = pd.DataFrame({
+                    "Đặc trưng": [FEATS[i] for i in _od],
+                    "Hiệu SHAP (logit)": [_d_phi[i] for i in _od],
+                    "Giá trị": [vals[i] for i in _od],
+                    "Nghiêng về": [r0.pred if _d_phi[i] > 0 else _c2_name for i in _od],
+                })
+                st.dataframe(
+                    _tbl_d.style.format({"Hiệu SHAP (logit)": lambda x_: f"{ui.so(x_):+.4f}", "Giá trị": ui.so_gon}),
+                    hide_index=True, width="stretch",
+                )
         top = [{"feature": FEATS[i], "shap": float(v[i]), "value": float(vals[i])} for i in o]
         key_cmp = f"{fname}|{sel}"
         with st.expander("Xem chi tiết SHAP"):
@@ -625,6 +696,29 @@ with right:
                 except Exception:
                     pass
                 st.caption(cap)
+                # [NHOM1_JACCARD_EXPLAIN]
+                _j_note = (
+                    "**Vì sao Jaccard@5 giữa SHAP và LIME thường thấp?** "
+                    "LIME chia khoảng giá trị liên tục (`discretize_continuous=True`), sinh 2.000 mẫu nhiễu loạn ngẫu nhiên "
+                    "độc lập từng chiều rồi khớp hồi quy tuyến tính cục bộ; trong khi TreeSHAP tính chính xác đóng góp "
+                    "trên cấu trúc rẽ nhánh phi tuyến của cây. "
+                )
+                try:
+                    _cfg_p = os.path.join(os.path.dirname(os.path.dirname(__file__)), "du_lieu", "cau_hinh_thuc_nghiem.json")
+                    _pairs = json.load(open(_cfg_p, encoding="utf-8")).get("high_corr_pairs", [])
+                    if _pairs:
+                        _top3 = "; ".join(
+                            f"`{p_['Đặc trưng 1']}` ↔ `{p_['Đặc trưng 2']}` (Spearman {ui.so(p_['Spearman']):.2f}, Pearson {ui.so(p_['Pearson']):.2f})"
+                            for p_ in _pairs[:3]
+                        )
+                        _j_note += (
+                            f"Ngoài ra, đo trên 50.000 dòng tập train (18 đặc trưng) cho thấy có **{len(_pairs)} cặp đặc trưng tương quan mạnh** "
+                            f"(|r| ≥ 0,65), nổi bật: {_top3}. Khi các đặc trưng mang thông tin chồng lấn, "
+                            "LIME và TreeSHAP có thể chia trọng số cho các đặc trưng đại diện khác nhau."
+                        )
+                except Exception:
+                    pass
+                st.caption(_j_note)
 
         if has_label:
             with st.expander("Đối chiếu với nhãn trong file"):

@@ -1,0 +1,132 @@
+{
+  "dataset": {
+    "name": "CICIoT2023",
+    "n_features": 18,
+    "n_classes": 8,
+    "classes": [
+      "Benign",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "Mirai",
+      "Recon",
+      "Spoofing",
+      "Web"
+    ],
+    "features": [
+      "mean_packet_size",
+      "max_packet_size",
+      "inter_arrival_time",
+      "time_to_live",
+      "ack_flag_number",
+      "min_packet_size",
+      "header_length",
+      "std_packet_size",
+      "protocol_type",
+      "https",
+      "psh_flag_number",
+      "ssh",
+      "tcp",
+      "udp",
+      "syn_flag_number",
+      "http",
+      "rst_flag_number",
+      "fin_flag_number"
+    ]
+  },
+  "tree_explainer": {
+    "method": "TreeSHAP (shap.TreeExplainer)",
+    "model_output": "raw (điểm thô / logit trước softmax)",
+    "feature_perturbation": "tree_path_dependent (dùng phân phối nút cây huấn luyện làm nền, không cần tập nền rời bên ngoài)"
+  },
+  "models": [
+    {
+      "Mô hình": "HGB_B (khóa, tách tệp)",
+      "Vai trò": "Đánh giá cuối & Kiểm chứng",
+      "Thuật toán": "HistGradientBoostingClassifier",
+      "Kích thước (MB)": 22.38,
+      "Siêu tham số chính (đọc từ tệp mô hình)": "max_iter=600 (dừng ở 407), max_leaf_nodes=63, lr=0.05, min_samples_leaf=20, l2=1.0, seed=42"
+    },
+    {
+      "Mô hình": "cw_sqrt (tách tệp)",
+      "Vai trò": "Đối chứng cân bằng lớp (1/√n)",
+      "Thuật toán": "HistGradientBoostingClassifier",
+      "Kích thước (MB)": 4.77,
+      "Siêu tham số chính (đọc từ tệp mô hình)": "max_iter=600 (dừng ở 193), max_leaf_nodes=63, lr=0.05, min_samples_leaf=20, l2=1.0, seed=42"
+    },
+    {
+      "Mô hình": "HGB_B (thăm dò)",
+      "Vai trò": "Thăm dò & demo tương tác",
+      "Thuật toán": "HistGradientBoostingClassifier",
+      "Kích thước (MB)": 32.55,
+      "Siêu tham số chính (đọc từ tệp mô hình)": "max_iter=600 (dừng ở 592), max_leaf_nodes=63, lr=0.05, min_samples_leaf=20, l2=1.0, seed=42"
+    },
+    {
+      "Mô hình": "HGB_C (thăm dò)",
+      "Vai trò": "Thăm dò (bản gọn)",
+      "Thuật toán": "HistGradientBoostingClassifier",
+      "Kích thước (MB)": 2.59,
+      "Siêu tham số chính (đọc từ tệp mô hình)": "max_iter=600 (dừng ở 93), max_leaf_nodes=31, lr=0.05, min_samples_leaf=20, l2=0.0, seed=42"
+    },
+    {
+      "Mô hình": "RandomForest",
+      "Vai trò": "Thăm dò (đối chứng)",
+      "Thuật toán": "RandomForestClassifier",
+      "Kích thước (MB)": 1821.5,
+      "Siêu tham số chính (đọc từ tệp mô hình)": "n_estimators=100, max_depth=None, min_samples_leaf=2, max_features=sqrt, class_weight=balanced_subsample, seed=42"
+    },
+    {
+      "Mô hình": "DecisionTree",
+      "Vai trò": "Thăm dò (baseline)",
+      "Thuật toán": "DecisionTreeClassifier",
+      "Kích thước (MB)": 3.2,
+      "Siêu tham số chính (đọc từ tệp mô hình)": "max_depth=20, min_samples_leaf=1, class_weight=balanced, seed=42"
+    },
+    {
+      "Mô hình": "MLP",
+      "Vai trò": "Đối chứng mạng nơ-ron (val)",
+      "Thuật toán": "MLPClassifier",
+      "Kích thước (MB)": 0.14,
+      "Siêu tham số chính (đọc từ tệp mô hình)": "hidden_layer_sizes=(128, 64), max_iter=40, lr=constant, alpha=0.0001, seed=42"
+    }
+  ],
+  "corr_note": "Đo trên 50.000 dòng lấy mẫu ngẫu nhiên (seed 42) từ tập huấn luyện thăm dò (chỉ trong 18 đặc trưng đầu vào, không đụng tập test).",
+  "high_corr_pairs": [
+    {
+      "Đặc trưng 1": "mean_packet_size",
+      "Đặc trưng 2": "max_packet_size",
+      "Spearman": 0.973,
+      "Pearson": 0.7449
+    },
+    {
+      "Đặc trưng 1": "rst_flag_number",
+      "Đặc trưng 2": "fin_flag_number",
+      "Spearman": 0.5121,
+      "Pearson": 0.9358
+    },
+    {
+      "Đặc trưng 1": "max_packet_size",
+      "Đặc trưng 2": "std_packet_size",
+      "Spearman": 0.8599,
+      "Pearson": 0.9217
+    },
+    {
+      "Đặc trưng 1": "header_length",
+      "Đặc trưng 2": "tcp",
+      "Spearman": 0.8539,
+      "Pearson": 0.8936
+    },
+    {
+      "Đặc trưng 1": "mean_packet_size",
+      "Đặc trưng 2": "std_packet_size",
+      "Spearman": 0.8073,
+      "Pearson": 0.751
+    },
+    {
+      "Đặc trưng 1": "ack_flag_number",
+      "Đặc trưng 2": "psh_flag_number",
+      "Spearman": 0.7614,
+      "Pearson": 0.7848
+    }
+  ]
+}

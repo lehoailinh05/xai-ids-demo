@@ -68,6 +68,7 @@ if os.path.exists(b4_path):
 b15_path, xn2_path, b17_path = ui.p("b15_nguong_van_hanh.json"), ui.p("xac_nhan_2_results.json"), ui.p("b17_duong_cong_hoc.json")
 if os.path.exists(b15_path) and os.path.exists(xn2_path):
     tab_names.append("Điểm vận hành")
+tab_names.append("Cấu hình thực nghiệm")
 tabs = st.tabs(tab_names)
 
 # ---------------- So sánh mô hình ----------------
@@ -451,3 +452,41 @@ if "Điểm vận hành" in tab_names:
                                                               + f" ({LT['theo_diem_van_hanh'][k][c]['ty_le_dat_tan_cong_trong_loat'] * 100:.0f}%)"
                                                   for k in DV}} for c in classes if c != "Benign"]).set_index("Lớp"))
         st.caption("Chi tiết và các yếu tố đe dọa tính hợp lệ: BAO_CAO_DANH_GIA_BO_SUNG.md (trang Kiểm chứng số liệu, tab Báo cáo).")
+
+
+# [NHOM1_CAU_HINH_THUC_NGHIEM]
+with tabs[tab_names.index("Cấu hình thực nghiệm")]:
+    ui.section(
+        "Cấu hình thực nghiệm và siêu tham số mô hình",
+        "Toàn bộ siêu tham số bên dưới được đọc trực tiếp từ các tệp mô hình (.joblib), không chép tay.",
+    )
+    _cfg_p2 = os.path.join(os.path.dirname(os.path.dirname(__file__)), "du_lieu", "cau_hinh_thuc_nghiem.json")
+    if os.path.exists(_cfg_p2):
+        _CFG = json.load(open(_cfg_p2, encoding="utf-8"))
+        _ds = _CFG["dataset"]
+        _te = _CFG["tree_explainer"]
+        c1_, c2_ = st.columns(2)
+        with c1_:
+            st.markdown(f"**Nguồn dữ liệu:** `{_ds['name']}` ({_ds['n_features']} đặc trưng gói/luồng, {_ds['n_classes']} lớp)")
+            st.caption("8 lớp: " + ", ".join(_ds["classes"]))
+        with c2_:
+            st.markdown(f"**Cấu hình giải thích:** `{_te['method']}`")
+            st.caption(f"Đầu ra: {_te['model_output']}. Chế độ: {_te['feature_perturbation']}.")
+
+        st.markdown("**Bảng siêu tham số các mô hình**")
+        _mdf = pd.DataFrame(_CFG["models"])
+        st.dataframe(
+            _mdf.style.format({"Kích thước (MB)": lambda x_: f"{ui.so(x_):.2f}"}),
+            hide_index=True, width="stretch",
+        )
+
+        st.markdown("**Các cặp đặc trưng tương quan mạnh trong 18 đặc trưng đầu vào (|r| ≥ 0,65)**")
+        st.caption(_CFG.get("corr_note", ""))
+        _cdf2 = pd.DataFrame(_CFG["high_corr_pairs"])
+        if not _cdf2.empty:
+            st.dataframe(
+                _cdf2.style.format({"Spearman": lambda x_: f"{ui.so(x_):+.4f}", "Pearson": lambda x_: f"{ui.so(x_):+.4f}"}),
+                hide_index=True, width="stretch",
+            )
+    else:
+        ui.note("Chưa tìm thấy tệp du_lieu/cau_hinh_thuc_nghiem.json.", "warn")
