@@ -28,6 +28,34 @@ def pretty(fname):
     return s
 
 
+def nhan_ngan(fname):
+    """29/11: nhãn ngắn cho bảng So sánh các phiên: '20 dòng/s · tải giả lập +300 ms'."""
+    core = fname.replace("gateway_log_rate", "").replace(".jsonl", "")
+    rate, _, tag = core.partition("_")
+    parts = tag.split("_") if tag else []
+    is_x = lambda t: t.startswith("x") and t[1:].isdigit()
+    s = f"{rate} dòng/s"
+    extra = next((t[1:] for t in parts if is_x(t)), None)
+    if extra:
+        s += f" · tải giả lập +{extra} ms"
+    if "live" in parts:
+        s += " · chạy từ ứng dụng"
+    other = [t for t in parts if t != "live" and not is_x(t)]
+    if other:
+        s += f" ({'_'.join(other)})"
+    return s
+
+
+def thu_tu_phien(f):
+    """Xếp phiên theo tốc độ đặt (5, 10, 20, 50) thay vì theo tên tệp (10, 20, 5, 50)."""
+    core = os.path.basename(f).replace("gateway_summary_rate", "").replace(".json", "")
+    rate, _, tag = core.partition("_")
+    try:
+        return (0, float(rate), tag)
+    except ValueError:
+        return (1, 0.0, core)
+
+
 names = [os.path.basename(x) for x in logs]
 with st.sidebar:
     st.markdown("**Phiên Gateway**")
@@ -196,7 +224,7 @@ with tab_al:
 with tab_cmp:
     ui.section("So sánh các phiên đã chạy", "Mỗi dòng là một lần chạy gateway_cli.py với tốc độ phát khác nhau.")
     rows_ = []
-    for f in sorted(glob.glob(ui.p("gateway_summary_rate*.json"))):
+    for f in sorted(glob.glob(ui.p("gateway_summary_rate*.json")), key=thu_tu_phien):
         try:
             s = json.load(open(f, encoding="utf-8"))
         except Exception:
@@ -204,7 +232,7 @@ with tab_cmp:
         c = s.get("counters", {})
         sec = s.get("stream_seconds") or float("nan")
         ex, ed = s.get("explain_ms") or {}, s.get("explain_delay_ms") or {}
-        label = pretty(os.path.basename(f).replace("gateway_summary_", "gateway_log_").replace(".json", ".jsonl"))
+        label = nhan_ngan(os.path.basename(f).replace("gateway_summary_", "gateway_log_").replace(".json", ".jsonl"))
         rows_.append({
             "Phiên": label,
             "Đặt (dòng/s)": s.get("rate_per_s"),
@@ -236,8 +264,15 @@ with tab_cmp:
                  "Bị bỏ": "Số cảnh báo bị bỏ giải thích vì hàng đợi đầy",
                  "Bỏ (%)": "Tỷ lệ cảnh báo bị bỏ giải thích",
                  "RAM (MB)": "RAM đỉnh của tiến trình gateway"}
-        st.dataframe(cmp_df.style.format(fmt, na_rep="-", **ui.VN), width="stretch",
-                     column_config={k_: st.column_config.NumberColumn(k_, help=v_) for k_, v_ in goi_y.items()})
+        # 29/11 (lần 11): một bảng 11 cột vẫn rộng hơn khung (cột cuối bị cắt, phải kéo ngang), nên chia hai bảng cùng
+        # danh sách phiên; mỗi bảng nằm trọn trong khung. Tệp CSV tải về vẫn đủ 11 cột.
+        for tieu_de_, cot_ in (("Tốc độ phát và thời gian phát hiện (ms)",
+                                ["Đặt (dòng/s)", "Thực (dòng/s)", "Phát hiện p50", "p95", "p99"]),
+                               ("Giải thích SHAP và tài nguyên",
+                                ["Tính SHAP p50", "Chờ SHAP p50", "Đã giải thích", "Bị bỏ", "Bỏ (%)", "RAM (MB)"])):
+            st.markdown(f"**{tieu_de_}**")
+            st.dataframe(cmp_df[cot_].style.format({k_: fmt[k_] for k_ in cot_}, na_rep="-", **ui.VN), width="stretch",
+                         column_config={k_: st.column_config.NumberColumn(k_, help=goi_y[k_]) for k_ in cot_})
         st.caption("Thời gian tính bằng ms. Phát hiện: phân loại một dòng. Tính SHAP: tính một giải thích. Chờ SHAP: từ lúc có "
                    "cảnh báo đến lúc có giải thích, gồm thời gian đợi trong hàng đợi. Rê chuột lên tên cột để xem giải thích.")
         st.download_button("Tải bảng so sánh (CSV)", cmp_df.to_csv().encode("utf-8-sig"),

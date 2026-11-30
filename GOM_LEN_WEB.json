@@ -1,7 +1,7 @@
 {
- "luc": "2026-11-29T22:52:57",
+ "luc": "2026-11-30T17:42:04",
  "may": "DESKTOP-BGFJA8E",
- "tong_byte": 123435674,
+ "tong_byte": 123437753,
  "da_chep": [
   {
    "tep": "app_dashboard.py",
@@ -47,10 +47,10 @@
   },
   {
    "tep": "gom_demo_len_web.py",
-   "byte": 147848,
-   "sha256": "04c2830f2c44bf42b1e83cae92815ff3b04dbeb6f8bf0ca16a5b08fbcdd7c209",
+   "byte": 149570,
+   "sha256": "50c9dfc158444cbf4ae07f8caf637cebd33d8830903771eb18598d147f7b66ec",
    "ghi_chu": "",
-   "mtime": 1795966754.566
+   "mtime": 1796023882.1
   },
   {
    "tep": "gw_live.py",
@@ -1285,10 +1285,10 @@
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/nhat_ky_doc_kho.txt",
-   "byte": 4484,
-   "sha256": "0030e55160ebd2764f8c5516ee1e77a04317cc579c6912be035cd56f8ba9fd7f",
+   "byte": 4841,
+   "sha256": "d828073f5ca8b5045274df58972ad022f25e9d6ae545eb0d269f437079099840",
    "ghi_chu": "",
-   "mtime": 1795859474.584
+   "mtime": 1795967575.18
   },
   {
    "tep": "du_lieu/phong_thi/phan_tich/phan_tich_cac_de_da_thi_20261123_154933.json",
@@ -2458,42 +2458,42 @@
   },
   {
    "tep": "ui_common.py",
-   "ket_qua": "đã thay (lần 10)",
+   "ket_qua": "đã thay (lần 11)",
    "mo_ta": "phần chung: số kiểu Việt Nam, thanh trạng thái theo nhóm trang, thẻ số chia đều, sơ đồ luồng co theo khung, ô tải tệp"
   },
   {
    "tep": "trang/0_Tong_quan_SOC.py",
-   "ket_qua": "đã thay (lần 10)",
+   "ket_qua": "đã thay (lần 11)",
    "mo_ta": "Tổng quan SOC: nút điều khiển 2 hàng, số kiểu Việt Nam"
   },
   {
    "tep": "trang/1_Giam_sat_gateway.py",
-   "ket_qua": "đã thay (lần 10)",
-   "mo_ta": "Giám sát Gateway: bảng rộng, làm tròn SHAP, tên cột so sánh ngắn, số kiểu Việt Nam"
+   "ket_qua": "đã thay (lần 11)",
+   "mo_ta": "Giám sát Gateway: bảng rộng, làm tròn SHAP, so sánh các phiên chia hai bảng vừa khung, số kiểu Việt Nam"
   },
   {
    "tep": "trang/2_Ket_qua_mo_hinh.py",
-   "ket_qua": "đã thay (lần 10)",
+   "ket_qua": "đã thay (lần 11)",
    "mo_ta": "Hiệu năng mô hình: tiêu đề, biểu đồ SHAP nền tối theo lớp, số kiểu Việt Nam"
   },
   {
    "tep": "trang/3_Phan_tich_va_dieu_tra.py",
-   "ket_qua": "đã thay (lần 10)",
-   "mo_ta": "Điều tra cảnh báo: báo xong 4/4 bước, bộ lọc dạng nút, bảng LIME rộng, số kiểu Việt Nam"
+   "ket_qua": "đã thay (lần 11)",
+   "mo_ta": "Điều tra cảnh báo: báo xong 4/4 bước, bộ lọc dạng nút tự xuống dòng, bảng LIME 3 cột vừa khung, số kiểu Việt Nam"
   },
   {
    "tep": "trang/4_Gateway_truc_tiep.py",
-   "ket_qua": "đã thay (lần 10)",
+   "ket_qua": "đã thay (lần 11)",
    "mo_ta": "Gateway trực tiếp: nhãn ô tích ngắn, số kiểu Việt Nam"
   },
   {
    "tep": "trang/6_Ket_qua_cuoi.py",
-   "ket_qua": "đã thay (lần 10)",
+   "ket_qua": "đã thay (lần 11)",
    "mo_ta": "Kết quả cuối: biểu đồ dấu phẩy, nhật ký gốc hiện đường dẫn rút gọn"
   },
   {
    "tep": "trang/7_Phong_thi_kin.py",
-   "ket_qua": "đã thay (lần 10)",
+   "ket_qua": "đã thay (lần 11)",
    "mo_ta": "Buồng kiểm chứng độc lập: đường dẫn ngắn (cả giấy chứng nhận, tệp thử phá), biểu đồ dấu phẩy"
   },
   {

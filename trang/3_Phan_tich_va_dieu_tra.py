@@ -1,4 +1,4 @@
-import datetime, hashlib, json, os, time
+import datetime, hashlib, inspect, json, os, time
 import numpy as np, pandas as pd, joblib, shap, streamlit as st
 import altair as alt
 import ui_common as ui
@@ -437,11 +437,16 @@ left, right = st.columns([2, 3], gap="large")
 
 with left:
     st.subheader("Hàng đợi cảnh báo")
-    # 29/11: nút chọn (st.pills) tự xuống dòng nên không bị cắt chữ như ô chọn nhiều trong cột hẹp. Khóa của ô loại tấn
-    # công gồm cả danh sách loại: đổi sang file có loại khác thì ô chọn lại đủ mọi loại (như ô chọn nhiều trước đây).
-    lv_sel = st.pills("Mức tin cậy", LEVELS, selection_mode="multi", default=LEVELS, key="loc_muc_tin_cay") or []
+    # 29/11: bộ lọc dạng nút (st.pills). Từ Streamlit 1.63, nút đặt thẳng trong cột mặc định nằm một hàng và cuộn ngang
+    # (Recon, Spoofing, Web bị khuất), nên đặt wrap=True cho xuống dòng; bản Streamlit chưa có tham số này thì bỏ qua.
+    # Khóa của ô loại tấn công gồm cả danh sách loại: đổi sang file có loại khác thì ô chọn lại đủ mọi loại.
+    try:
+        _xd = {"wrap": True} if "wrap" in inspect.signature(st.pills).parameters else {}
+    except (TypeError, ValueError):
+        _xd = {}
+    lv_sel = st.pills("Mức tin cậy", LEVELS, selection_mode="multi", default=LEVELS, key="loc_muc_tin_cay", **_xd) or []
     cls_sel = (st.pills("Loại tấn công", attack_classes, selection_mode="multi", default=attack_classes,
-                        key="loc_loai_tan_cong|" + "|".join(attack_classes)) or []) if attack_classes else []
+                        key="loc_loai_tan_cong|" + "|".join(attack_classes), **_xd) or []) if attack_classes else []
     only_todo = st.checkbox("Chỉ hiện chưa xử lý", value=False, help="Ẩn các cảnh báo đã có quyết định trong nhật ký.")
 
     q = res[res.alert & res.level.isin(lv_sel) & res.pred.isin(cls_sel)].copy()
@@ -599,21 +604,20 @@ with right:
                 s5 = [int(i) for i in o[:5]]
                 l5 = lr["idx"][:5]
                 jac = len(set(s5) & set(l5)) / max(len(set(s5) | set(l5)), 1)
+                # 29/11: ngưỡng trong quy tắc LIME ghi dấu phẩy thập phân như các số khác trên trang (0.04 -> 0,04).
+                # Bỏ cột Đặc trưng (quy tắc đã ghi tên đặc trưng) và bỏ độ rộng cố định: 3 cột tự co vừa khung bên phải,
+                # không đẩy cột Trọng số ra ngoài.
                 st.dataframe(pd.DataFrame({
-                    "Đặc trưng": [FEATS[i] for i in l5],
-                    # 29/11: ngưỡng trong quy tắc LIME ghi dấu phẩy thập phân như các số khác trên trang (0.04 -> 0,04)
                     "Quy tắc LIME": [ui.so_trong_chu(r_) for r_ in lr["rule"][:5]],
                     "Trọng số": lr["w"][:5],
-                    "Có trong top 5 SHAP": ["Có" if i in s5 else "Không" for i in l5]}).style.format(
+                    "Trong top 5 SHAP": ["Có" if i in s5 else "Không" for i in l5]}).style.format(
                     {"Trọng số": lambda x_: f"{ui.so(x_):+.4f}"}), hide_index=True, width="stretch",
-                    column_config={"Đặc trưng": st.column_config.TextColumn("Đặc trưng", width="medium"),
-                                   "Quy tắc LIME": st.column_config.TextColumn("Quy tắc LIME", width="large"),
-                                   "Trọng số": st.column_config.Column("Trọng số", width="small"),
-                                   "Có trong top 5 SHAP": st.column_config.TextColumn("Top 5 SHAP", width="small",
-                                                                                     help="Đặc trưng này có trong top 5 của SHAP không")})
+                    column_config={"Trong top 5 SHAP": st.column_config.TextColumn(
+                        "Trong top 5 SHAP", help="Đặc trưng của quy tắc này có nằm trong 5 đặc trưng SHAP lớn nhất không")})
                 st.markdown(f"Độ trùng top 5 giữa SHAP và LIME (Jaccard@5): **{ui.so(jac):.2f}**. "
                             f"Thời gian tính: LIME {ui.so(lr['ms']):,.0f} ms, SHAP {ui.so(ex_ms):,.0f} ms.")
-                cap = ("Trọng số dương nghĩa là đặc trưng đẩy về nhãn dự đoán. Cấu hình: 2.000 mẫu, dữ liệu nền 5.000 dòng "
+                cap = ("Mỗi quy tắc ghi tên đặc trưng và khoảng giá trị. Trọng số dương nghĩa là đặc trưng đẩy về nhãn dự đoán, "
+                       "âm là kéo ngược lại. Cấu hình: 2.000 mẫu, dữ liệu nền 5.000 dòng "
                        "của tập train, seed 42, tham số mặc định của thư viện lime. Độ trùng thấp không cho biết phương pháp nào đúng.")
                 try:
                     jm = json.load(open(ui.p("lime_jaccard_results.json"), encoding="utf-8"))["summary"]["j5_mean"]
