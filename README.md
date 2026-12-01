@@ -1,6 +1,6 @@
 # XAI-IDS IoT: demo phát hiện xâm nhập có giải thích (CICIoT2023)
 
-Đồ án tốt nghiệp, nhóm 01: Lê Thị Hoài Linh (A47490), Vũ Huy Hoàng (A47491), Trần Văn Huy (A47390).
+Chuyên đề tốt nghiệp, nhóm 01: Lê Thị Hoài Linh (A47490), Vũ Huy Hoàng (A47491), Trần Văn Huy (A47390).
 Giảng viên hướng dẫn: PGS.TS Hoàng Trọng Minh.
 
 Demo chạy chuỗi: dòng lưu lượng vào, phân loại, cảnh báo, giải thích bằng SHAP (phương pháp chính; LIME chỉ để đối chiếu), ghi nhật ký quyết định.
@@ -137,4 +137,4 @@ FAR là tỷ lệ Benign bị báo là tấn công. Thực nghiệm 1: recall Br
 - Trang **Phòng thi kín** (nhóm Kiểm chứng) đọc kết quả buổi thi thật trong `D:\doan\phong_thi` (đặt biến môi trường `XAIIDS_PHONG_THI` nếu để chỗ khác): kết quả 12 lần thi, so với diễn tập, trình tự cam kết và số NIST, nút chạy script kiểm tra độc lập, và nút thử sửa nhật ký trên bản sao.
 - Trang chỉ đọc, không ghi gì vào kho thi. Lệnh thi vẫn chạy bằng dòng lệnh (`python D:\doan\phong_thi\phong_thi.py thi --kho that`); trang không có nút thi.
 - Ghi chú của nhóm (lần không tính, giờ gửi Zalo, mã đã gửi thầy) nằm ở `D:\doan\phong_thi\ghi_chu_thi_that.json`, ngoài kho thi.
-- Kết quả chính thức của đồ án vẫn là test cuối ngày 10/11 (trang Kết quả cuối).
+- Kết quả chính thức của chuyên đề vẫn là test cuối ngày 10/11 (trang Kết quả cuối).

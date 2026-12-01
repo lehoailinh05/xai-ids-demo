@@ -94,14 +94,14 @@ for tab, d, ten in ((tabs["Tiêu chí (i)"], KI, "tiêu chí (i)"), (tabs["Góp 
 with tabs["Đánh giá bổ sung"]:
     if B18 and XN2:
         ui.section("So sánh giao thức đánh giá trên cùng file gốc",
-                   "Giao thức ngây thơ (chia ngẫu nhiên theo dòng, không khử trùng) hay gặp trong tài liệu, so với giao thức của đồ án. "
+                   "Giao thức ngây thơ (chia ngẫu nhiên theo dòng, không khử trùng) hay gặp trong tài liệu, so với giao thức của chuyên đề. "
                    "Cùng công thức mô hình chính.")
         bt = B18["bien_the"]
         hang = [{"Giao thức": f"Ngây thơ, {v['so_dac_trung']} đặc trưng", "Accuracy": v["accuracy"], "Macro-F1": v["macro_f1"],
                  "FAR (%)": v["false_alarm_rate"] * 100} for v in bt.values()]
-        hang += [{"Giao thức": "Đồ án: test cũ (chia theo dòng) (khử trùng, chia theo vector)", "Accuracy": TR["models"][ui.MAIN]["accuracy"],
+        hang += [{"Giao thức": "Chuyên đề: test cũ (chia theo dòng) (khử trùng, chia theo vector)", "Accuracy": TR["models"][ui.MAIN]["accuracy"],
                   "Macro-F1": TR["models"][ui.MAIN]["macro_f1"], "FAR (%)": TR["models"][ui.MAIN]["false_alarm_rate"] * 100},
-                 {"Giao thức": "Đồ án: tập xác nhận 2 (vector chưa dùng)", "Accuracy": XN2["ket_qua"]["argmax"]["accuracy"],
+                 {"Giao thức": "Chuyên đề: tập xác nhận 2 (vector chưa dùng)", "Accuracy": XN2["ket_qua"]["argmax"]["accuracy"],
                   "Macro-F1": XN2["ket_qua"]["argmax"]["macro_f1"], "FAR (%)": XN2["ket_qua"]["argmax"]["false_alarm_rate"] * 100}]
         st.dataframe(pd.DataFrame(hang).set_index("Giao thức").style.format({"Accuracy": "{:.4f}", "Macro-F1": "{:.4f}", "FAR (%)": "{:.2f}"}))
         LIT = ui.doc_json("tai_lieu_so_sanh.json") or {}

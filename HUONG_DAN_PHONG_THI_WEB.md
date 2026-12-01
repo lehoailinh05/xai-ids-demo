@@ -112,7 +112,7 @@ Màn hình phải có "Gom vào kho Git trống D:\doan\demo_web" và **XONG**. 
 - không đưa lên các phiên "chạy từ ứng dụng" ghi trên máy nhóm (`gateway_*_live.*`), để trên web nhãn này chỉ là phiên chạy
   trên máy chủ web;
 - xác suất của cảnh báo gateway ghi thống nhất 1 chữ số thập phân (vd 64.5%) ở mọi trang; chuông cảnh báo ghi 3 chữ số;
-- bản web không ghi chữ "Nhóm 01" và ghi "Chuyên đề tốt nghiệp" thay cho "Đồ án tốt nghiệp" (demo trên máy giữ nguyên); không chép các thư mục sao lưu cũ `sao_luu_*`;
+- bản web không ghi chữ "Nhóm 01" và ghi "Chuyên đề tốt nghiệp" thay cho "Chuyên đề tốt nghiệp" (demo trên máy giữ nguyên); không chép các thư mục sao lưu cũ `sao_luu_*`;
 - viết `requirements.txt` lấy **đúng phiên bản** các gói đang cài trong venv_thu (cả streamlit, starlette, uvicorn);
 - tạo `.gitattributes` để Git giữ nguyên từng byte (không đổi xuống dòng CRLF thành LF). Thiếu tệp này thì mã băm
   của các tệp ghi trên Windows (giấy chứng nhận, `tong_hop.csv` đợt 19/11...) trên web sẽ lệch với máy nhóm.

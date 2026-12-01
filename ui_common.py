@@ -81,7 +81,7 @@ _MAY_NHOM = [
     (re.compile(r"[A-Za-z]:[\\/]Users[\\/][^\\/\s]+[\\/]AppData[\\/]Local[\\/]Temp(?=[\\/\s]|$)"), "<thư mục tạm>"),
     (re.compile(r"[A-Za-z]:[\\/]Users[\\/][^\\/\s]+(?=[\\/\s]|$)"), "<thư mục người dùng>"),
     (re.compile(r"[A-Za-z]:[\\/]doan[\\/]"), ""),
-    (re.compile(r"[A-Za-z]:[\\/]doan(?=[\s,.;:)\]|]|$)"), "<thư mục đồ án>"),
+    (re.compile(r"[A-Za-z]:[\\/]doan(?=[\s,.;:)\]|]|$)"), "<thư mục chuyên đề>"),
 ]
 
 
