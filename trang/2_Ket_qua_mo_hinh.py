@@ -458,7 +458,8 @@ if "Điểm vận hành" in tab_names:
 with tabs[tab_names.index("Cấu hình thực nghiệm")]:
     ui.section(
         "Cấu hình thực nghiệm và siêu tham số mô hình",
-        "Toàn bộ siêu tham số bên dưới được đọc trực tiếp từ các tệp mô hình (.joblib), không chép tay.",
+        "Siêu tham số đọc từ các tệp mô hình (.joblib) trên máy nhóm bằng get_params(); số vòng dừng là thuộc tính "
+        "n_iter_ của mô hình. Không chép tay. Tệp RandomForest (1,8 GB) không đưa lên web, chỉ đưa bảng tham số.",
     )
     _cfg_p2 = os.path.join(os.path.dirname(os.path.dirname(__file__)), "du_lieu", "cau_hinh_thuc_nghiem.json")
     if os.path.exists(_cfg_p2):
@@ -467,20 +468,36 @@ with tabs[tab_names.index("Cấu hình thực nghiệm")]:
         _te = _CFG["tree_explainer"]
         c1_, c2_ = st.columns(2)
         with c1_:
-            st.markdown(f"**Nguồn dữ liệu:** `{_ds['name']}` ({_ds['n_features']} đặc trưng gói/luồng, {_ds['n_classes']} lớp)")
-            st.caption("8 lớp: " + ", ".join(_ds["classes"]))
+            # 07/12 (lần 12): ghi nguồn gốc bộ dữ liệu, không chỉ tên
+            st.markdown(f"**Nguồn dữ liệu:** `{_ds['name']}`" + (f" ({_ds['nguon']})" if _ds.get("nguon") else ""))
+            if _ds.get("mo_ta_goc"):
+                st.caption(_ds["mo_ta_goc"])
+            st.caption(f"Chuyên đề dùng {_ds['n_features']} đặc trưng gói/luồng đã chọn và {_ds['n_classes']} lớp: "
+                       + ", ".join(_ds["classes"]) + ".")
         with c2_:
             st.markdown(f"**Cấu hình giải thích:** `{_te['method']}`")
             st.caption(f"Đầu ra: {_te['model_output']}. Chế độ: {_te['feature_perturbation']}.")
 
-        st.markdown("**Bảng siêu tham số các mô hình**")
+        # 07/12 (lần 12): cột siêu tham số dài làm bảng rộng hơn khung (phải kéo ngang, chữ bị cắt), nên bảng chỉ giữ
+        # 4 cột ngắn; siêu tham số ghi thành danh sách tự xuống dòng; toàn bộ get_params() xem trong ô mở rộng.
+        st.markdown("**Các mô hình**")
         _mdf = pd.DataFrame(_CFG["models"])
+        _cot_ngan = [c_ for c_ in ["Mô hình", "Vai trò", "Thuật toán", "Kích thước (MB)"] if c_ in _mdf.columns]
         st.dataframe(
-            _mdf.style.format({"Kích thước (MB)": lambda x_: f"{ui.so(x_):.2f}"}),
+            _mdf[_cot_ngan].style.format({"Kích thước (MB)": lambda x_: f"{ui.so(x_):.2f}"}),
             hide_index=True, width="stretch",
         )
+        _cot_ts = next((c_ for c_ in _mdf.columns if str(c_).startswith("Siêu tham số")), None)
+        if _cot_ts is not None:
+            st.markdown("**Siêu tham số chính** (đọc từ tệp mô hình)")
+            st.markdown("\n".join(f"- **{r_['Mô hình']}:** {r_[_cot_ts]}" for r_ in _CFG["models"]))
+        _day_du = _CFG.get("params_day_du") or {}
+        if _day_du:
+            with st.expander("Xem toàn bộ tham số của từng mô hình (get_params)"):
+                _chon = st.selectbox("Mô hình", list(_day_du), key="cfg_mo_hinh")
+                st.table(pd.DataFrame(sorted(_day_du[_chon].items()), columns=["Tham số", "Giá trị"]).set_index("Tham số"))
 
-        st.markdown("**Các cặp đặc trưng tương quan mạnh trong 18 đặc trưng đầu vào (|r| ≥ 0,65)**")
+        st.markdown("**Các cặp đặc trưng tương quan mạnh trong 18 đặc trưng đầu vào (|r| ≥ 0,65 theo Spearman hoặc Pearson)**")
         st.caption(_CFG.get("corr_note", ""))
         _cdf2 = pd.DataFrame(_CFG["high_corr_pairs"])
         if not _cdf2.empty:

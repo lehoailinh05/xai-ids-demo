@@ -32,7 +32,9 @@
       "http",
       "rst_flag_number",
       "fin_flag_number"
-    ]
+    ],
+    "nguon": "Canadian Institute for Cybersecurity, Đại học New Brunswick; Neto và cộng sự, Sensors 23(13):5941, 2023",
+    "mo_ta_goc": "Bộ gốc: 33 kiểu tấn công thực hiện trên mạng 105 thiết bị IoT, xếp thành 7 nhóm (DDoS, DoS, Recon, Web, BruteForce, Spoofing, Mirai), kèm lưu lượng bình thường (Benign)."
   },
   "tree_explainer": {
     "method": "TreeSHAP (shap.TreeExplainer)",
@@ -45,49 +47,49 @@
       "Vai trò": "Đánh giá cuối & Kiểm chứng",
       "Thuật toán": "HistGradientBoostingClassifier",
       "Kích thước (MB)": 22.38,
-      "Siêu tham số chính (đọc từ tệp mô hình)": "max_iter=600 (dừng ở 407), max_leaf_nodes=63, lr=0.05, min_samples_leaf=20, l2=1.0, seed=42"
+      "Siêu tham số chính (đọc từ tệp mô hình)": "`learning_rate=0.05`, `max_iter=600` (dừng sớm ở vòng 407: `early_stopping=True`, `validation_fraction=0.1`, `n_iter_no_change=20`), `max_leaf_nodes=63`, `min_samples_leaf=20`, `l2_regularization=1.0`, `max_bins=255`, `random_state=42`"
     },
     {
       "Mô hình": "cw_sqrt (tách tệp)",
       "Vai trò": "Đối chứng cân bằng lớp (1/√n)",
       "Thuật toán": "HistGradientBoostingClassifier",
       "Kích thước (MB)": 4.77,
-      "Siêu tham số chính (đọc từ tệp mô hình)": "max_iter=600 (dừng ở 193), max_leaf_nodes=63, lr=0.05, min_samples_leaf=20, l2=1.0, seed=42"
+      "Siêu tham số chính (đọc từ tệp mô hình)": "`learning_rate=0.05`, `max_iter=600` (dừng sớm ở vòng 193: `early_stopping=True`, `validation_fraction=0.1`, `n_iter_no_change=20`), `max_leaf_nodes=63`, `min_samples_leaf=20`, `l2_regularization=1.0`, `max_bins=255`, `random_state=42`; trọng số mẫu lớp c = √(N_train / (8 · n_c)) đưa vào lúc huấn luyện (sample_weight, nên không có trong get_params)"
     },
     {
       "Mô hình": "HGB_B (thăm dò)",
       "Vai trò": "Thăm dò & demo tương tác",
       "Thuật toán": "HistGradientBoostingClassifier",
       "Kích thước (MB)": 32.55,
-      "Siêu tham số chính (đọc từ tệp mô hình)": "max_iter=600 (dừng ở 592), max_leaf_nodes=63, lr=0.05, min_samples_leaf=20, l2=1.0, seed=42"
+      "Siêu tham số chính (đọc từ tệp mô hình)": "`learning_rate=0.05`, `max_iter=600` (dừng sớm ở vòng 592: `early_stopping=True`, `validation_fraction=0.1`, `n_iter_no_change=20`), `max_leaf_nodes=63`, `min_samples_leaf=20`, `l2_regularization=1.0`, `max_bins=255`, `random_state=42`"
     },
     {
       "Mô hình": "HGB_C (thăm dò)",
       "Vai trò": "Thăm dò (bản gọn)",
       "Thuật toán": "HistGradientBoostingClassifier",
       "Kích thước (MB)": 2.59,
-      "Siêu tham số chính (đọc từ tệp mô hình)": "max_iter=600 (dừng ở 93), max_leaf_nodes=31, lr=0.05, min_samples_leaf=20, l2=0.0, seed=42"
+      "Siêu tham số chính (đọc từ tệp mô hình)": "`learning_rate=0.05`, `max_iter=600` (dừng sớm ở vòng 93: `early_stopping=True`, `validation_fraction=0.1`, `n_iter_no_change=20`), `max_leaf_nodes=31`, `min_samples_leaf=20`, `l2_regularization=0.0`, `max_bins=255`, `random_state=42`"
     },
     {
       "Mô hình": "RandomForest",
       "Vai trò": "Thăm dò (đối chứng)",
       "Thuật toán": "RandomForestClassifier",
       "Kích thước (MB)": 1821.5,
-      "Siêu tham số chính (đọc từ tệp mô hình)": "n_estimators=100, max_depth=None, min_samples_leaf=2, max_features=sqrt, class_weight=balanced_subsample, seed=42"
+      "Siêu tham số chính (đọc từ tệp mô hình)": "`n_estimators=100`, `max_depth=None`, `min_samples_leaf=2`, `max_features=sqrt`, `class_weight=balanced_subsample`, `bootstrap=True`, `random_state=42`"
     },
     {
       "Mô hình": "DecisionTree",
       "Vai trò": "Thăm dò (baseline)",
       "Thuật toán": "DecisionTreeClassifier",
       "Kích thước (MB)": 3.2,
-      "Siêu tham số chính (đọc từ tệp mô hình)": "max_depth=20, min_samples_leaf=1, class_weight=balanced, seed=42"
+      "Siêu tham số chính (đọc từ tệp mô hình)": "`max_depth=20`, `min_samples_leaf=1`, `criterion=gini`, `class_weight=balanced`, `random_state=42`"
     },
     {
       "Mô hình": "MLP",
       "Vai trò": "Đối chứng mạng nơ-ron (val)",
       "Thuật toán": "MLPClassifier",
       "Kích thước (MB)": 0.14,
-      "Siêu tham số chính (đọc từ tệp mô hình)": "hidden_layer_sizes=(128, 64), max_iter=40, lr=constant, alpha=0.0001, seed=42"
+      "Siêu tham số chính (đọc từ tệp mô hình)": "StandardScaler rồi MLPClassifier: `hidden_layer_sizes=(128, 64)`, `activation=relu`, `solver=adam`, `learning_rate_init=0.001` (`learning_rate=constant`: tốc độ học không đổi), `alpha=0.0001`, `batch_size=512`, `max_iter=40` (chạy đủ 40 epoch), `early_stopping=True` (`validation_fraction=0.1`, `n_iter_no_change=5`), `random_state=42`"
     }
   ],
   "corr_note": "Đo trên 50.000 dòng lấy mẫu ngẫu nhiên (seed 42) từ tập huấn luyện thăm dò (chỉ trong 18 đặc trưng đầu vào, không đụng tập test).",
@@ -128,5 +130,161 @@
       "Spearman": 0.7614,
       "Pearson": 0.7848
     }
-  ]
+  ],
+  "params_day_du": {
+    "HGB_B (khóa, tách tệp)": {
+      "categorical_features": "from_dtype",
+      "class_weight": "None",
+      "early_stopping": "True",
+      "interaction_cst": "None",
+      "l2_regularization": "1.0",
+      "learning_rate": "0.05",
+      "loss": "log_loss",
+      "max_bins": "255",
+      "max_depth": "None",
+      "max_features": "1.0",
+      "max_iter": "600",
+      "max_leaf_nodes": "63",
+      "min_samples_leaf": "20",
+      "monotonic_cst": "None",
+      "n_iter_no_change": "20",
+      "random_state": "42",
+      "scoring": "loss",
+      "tol": "1e-07",
+      "validation_fraction": "0.1",
+      "verbose": "0",
+      "warm_start": "False"
+    },
+    "cw_sqrt (tách tệp)": {
+      "categorical_features": "from_dtype",
+      "class_weight": "None",
+      "early_stopping": "True",
+      "interaction_cst": "None",
+      "l2_regularization": "1.0",
+      "learning_rate": "0.05",
+      "loss": "log_loss",
+      "max_bins": "255",
+      "max_depth": "None",
+      "max_features": "1.0",
+      "max_iter": "600",
+      "max_leaf_nodes": "63",
+      "min_samples_leaf": "20",
+      "monotonic_cst": "None",
+      "n_iter_no_change": "20",
+      "random_state": "42",
+      "scoring": "loss",
+      "tol": "1e-07",
+      "validation_fraction": "0.1",
+      "verbose": "0",
+      "warm_start": "False"
+    },
+    "HGB_B (thăm dò)": {
+      "categorical_features": "from_dtype",
+      "class_weight": "None",
+      "early_stopping": "True",
+      "interaction_cst": "None",
+      "l2_regularization": "1.0",
+      "learning_rate": "0.05",
+      "loss": "log_loss",
+      "max_bins": "255",
+      "max_depth": "None",
+      "max_features": "1.0",
+      "max_iter": "600",
+      "max_leaf_nodes": "63",
+      "min_samples_leaf": "20",
+      "monotonic_cst": "None",
+      "n_iter_no_change": "20",
+      "random_state": "42",
+      "scoring": "loss",
+      "tol": "1e-07",
+      "validation_fraction": "0.1",
+      "verbose": "0",
+      "warm_start": "False"
+    },
+    "HGB_C (thăm dò)": {
+      "categorical_features": "from_dtype",
+      "class_weight": "None",
+      "early_stopping": "True",
+      "interaction_cst": "None",
+      "l2_regularization": "0.0",
+      "learning_rate": "0.05",
+      "loss": "log_loss",
+      "max_bins": "255",
+      "max_depth": "None",
+      "max_features": "1.0",
+      "max_iter": "600",
+      "max_leaf_nodes": "31",
+      "min_samples_leaf": "20",
+      "monotonic_cst": "None",
+      "n_iter_no_change": "20",
+      "random_state": "42",
+      "scoring": "loss",
+      "tol": "1e-07",
+      "validation_fraction": "0.1",
+      "verbose": "0",
+      "warm_start": "False"
+    },
+    "RandomForest": {
+      "bootstrap": "True",
+      "ccp_alpha": "0.0",
+      "class_weight": "balanced_subsample",
+      "criterion": "gini",
+      "max_depth": "None",
+      "max_features": "sqrt",
+      "max_leaf_nodes": "None",
+      "max_samples": "None",
+      "min_impurity_decrease": "0.0",
+      "min_samples_leaf": "2",
+      "min_samples_split": "2",
+      "min_weight_fraction_leaf": "0.0",
+      "monotonic_cst": "None",
+      "n_estimators": "100",
+      "n_jobs": "-1",
+      "oob_score": "False",
+      "random_state": "42",
+      "verbose": "0",
+      "warm_start": "False"
+    },
+    "DecisionTree": {
+      "ccp_alpha": "0.0",
+      "class_weight": "balanced",
+      "criterion": "gini",
+      "max_depth": "20",
+      "max_features": "None",
+      "max_leaf_nodes": "None",
+      "min_impurity_decrease": "0.0",
+      "min_samples_leaf": "1",
+      "min_samples_split": "2",
+      "min_weight_fraction_leaf": "0.0",
+      "monotonic_cst": "None",
+      "random_state": "42",
+      "splitter": "best"
+    },
+    "MLP": {
+      "(pipeline)": "StandardScaler → MLPClassifier",
+      "activation": "relu",
+      "alpha": "0.0001",
+      "batch_size": "512",
+      "beta_1": "0.9",
+      "beta_2": "0.999",
+      "early_stopping": "True",
+      "epsilon": "1e-08",
+      "hidden_layer_sizes": "(128, 64)",
+      "learning_rate": "constant",
+      "learning_rate_init": "0.001",
+      "max_fun": "15000",
+      "max_iter": "40",
+      "momentum": "0.9",
+      "n_iter_no_change": "5",
+      "nesterovs_momentum": "True",
+      "power_t": "0.5",
+      "random_state": "42",
+      "shuffle": "True",
+      "solver": "adam",
+      "tol": "0.0001",
+      "validation_fraction": "0.1",
+      "verbose": "True",
+      "warm_start": "False"
+    }
+  }
 }

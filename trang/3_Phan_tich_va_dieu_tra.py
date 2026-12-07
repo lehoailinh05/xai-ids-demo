@@ -567,50 +567,58 @@ with right:
                    "SHAP mô tả cách mô hình dùng các đặc trưng để ra dự đoán, không phải nguyên nhân thật "
                    "của cuộc tấn công. LIME bên dưới chỉ để đối chiếu.")
         # [NHOM1_SHAP_LOGIT_CONTRASTIVE]
+        # 07/12 (lần 12): kiểm cộng tính bằng chính đầu ra của mô hình (m.decision_function) cho cả 8 lớp, và tính
+        # softmax từ điểm thô dựng lại bằng SHAP để so với xác suất mô hình trả về; câu viết lại cho rõ phép cộng.
         _ev = np.asarray(expl.expected_value, dtype=float).ravel()
         _c1 = CL.index(r0.pred)
+        _sv8_key = f"sv8|{fname}|{sel}"
+        _sv8 = st.session_state.get(_sv8_key)
+        if _sv8 is None:
+            _sv_raw = expl.shap_values(row)
+            _sv8 = (np.stack(_sv_raw, axis=2) if isinstance(_sv_raw, list) else np.asarray(_sv_raw))[0]
+            st.session_state[_sv8_key] = _sv8
+        _z_shap = _ev + np.asarray(_sv8, dtype=float).sum(axis=0)      # điểm thô dựng lại từ SHAP, đủ 8 lớp
+        _p_shap = np.exp(_z_shap - _z_shap.max())
+        _p_shap = _p_shap / _p_shap.sum()
         _phi0_1 = float(_ev[_c1])
-        _sum_phi_1 = float(np.sum(v))
-        _z1_shap = _phi0_1 + _sum_phi_1
-        _mdl_ref = getattr(getattr(expl, "model", None), "original_model", None)
-        _z1_txt = ""
-        if _mdl_ref is not None and hasattr(_mdl_ref, "decision_function"):
-            try:
-                _z1_mod = float(_mdl_ref.decision_function(row)[0, _c1])
-                _z1_txt = f" (khớp điểm thô mô hình `{ui.so(_z1_mod):+.4f}`)"
-            except Exception:
-                pass
-        st.caption(
-            f"**Đơn vị SHAP & kiểm cộng tính (lớp {r0.pred}):** SHAP tính trên điểm thô (**logit** trước softmax). "
-            f"Giá trị nền φ₀ = `{ui.so(_phi0_1):+.4f}` + tổng 18 đóng góp SHAP `{ui.so(_sum_phi_1):+.4f}` "
-            f"= **`{ui.so(_z1_shap):+.4f}`**{_z1_txt}; kết hợp cùng điểm thô của 7 lớp còn lại qua hàm softmax "
-            f"cho ra xác suất **{ui.so(float(pr.iloc[0]) * 100):.1f}%**."
-        )
+        _sum_phi_1 = float(np.sum(_sv8[:, _c1]))
+        _z1_shap = float(_z_shap[_c1])
+        try:
+            _z_mod = np.asarray(m.decision_function(row), dtype=float).ravel()
+            _lech = float(np.max(np.abs(_z_mod - _z_shap)))
+        except Exception:
+            _z_mod, _lech = None, None
+        _p_mod = float(pr.iloc[0])
+        _cau = (f"**Đơn vị SHAP và kiểm tra cộng tính (lớp {r0.pred}):** SHAP tính trên điểm thô (logit, trước softmax). "
+                f"Giá trị nền φ₀ `{ui.so(_phi0_1):+.4f}` cộng tổng 18 đóng góp SHAP `{ui.so(_sum_phi_1):+.4f}` "
+                f"được điểm thô **`{ui.so(_z1_shap):+.4f}`**")
+        if _lech is not None:
+            _cau += (f", {'khớp' if _lech < 1e-3 else 'lệch so với'} điểm thô do mô hình tự tính "
+                     f"`{ui.so(float(_z_mod[_c1])):+.4f}` (chênh lớn nhất trên 8 lớp: {ui.so(_lech):.1e})")
+        _cau += (f". Đưa điểm thô của cả 8 lớp qua softmax được **{ui.so(float(_p_shap[_c1]) * 100):.1f}%**, "
+                 f"{'bằng' if abs(float(_p_shap[_c1]) - _p_mod) < 5e-4 else 'so với'} xác suất mô hình trả về "
+                 f"({ui.so(_p_mod * 100):.1f}%).")
+        st.caption(_cau)
 
-        # SHAP doi chieu Lop 1 vs Lop 2 cho canh bao "Can xem xet"
+        # SHAP đối chiếu lớp 1 với lớp 2 cho cảnh báo "Cần xem xét"
         if r0.level == "Cần xem xét" and len(pr) >= 2:
             _c2_name = str(pr.index[1])
             _c2 = CL.index(_c2_name)
-            _sv8_key = f"sv8|{fname}|{sel}"
-            _sv8 = st.session_state.get(_sv8_key)
-            if _sv8 is None:
-                _sv_raw = expl.shap_values(row)
-                _sv8 = (np.stack(_sv_raw, axis=2) if isinstance(_sv_raw, list) else np.asarray(_sv_raw))[0]
-                st.session_state[_sv8_key] = _sv8
             _d_phi0 = float(_ev[_c1] - _ev[_c2])
             _d_phi = _sv8[:, _c1] - _sv8[:, _c2]
             _d_sum = float(np.sum(_d_phi))
             _d_tot = _d_phi0 + _d_sum
             _log_r = float(np.log(max(float(pr.iloc[0]), 1e-12) / max(float(pr.iloc[1]), 1e-12)))
             with st.expander(
-                f"SHAP đối chiếu trực tiếp: {r0.pred} ({ui.so(float(pr.iloc[0])*100):.0f}%) vs "
+                f"SHAP đối chiếu trực tiếp: {r0.pred} ({ui.so(float(pr.iloc[0])*100):.0f}%) so với "
                 f"{_c2_name} ({ui.so(float(pr.iloc[1])*100):.0f}%)",
                 expanded=True,
             ):
                 st.caption(
-                    f"Hiệu giữa hai lớp trên thang logit: "
-                    f"(φ₀,{r0.pred} − φ₀,{_c2_name}) = `{ui.so(_d_phi0):+.4f}` + tổng hiệu SHAP `{ui.so(_d_sum):+.4f}` "
-                    f"= **`{ui.so(_d_tot):+.4f}`** (bằng chính xác log(p₁/p₂) = `{ui.so(_log_r):+.4f}`). "
+                    f"Hiệu điểm thô giữa hai lớp: hiệu giá trị nền (φ₀ của {r0.pred} trừ φ₀ của {_c2_name}) "
+                    f"`{ui.so(_d_phi0):+.4f}` cộng tổng hiệu SHAP `{ui.so(_d_sum):+.4f}` được **`{ui.so(_d_tot):+.4f}`**, "
+                    f"{'đúng bằng' if abs(_d_tot - _log_r) < 1e-3 else 'so với'} ln(p₁/p₂) = `{ui.so(_log_r):+.4f}` "
+                    f"tính từ xác suất mô hình (p₁, p₂ là xác suất của {r0.pred} và {_c2_name}). "
                     f"Thanh đỏ đẩy về **{r0.pred}**; thanh xanh đẩy về **{_c2_name}**."
                 )
                 _od = np.argsort(-np.abs(_d_phi))[:TOPK]
@@ -713,7 +721,7 @@ with right:
                         )
                         _j_note += (
                             f"Ngoài ra, đo trên 50.000 dòng tập train (18 đặc trưng) cho thấy có **{len(_pairs)} cặp đặc trưng tương quan mạnh** "
-                            f"(|r| ≥ 0,65), nổi bật: {_top3}. Khi các đặc trưng mang thông tin chồng lấn, "
+                            f"(|r| ≥ 0,65 theo Spearman hoặc Pearson), nổi bật: {_top3}. Khi các đặc trưng mang thông tin chồng lấn, "
                             "LIME và TreeSHAP có thể chia trọng số cho các đặc trưng đại diện khác nhau."
                         )
                 except Exception:

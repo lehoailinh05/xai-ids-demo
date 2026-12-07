@@ -1457,6 +1457,10 @@ def main():
               "lấy đúng phiên bản gói của demo.")
     co_git = os.path.isdir(J(ra, ".git"))
     khac = [t for t in os.listdir(ra) if t != ".git"] if os.path.isdir(ra) else []
+    if "KHONG_GOM_LAI.txt" in khac:   # 07/12 (lần 12): bản web có sửa làm thẳng trong thư mục này, gom lại sẽ xóa mất
+        sys.exit(f"DỪNG: {ra} có tệp KHONG_GOM_LAI.txt. Thư mục này có các sửa làm thẳng trên bản web (30/11 – 07/12: "
+                 "chuyên môn nhóm 1, mã nguồn thực nghiệm, đổi chữ, lần 12) mà công cụ gom chưa có; gom lại sẽ xóa các sửa đó. "
+                 "Không gom; hỏi lại trước.")
     if khac:
         ban_gom_do_dang = co_git and ("du_lieu" in khac or "requirements_may_windows.txt" in khac)
         if DANH_DAU not in khac and not ban_gom_do_dang:
