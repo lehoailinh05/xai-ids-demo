@@ -74,3 +74,16 @@ số kiểu Việt Nam), `manifest.json`, `README.md`, `CDTN_Linh_HGBB_XAI_Final
 Mẫu lấy từ tập kiểm định của bản khóa, dùng chung tệp nguồn với tập huấn luyện: tỷ lệ đúng, FAR trên mẫu và trên luồng
 gateway lạc quan hơn số đánh giá cuối, không phải số đánh giá. Số chính thức giữ nguyên: macro-F1 0,6089; DR 93,64%;
 FAR 38,30% (một tệp Benign).
+
+## Cập nhật 08/12/2026 (hoàn tất gói T5)
+
+Thêm `06_ve_lai_hinh_doi_chieu.py` (vẽ lại hai hình đối chiếu hai lớp từ `results\shap\shap_contrastive.csv`, không nạp
+mô hình, không tính lại SHAP) và `05_export_results.py` bản 2 (Top-1 cho mẫu đúng / sai và bảng đồng thuận theo nhóm,
+N/A cho GW06, RAM sơ bộ ghi MiB, README của gói thêm Điều kiện đo, Lỗi còn tồn tại; kiểm thư mục dashboard).
+
+| Bước | Lệnh | Thời gian | Đúng khi |
+|---|---|---|---|
+| vẽ lại hình | `python 06_ve_lai_hinh_doi_chieu.py` | vài giây | 3 dòng kiểm có ĐẠT, chữ XONG VẼ LẠI |
+| 5 (T5, bản 2) | `python 05_export_results.py` | vài giây | T1–T4 "đủ ĐẠT"; dòng dashboard, hình đối chiếu, đồng thuận đều ĐẠT; có gói zip |
+
+Hai lệnh này chỉ ghi trong `D:\doan\khoa_xai`, không đổi mẫu, kết quả T1–T4 hay mô hình.

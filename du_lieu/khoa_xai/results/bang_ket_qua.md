@@ -1,6 +1,6 @@
 # Kết quả thực nghiệm bổ sung trên HGB_B đã khóa (308e1bff…)
 
-Tổng hợp lúc 2026-12-07T21:38:26+07:00. Mẫu lấy từ tập kiểm định của bản khóa (cùng tệp nguồn với tập huấn luyện), không mở tập kiểm thử cuối. Số chính thức giữ nguyên: macro-F1 0,6089; DR 93,64%; FAR 38,30% (một tệp Benign).
+Tổng hợp lúc 2026-12-08T16:46:35+07:00. Mẫu lấy từ tập kiểm định của bản khóa (cùng tệp nguồn với tập huấn luyện), không mở tập kiểm thử cuối. Số chính thức giữ nguyên: macro-F1 0,6089; DR 93,64%; FAR 38,30% (một tệp Benign).
 
 ## T2 – SHAP
 
@@ -28,6 +28,22 @@ Tổng hợp lúc 2026-12-07T21:38:26+07:00. Mẫu lấy từ tập kiểm đị
 | LIME p50 / p95 | 152,9 / 176,1 ms | 398,4 / 532,7 ms |
 
 Hai cột dùng mô hình và tập mẫu khác nhau, không suy ra cải thiện do huấn luyện lại. Mốc ngẫu nhiên Jaccard@5 = 0,174.
+
+## Đồng thuận SHAP–LIME theo nhóm (mục 5.2)
+
+Tính lại từ results/lime/shap_lime_comparison.csv (mỗi dòng một mẫu của bước 3), không chạy lại LIME.
+
+| Nhóm | Số mẫu (đúng / sai) | Jaccard@5: tất cả / đúng / sai | Top-1 (%): tất cả / đúng / sai |
+|---|---|---|---|
+| Tất cả | 240 (160 / 80) | 0,359 / 0,344 / 0,391 | 44,6 / 43,1 / 47,5 |
+| Benign | 30 (20 / 10) | 0,384 / 0,352 / 0,446 | 63,3 / 55,0 / 80,0 |
+| BruteForce | 30 (20 / 10) | 0,380 / 0,371 / 0,399 | 70,0 / 80,0 / 50,0 |
+| DDoS | 30 (20 / 10) | 0,413 / 0,399 / 0,440 | 20,0 / 30,0 / 0,0 |
+| DoS | 30 (20 / 10) | 0,393 / 0,390 / 0,399 | 6,7 / 0,0 / 20,0 |
+| Mirai | 30 (20 / 10) | 0,353 / 0,366 / 0,327 | 40,0 / 40,0 / 40,0 |
+| Recon | 30 (20 / 10) | 0,416 / 0,452 / 0,343 | 56,7 / 45,0 / 80,0 |
+| Spoofing | 30 (20 / 10) | 0,299 / 0,268 / 0,361 | 56,7 / 65,0 / 40,0 |
+| Web | 30 (20 / 10) | 0,238 / 0,153 / 0,409 | 43,3 / 30,0 / 70,0 |
 
 ## Bảng 6.6 – Gateway (trung bình ± độ lệch chuẩn, 3 lần)
 

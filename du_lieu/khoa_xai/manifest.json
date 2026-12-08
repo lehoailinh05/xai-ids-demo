@@ -1,7 +1,8 @@
 {
  "ten_goi": "CDTN_Linh_HGBB_XAI_Final",
- "ngay_dong_goi": "2026-12-07T21:38:26+07:00",
+ "ngay_dong_goi": "2026-12-08T16:46:35+07:00",
  "ma_thuc_nghiem_ban": "07/12/2026",
+ "ban_05_export_results": "2 (08/12/2026)",
  "mo_hinh": {
   "ten": "HGB_B đã khóa",
   "sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
@@ -75,7 +76,8 @@
   "T1": "2026-12-07T20:38:41+07:00",
   "T2": "2026-12-07T20:51:30+07:00",
   "T3": "2026-12-07T21:03:10+07:00",
-  "T4": "2026-12-07T21:34:52+07:00"
+  "T4": "2026-12-07T21:34:52+07:00",
+  "ve_lai_hinh_doi_chieu": "2026-12-08T15:22:08+07:00"
  },
  "hat": {
   "chinh": 42,
@@ -93,6 +95,42 @@
   "T4": true
  },
  "tep_con_thieu": {},
+ "hinh_doi_chieu_ve_lai": {
+  "ngay_ve_lai": "2026-12-08T15:22:08+07:00",
+  "script": "06_ve_lai_hinh_doi_chieu.py",
+  "nguon": "results/shap/shap_contrastive.csv",
+  "nguon_sha256": "58d0402c782b0b758841bf62620690fa8b768dff1ad3aeab5c10224b92e2d09f",
+  "phi0_tu": "results/shap/shap_additivity_summary.json",
+  "kiem_tra_lech_lon_nhat": {
+   "Δφ0 = φ0(lớp 1) − φ0(lớp 2)": 0.0,
+   "Δφ0 + ΣΔφ = tổng": 3.552713678800501e-15,
+   "tổng = ln(p1/p2)": 7.149836278586008e-14
+  },
+  "hinh_sha256": {
+   "fig_contrastive_dos_ddos.png": "4b7827f47cb1fa4db4dc9811e588e35f11162f6fae676ee39d82bd9bf3abb759",
+   "fig_contrastive_benign_recon.png": "c06b643a33d2604991130a7d3cfca96b8512dda2961a590d909cd6ee836bba4d"
+  },
+  "ly_do": "bản 07/12: chú thích ô dưới che thanh; màu nhóm trùng màu chiều ủng hộ; thêm φ0 từng lớp",
+  "tinh_lai_shap": false
+ },
+ "dashboard": {
+  "GHI_CHU_DASHBOARD.md": "f25bda674c69c4e747e5ecaf25446cc96a6014405c86395c63f1dafb00ef4dba",
+  "hinh1_tong_quan_soc.png": "f3dcd7e192ad4833ddbc1f8bb766ab8259cd9348160ac7ffa56af838362ae878",
+  "hinh2_bang_6_6.png": "7f24e5217617b8a71ed06298e81276acca110f37dc1b2f9b33dfc89be8f6b791",
+  "hinh3_bieu_do_gateway.png": "733bc465f2888ee07dcd395aefdaf3960607d4885ad0270419523f4eb5de7872",
+  "hinh4_gateway_truc_tiep.png": "dcf6371f3f253d8f208560dcd6973472a1c15ce3d6f6f5a152b1cc4196304d07",
+  "hinh5_dieu_tra_canh_bao.png": "ffc02007b6dde8eac45af3eff7ca24aba1af02fe6a52f5cbaf0e28763ff5c14f",
+  "hinh6_shap_toan_cuc.png": "905d878c66b2381556de62b78a53cf7daecd9fa924e7df2a16e34df6dafd7fe4",
+  "hinh7_doi_chieu_hai_lop.png": "5081be76ef4fbb7b68f1e3e30fe48059095d7a709494ed4a5228d88ade197ed0",
+  "hinh8_shap_va_lime.png": "c19911986e932fba993c86a50a76ef07a5ee4927ba1a3af0518bd247d9a406c1"
+ },
+ "cap_nhat_08_12": [
+  "Vẽ lại figures/shap/fig_contrastive_dos_ddos.png, fig_contrastive_benign_recon.png bằng 06_ve_lai_hinh_doi_chieu.py từ results/shap/shap_contrastive.csv, không tính lại SHAP (bản 07/12: chú thích ô dưới che thanh syn_flag_number, time_to_live; màu hai nhóm trùng màu chiều ủng hộ). Mã băm ở results/shap/ve_lai_hinh_doi_chieu.json.",
+  "Thêm Top-1 cho mẫu đúng / sai và bảng đồng thuận theo nhóm (toàn bộ, đúng, sai, từng lớp; mục 5.2), tính lại từ results/lime/shap_lime_comparison.csv, không chạy lại bước 3.",
+  "final_summary.csv ghi N/A cho các chỉ số XAI của GW06 (XAI tắt, mẫu số bằng 0).",
+  "Bảng đối chiếu ghi RAM sơ bộ bằng MiB: tệp sơ bộ ghi nhãn MB nhưng tính bằng 2^20 byte.",
+  "Thêm thư mục dashboard/ (ảnh chụp dashboard, GHI_CHU_DASHBOARD.md) và các mục Điều kiện đo, Lỗi còn tồn tại trong README."
+ ],
  "phien_ban_thu_vien": {
   "python": "3.14.8",
   "numpy": "2.5.4",

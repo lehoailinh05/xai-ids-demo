@@ -1,0 +1,25 @@
+
+##### 06_ve_lai_hinh_doi_chieu | bắt đầu 2026-12-08T15:21:55+07:00 | tham số: (không) | mã thực nghiệm bản 07/12/2026
+Python: D:\doan\venv_thu\Scripts\python.exe
+
+==============================================================================
+VẼ LẠI HAI HÌNH ĐỐI CHIẾU HAI LỚP (từ kết quả bước 2, không tính lại SHAP)
+==============================================================================
+
+--- 1. Kiểm lại tệp nguồn
+  shap_contrastive.csv                         60 dòng, SHA-256 58d0402c782b…
+  Số dòng theo nhóm                            A 20, B 20, C 10, D 10
+  Δφ0 = φ0(lớp 1) − φ0(lớp 2)                  lệch lớn nhất 0.00e+00  ĐẠT
+  Δφ0 + ΣΔφ = tổng                             lệch lớn nhất 3.55e-15  ĐẠT
+  tổng = ln(p1/p2)                             lệch lớn nhất 7.15e-14  ĐẠT
+
+--- 2. Vẽ lại
+  khoa_xai\figures\shap\fig_contrastive_dos_ddos.png  (SHA-256 4b7827f47cb1…)
+  khoa_xai\figures\shap\fig_contrastive_benign_recon.png  (SHA-256 c06b643a33d2…)
+  khoa_xai\results\shap\ve_lai_hinh_doi_chieu.json
+
+==============================================================================
+XONG VẼ LẠI sau 13 s. Chạy tiếp: python 05_export_results.py
+==============================================================================
+
+##### 06_ve_lai_hinh_doi_chieu | XONG | 2026-12-08T15:22:08+07:00 | 0.2 phút

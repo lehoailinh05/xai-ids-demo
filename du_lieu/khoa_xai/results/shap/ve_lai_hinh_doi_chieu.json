@@ -1,0 +1,18 @@
+{
+ "ngay_ve_lai": "2026-12-08T15:22:08+07:00",
+ "script": "06_ve_lai_hinh_doi_chieu.py",
+ "nguon": "results/shap/shap_contrastive.csv",
+ "nguon_sha256": "58d0402c782b0b758841bf62620690fa8b768dff1ad3aeab5c10224b92e2d09f",
+ "phi0_tu": "results/shap/shap_additivity_summary.json",
+ "kiem_tra_lech_lon_nhat": {
+  "Δφ0 = φ0(lớp 1) − φ0(lớp 2)": 0.0,
+  "Δφ0 + ΣΔφ = tổng": 3.552713678800501e-15,
+  "tổng = ln(p1/p2)": 7.149836278586008e-14
+ },
+ "hinh_sha256": {
+  "fig_contrastive_dos_ddos.png": "4b7827f47cb1fa4db4dc9811e588e35f11162f6fae676ee39d82bd9bf3abb759",
+  "fig_contrastive_benign_recon.png": "c06b643a33d2604991130a7d3cfca96b8512dda2961a590d909cd6ee836bba4d"
+ },
+ "ly_do": "bản 07/12: chú thích ô dưới che thanh; màu nhóm trùng màu chiều ủng hộ; thêm φ0 từng lớp",
+ "tinh_lai_shap": false
+}

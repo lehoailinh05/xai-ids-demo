@@ -3,3 +3,5 @@
 2026-12-07T21:03:10+07:00 | 03_lime_comparison | XONG | 558 s | tham số: -
 2026-12-07T21:34:52+07:00 | 04_gateway_evaluation | XONG | 1647 s | tham số: -
 2026-12-07T21:38:28+07:00 | 05_export_results | XONG | 3 s | tham số: -
+2026-12-08T15:22:08+07:00 | 06_ve_lai_hinh_doi_chieu | XONG | 13 s | tham số: -
+2026-12-08T16:46:35+07:00 | 05_export_results | XONG | 3 s | tham số: -

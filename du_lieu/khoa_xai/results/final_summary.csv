@@ -27,6 +27,8 @@ T3,shap_p50_ms,67.04325000009703,ms,
 T3,shap_p95_ms,105.34943499924337,ms,
 T3,lime_p50_ms,398.393749999741,ms,
 T3,lime_p95_ms,532.7320449996022,ms,
+T3,top1_dung_phan_tram,43.125,%,n = 160; tính lại từ shap_lime_comparison.csv
+T3,top1_sai_phan_tram,47.5,%,n = 80; tính lại từ shap_lime_comparison.csv
 T4,GW01 Q_toc_do_thuc,5.004412256578221,dòng/s,"± 6.58e-05 (độ lệch chuẩn, 3 lần)"
 T4,GW01 det_p50_ms,21.380366666714206,ms,"± 0.0347 (độ lệch chuẩn, 3 lần)"
 T4,GW01 det_p95_ms,24.181243333259772,ms,"± 0.245 (độ lệch chuẩn, 3 lần)"
@@ -65,7 +67,7 @@ T4,GW05 ram_dinh_mib,296.4,MiB,"± 0.3 (độ lệch chuẩn, 3 lần)"
 T4,GW06 Q_toc_do_thuc,20.01186355792955,dòng/s,"± 0.00074 (độ lệch chuẩn, 3 lần)"
 T4,GW06 det_p50_ms,19.843033333472704,ms,"± 0.29 (độ lệch chuẩn, 3 lần)"
 T4,GW06 det_p95_ms,22.828366666878235,ms,"± 0.0793 (độ lệch chuẩn, 3 lần)"
-T4,GW06 xai_dau_cuoi_p95_ms,,ms,"± nan (độ lệch chuẩn, 3 lần)"
-T4,GW06 R_exp,,%,"± nan (độ lệch chuẩn, 3 lần)"
-T4,GW06 R_drop,,%,"± nan (độ lệch chuẩn, 3 lần)"
+T4,GW06 xai_dau_cuoi_p95_ms,N/A,ms,"không áp dụng: XAI tắt, mẫu số bằng 0"
+T4,GW06 R_exp,N/A,%,"không áp dụng: XAI tắt, mẫu số bằng 0"
+T4,GW06 R_drop,N/A,%,"không áp dụng: XAI tắt, mẫu số bằng 0"
 T4,GW06 ram_dinh_mib,203.4666666666667,MiB,"± 0.289 (độ lệch chuẩn, 3 lần)"
