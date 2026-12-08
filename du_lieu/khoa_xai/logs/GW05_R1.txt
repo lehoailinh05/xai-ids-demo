@@ -1,0 +1,8 @@
+Phiên GW05_R1: phát lại 1000 dòng, tốc độ đặt 20/s, SHAP bất đồng bộ, trễ thêm 300 ms, hàng đợi tối đa 50
+  200/1000  {'pending': 51, 'explained': 28, 'dropped': 108, 'error': 0}
+  400/1000  {'pending': 51, 'explained': 57, 'dropped': 262, 'error': 0}
+  600/1000  {'pending': 51, 'explained': 86, 'dropped': 418, 'error': 0}
+  800/1000  {'pending': 51, 'explained': 115, 'dropped': 581, 'error': 0}
+  1000/1000  {'pending': 51, 'explained': 144, 'dropped': 741, 'error': 0}
+KẾT QUẢ GW05_R1: N_in 1000, N_det 1000, cảnh báo 936, giải thích 195, bỏ 741, lỗi 0, tồn 0, cân bằng True, Q 20.01/s, RAM đỉnh 296 MiB
+Đã lưu D:\doan\khoa_xai\results\gateway\GW05_R1\gateway_summary_GW05_R1.json

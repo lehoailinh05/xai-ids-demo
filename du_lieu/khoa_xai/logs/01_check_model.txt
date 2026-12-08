@@ -1,0 +1,95 @@
+
+##### 01_check_model | bắt đầu 2026-12-07T20:37:57+07:00 | tham số: (không) | mã thực nghiệm bản 07/12/2026
+Python: D:\doan\venv_thu\Scripts\python.exe
+
+==============================================================================
+BƯỚC 1 (T1) – KIỂM TRA MÔ HÌNH, DỮ LIỆU VÀ CỐ ĐỊNH TẬP MẪU
+==============================================================================
+
+--- Môi trường Python (không nâng cấp thư viện)
+  Python (khóa 3.14.8)                         3.14.8  ĐẠT
+  scikit-learn (khóa 1.9.1)                    1.9.1  ĐẠT
+  numpy (khóa 2.5.4)                           2.5.4  ĐẠT
+  pandas (khóa 3.1.0)                          3.1.0  ĐẠT
+  shap (khóa 0.54.1)                           0.54.1  ĐẠT
+  lime (khóa 0.2.0.1)                          0.2.0.1  ĐẠT
+
+--- Máy chạy
+  CPU                                          12th Gen Intel(R) Core(TM) i5-1240P
+  Số nhân / luồng logic / RAM                  12 / 16 / 15,7 GiB
+  Số luồng tính toán (OMP, MKL, OPENBLAS, NUMEXPR) 1, 1, 1, 1
+
+--- 1. Mã băm so với hồ sơ niêm phong (đủ 64 ký tự)
+  config_lock.json khớp config_lock.sha256.txt c4fbf686c91ee98e…  ĐẠT
+  Mô hình model_HGB_B.joblib                   308e1bff5443d10c…  ĐẠT
+  train.parquet                                5f86aee1301ed46a…  ĐẠT
+  val.parquet                                  e72c4b1c76a8d9e2…  ĐẠT
+  selected_features.json                       50c63850dfce94c2…  ĐẠT
+  SHA-256 đầy đủ của mô hình: 308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837
+
+--- 2. Danh sách 18 đặc trưng
+  Số đặc trưng trong selected_features.json    18  ĐẠT
+  Danh sách trong config_lock.json             trùng, đúng thứ tự  ĐẠT
+  Thứ tự: mean_packet_size, max_packet_size, inter_arrival_time, time_to_live, ack_flag_number, min_packet_size, header_length, std_packet_size, protocol_type, https, psh_flag_number, ssh, tcp, udp, syn_flag_number, http, rst_flag_number, fin_flag_number
+
+--- 3. Nạp mô hình và xác nhận thông số (mục 3.3)
+  Loại mô hình                                 HistGradientBoostingClassifier  ĐẠT
+  Dung lượng tệp                               23.472.000 byte = 22,38 MiB  ĐẠT
+  Số đặc trưng (n_features_in_)                18  ĐẠT
+  Số lớp                                       8  ĐẠT
+  Thứ tự lớp (classes_)                        Benign, BruteForce, DDoS, DoS, Mirai, Recon, Spoofing, Web  ĐẠT
+  Số vòng boosting (n_iter_)                   407  ĐẠT
+  random_state                                 42  ĐẠT
+  Tên đặc trưng lúc huấn luyện trùng thứ tự    có  ĐẠT
+  SHAP dùng                                    TreeExplainer, tree_path_dependent, đầu ra thô (logit trước softmax)
+  Số luồng CPU                                 1
+
+--- 4. Dữ liệu (chỉ đọc)
+  Số dòng val.parquet                          211.999  ĐẠT
+  Số dòng train.parquet                        990.156  ĐẠT
+  Số dòng từng lớp của val                     Benign 11.010, BruteForce 196, DDoS 123.224, DoS 34.776, Mirai 25.384, Recon 10.235, Spoofing 6.805, Web 369  ĐẠT
+  Kiểu số của 18 đặc trưng                     float32, uint32, uint8
+  Cột tệp nguồn trong val                      không có (ghi nguồn là val.parquet và số dòng)
+
+--- 5. Dự đoán trên tập kiểm định bằng mô hình khóa (chỉ để rút mẫu)
+  Dự đoán 211.999 dòng trong 34,0 s
+  Benign      đúng    9.783 /   11.010   sai   1.227
+  BruteForce  đúng       51 /      196   sai     145
+  DDoS        đúng  117.782 /  123.224   sai   5.442
+  DoS         đúng   18.422 /   34.776   sai  16.354
+  Mirai       đúng   25.302 /   25.384   sai      82
+  Recon       đúng    8.520 /   10.235   sai   1.715
+  Spoofing    đúng    5.902 /    6.805   sai     903
+  Web         đúng       45 /      369   sai     324
+  DoS → DDoS: 16.317 dòng; Benign → Recon: 1.065 dòng
+  (Tập kiểm định dùng chung tệp nguồn với tập huấn luyện nên các số này lạc quan, KHÔNG phải số đánh giá.)
+
+--- 6. Rút 6 tập mẫu cố định, hạt 42 (mục 3.4)
+  xai_global_samples.csv          3.565 dòng   đã ghi
+  xai_comparison_samples.csv        240 dòng   đã ghi
+  xai_additivity_samples.csv        300 dòng   đã ghi
+  xai_stability_samples.csv          30 dòng   đã ghi
+  xai_contrastive_samples.csv        60 dòng   đã ghi
+  gateway_replay_samples.csv      1.000 dòng   đã ghi
+  lime_background_20k.parquet    20.000 dòng   đã ghi
+  XAI-Global theo lớp:  Benign 500, BruteForce 196, DDoS 500, DoS 500, Mirai 500, Recon 500, Spoofing 500, Web 369
+  XAI-Local (đúng/sai): Benign 20/10, BruteForce 20/10, DDoS 20/10, DoS 20/10, Mirai 20/10, Recon 20/10, Spoofing 20/10, Web 20/10
+  XAI-Contrastive:      A 20, B 20, C 10, D 10
+
+--- 7. Bản sao mô hình cho gateway (khoa_xai\model)
+  model_HGB_B.joblib                           đã chép, khớp mã băm  ĐẠT
+  selected_features.json                       đã chép, khớp mã băm  ĐẠT
+
+--- 8. Ghi cấu hình thực nghiệm
+  khoa_xai\configs\experiment_config.json
+  khoa_xai\configs\model_sha256.txt
+  khoa_xai\configs\data_manifest.json
+  khoa_xai\configs\val_du_doan_tom_tat.json
+  khoa_xai\requirements_run.txt
+
+==============================================================================
+XONG BƯỚC 1 sau 0,8 phút. Mô hình 308e1bff… đúng bản khóa; đã cố định 7 tệp mẫu.
+Bước tiếp: python 02_shap_evaluation.py
+==============================================================================
+
+##### 01_check_model | XONG | 2026-12-07T20:38:43+07:00 | 0.8 phút

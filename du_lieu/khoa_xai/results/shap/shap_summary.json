@@ -1,0 +1,272 @@
+{
+ "ngay_chay": "2026-12-07T20:51:30+07:00",
+ "mo_hinh_sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
+ "shap_phien_ban": "0.54.1",
+ "explainer": {
+  "feature_perturbation": "tree_path_dependent",
+  "model_output": "raw",
+  "tao_ms": 1814.79279999985
+ },
+ "cong_tinh": {
+  "so_mau": 300,
+  "so_lop": 8,
+  "sai_so_trung_binh": 9.917418448968095e-15,
+  "sai_so_lon_nhat": 9.592326932761353e-14,
+  "sai_so_p95": 2.7533531010703882e-14,
+  "so_ca_vuot_nguong": 0,
+  "nguong": 1e-06,
+  "dat": true
+ },
+ "toan_cuc": {
+  "so_mau": 3565,
+  "theo_lop": {
+   "Benign": 500,
+   "BruteForce": 196,
+   "DDoS": 500,
+   "DoS": 500,
+   "Mirai": 500,
+   "Recon": 500,
+   "Spoofing": 500,
+   "Web": 369
+  },
+  "so_lop_co_mau": 8,
+  "cach_tong_hop": "I_jc = TB |φ_jc| trên mẫu nhãn thật c; I_j = TB đều các lớp (giống báo cáo cũ)",
+  "top5": [
+   "mean_packet_size",
+   "inter_arrival_time",
+   "ack_flag_number",
+   "header_length",
+   "max_packet_size"
+  ],
+  "hang_1": {
+   "hang": 1,
+   "dac_trung": "mean_packet_size",
+   "I_j_trung_binh_deu_8_lop": 2.4193561460457476,
+   "ty_le_phan_tram": 23.10552895705292,
+   "lop_dong_gop_lon_nhat": "Mirai",
+   "ty_le_cua_lop_do_phan_tram": 54.19785226012669,
+   "ty_le_Mirai_phan_tram": 54.19785226012669,
+   "I_tat_ca_mau_8_dau_ra": 1.427340882277747,
+   "I_dau_ra_lop_du_doan": 2.5644626561417523,
+   "I_so_bo": 2.8117770991388156,
+   "hang_so_bo": 1
+  },
+  "hai_dac_trung_goi_va_thoi_gian_van_dung_dau": true,
+  "tra_loi": {
+   "mean_packet_size": {
+    "ten": "kích thước gói trung bình",
+    "hang_moi": 1,
+    "hang_so_bo": 1
+   },
+   "inter_arrival_time": {
+    "ten": "khoảng thời gian giữa hai gói",
+    "hang_moi": 2,
+    "hang_so_bo": 2
+   }
+  },
+  "co_ket_qua_so_bo": true
+ },
+ "nhom_tuong_quan": {
+  "nguong": 0.65,
+  "du_lieu": "20.000 dòng nền LIME (train bản khóa)",
+  "nhom": [
+   [
+    "mean_packet_size",
+    "max_packet_size",
+    "std_packet_size"
+   ],
+   [
+    "ack_flag_number",
+    "psh_flag_number"
+   ],
+   [
+    "header_length",
+    "tcp"
+   ],
+   [
+    "rst_flag_number",
+    "fin_flag_number"
+   ]
+  ],
+  "cap": [
+   {
+    "dac_trung_1": "mean_packet_size",
+    "dac_trung_2": "max_packet_size",
+    "spearman": 0.9697430921406118,
+    "pearson": 0.7479943603381124
+   },
+   {
+    "dac_trung_1": "mean_packet_size",
+    "dac_trung_2": "std_packet_size",
+    "spearman": 0.7872419369273771,
+    "pearson": 0.742989244274503
+   },
+   {
+    "dac_trung_1": "max_packet_size",
+    "dac_trung_2": "std_packet_size",
+    "spearman": 0.8483596864319507,
+    "pearson": 0.9191179167742674
+   },
+   {
+    "dac_trung_1": "ack_flag_number",
+    "dac_trung_2": "psh_flag_number",
+    "spearman": 0.735954527337922,
+    "pearson": 0.7270168677698049
+   },
+   {
+    "dac_trung_1": "header_length",
+    "dac_trung_2": "tcp",
+    "spearman": 0.8533664459864391,
+    "pearson": 0.8891695738906097
+   },
+   {
+    "dac_trung_1": "rst_flag_number",
+    "dac_trung_2": "fin_flag_number",
+    "spearman": 0.6081668621483952,
+    "pearson": 0.9650267241218249
+   }
+  ]
+ },
+ "cuc_bo": {
+  "so_mau": 240,
+  "dung": 160
+ },
+ "doi_chieu": {
+  "theo_nhom": {
+   "A": {
+    "so_mau": 20,
+    "cap": "DDoS – DoS",
+    "tong_trung_binh": 0.8297157002351465,
+    "tong_trung_vi": 0.7858494956433062,
+    "ty_le_ung_ho_lop_1_phan_tram": 100.0,
+    "sai_so_lon_nhat": 1.3766765505351941e-14,
+    "top5_trung_binh": [
+     {
+      "dac_trung": "header_length",
+      "dphi_tb": -1.2396265333125702
+     },
+     {
+      "dac_trung": "fin_flag_number",
+      "dphi_tb": -1.01785797431311
+     },
+     {
+      "dac_trung": "psh_flag_number",
+      "dphi_tb": -0.7111524414316546
+     },
+     {
+      "dac_trung": "mean_packet_size",
+      "dphi_tb": 0.36522880076963593
+     },
+     {
+      "dac_trung": "protocol_type",
+      "dphi_tb": -0.22760328880356928
+     }
+    ]
+   },
+   "B": {
+    "so_mau": 20,
+    "cap": "Recon – Benign",
+    "tong_trung_binh": 1.2170338390209356,
+    "tong_trung_vi": 1.1538620775004786,
+    "ty_le_ung_ho_lop_1_phan_tram": 100.0,
+    "sai_so_lon_nhat": 6.639133687258436e-14,
+    "top5_trung_binh": [
+     {
+      "dac_trung": "header_length",
+      "dphi_tb": 0.9426061691761651
+     },
+     {
+      "dac_trung": "ack_flag_number",
+      "dphi_tb": 0.8022958021442127
+     },
+     {
+      "dac_trung": "https",
+      "dphi_tb": -0.41657268437789063
+     },
+     {
+      "dac_trung": "inter_arrival_time",
+      "dphi_tb": -0.4092126443539884
+     },
+     {
+      "dac_trung": "syn_flag_number",
+      "dphi_tb": -0.35041787335113805
+     }
+    ]
+   },
+   "C": {
+    "so_mau": 10,
+    "cap": "DDoS – DoS",
+    "tong_trung_binh": -7.274561679361652,
+    "tong_trung_vi": -8.513068923991703,
+    "ty_le_ung_ho_lop_1_phan_tram": 0.0,
+    "sai_so_lon_nhat": 4.263256414560601e-14,
+    "top5_trung_binh": [
+     {
+      "dac_trung": "mean_packet_size",
+      "dphi_tb": -3.9122649367352755
+     },
+     {
+      "dac_trung": "header_length",
+      "dphi_tb": -1.3564199261121879
+     },
+     {
+      "dac_trung": "min_packet_size",
+      "dphi_tb": -1.2350136726006133
+     },
+     {
+      "dac_trung": "fin_flag_number",
+      "dphi_tb": -0.9985173039087316
+     },
+     {
+      "dac_trung": "udp",
+      "dphi_tb": -0.727087179272922
+     }
+    ]
+   },
+   "D": {
+    "so_mau": 10,
+    "cap": "Recon – Benign",
+    "tong_trung_binh": -2.451450436417747,
+    "tong_trung_vi": -2.608432140870181,
+    "ty_le_ung_ho_lop_1_phan_tram": 0.0,
+    "sai_so_lon_nhat": 7.149836278586008e-14,
+    "top5_trung_binh": [
+     {
+      "dac_trung": "https",
+      "dphi_tb": -1.6171791552336496
+     },
+     {
+      "dac_trung": "header_length",
+      "dphi_tb": 0.757932340982782
+     },
+     {
+      "dac_trung": "inter_arrival_time",
+      "dphi_tb": -0.7205636957077635
+     },
+     {
+      "dac_trung": "ack_flag_number",
+      "dphi_tb": 0.7061971425535148
+     },
+     {
+      "dac_trung": "syn_flag_number",
+      "dphi_tb": -0.6761320660722623
+     }
+    ]
+   }
+  },
+  "sai_so_ln_lon_nhat": 7.149836278586008e-14
+ },
+ "giay": {
+  "cong_tinh": 14.070469799999955,
+  "toan_cuc": 252.32452809999995,
+  "cuc_bo": 15.867078299999775,
+  "tong": 295.1538014411926
+ },
+ "mau_da_dung": {
+  "additivity": "8da18467948fe39b25f4bb42ebe0f6a89b705446256af813a82853962c88f9e4",
+  "global": "96310c1730f6c9410bfbd3fc2acd90e0ff2f8b83748967de29c870e7967d40cf",
+  "local": "696eb140cb480869689f133388a3f43efbc2d85c7f5de35129f63b0e3058cfe8",
+  "contrastive": "fb8db0985f6e2e48c94bf600386b91b7ec976a0e5216e21a02084a3c9dd610a1",
+  "nen_lime": "748f65ba08eeffa6a3ef14518dbb8ed6937f74aa0eaf0ce47e82a1d9da30cda8"
+ }
+}

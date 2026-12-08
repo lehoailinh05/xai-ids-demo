@@ -85,11 +85,40 @@ def start(cli_path, data_dir, rate, n, extra_ms, input_path=None, out_dir=None):
     return p, out, out_path
 
 
+def log_names_khoa(rate, extra_ms):
+    """07/12 (lần 13): tên nhật ký và tóm tắt của phiên chạy từ ứng dụng trên HGB_B đã khóa (gateway_cli.py, GW_KHOA=1)."""
+    tag = (f"_x{int(extra_ms)}" if extra_ms else "") + "_live"
+    core = f"khoa_rate{int(rate)}{tag}"
+    return f"gateway_log_{core}.jsonl", f"gateway_summary_{core}.json"
+
+
+def start_khoa(cli_path, lock_dir, input_path, out_dir, rate, n, extra_ms, sha256, web_lock_dir, nguon=None):
+    """07/12 (lần 13): chạy gateway trên HGB_B đã khóa: mô hình lock_dir/model_HGB_B.joblib (gateway so SHA-256 với sha256
+    trước khi nạp, lệch thì dừng), phát lại input_path (tệp mẫu tập kiểm định hoặc tệp tải lên), nhật ký ghi vào out_dir.
+    web_lock_dir: thư mục giữ khóa "một gateway mỗi lúc" của bản web (dùng chung với gateway sơ bộ)."""
+    _ban = ban_khac(web_lock_dir)
+    if _ban:
+        raise RuntimeError(_ban)
+    os.makedirs(out_dir, exist_ok=True)
+    env = dict(os.environ)
+    env.update({"XAIIDS_DIR": lock_dir, "GW_INPUT": input_path, "GW_OUT_DIR": out_dir, "GW_KHOA": "1",
+                "GW_KHOA_SHA256": sha256, "GW_TAG": "_live", "PYTHONIOENCODING": "utf-8"})
+    if nguon:
+        env["GW_NGUON"] = nguon
+    out_path = os.path.join(out_dir, "gateway_khoa_stdout.txt")
+    out = open(out_path, "w", encoding="utf-8")
+    p = subprocess.Popen([sys.executable, cli_path, str(rate), str(n), str(extra_ms)],
+                         cwd=os.path.dirname(cli_path), env=env, stdout=out, stderr=subprocess.STDOUT)
+    _ghi_khoa(web_lock_dir, p.pid, rate, n)
+    return p, out, out_path
+
+
 def read_progress(log_path):
-    """Đọc nhật ký đang được ghi. Trả về None nếu chưa có file."""
+    """Đọc nhật ký đang được ghi. Trả về None nếu chưa có file. (07/12, lần 13: sự kiện explain_error của gateway bắt lỗi
+    được đếm riêng, không tính là đã giải thích.)"""
     if not os.path.exists(log_path):
         return None
-    det, exp = [], []
+    det, exp, err = [], [], 0
     try:
         with open(log_path, encoding="utf-8") as f:
             for line in f:
@@ -97,7 +126,13 @@ def read_progress(log_path):
                     e = json.loads(line)
                 except Exception:
                     continue   # dòng cuối có thể đang ghi dở
-                (det if e.get("type") == "detect" else exp).append(e)
+                t = e.get("type")
+                if t == "detect":
+                    det.append(e)
+                elif t == "explain":
+                    exp.append(e)
+                elif t == "explain_error":
+                    err += 1
     except OSError:
         return None
     queued = sum(1 for e in det if e.get("explain") == "queued")
@@ -108,7 +143,8 @@ def read_progress(log_path):
         "queued": queued,
         "dropped": dropped,
         "explained": len(exp),
-        "pending": max(queued - len(exp), 0),
+        "errors": err,
+        "pending": max(queued - len(exp) - err, 0),
         "detect_ms": [e["detect_ms"] for e in det],
         "last_explain": exp[-1] if exp else None,
         "last_alert": [e for e in det if e.get("alert")][-1] if any(e.get("alert") for e in det) else None,

@@ -3,7 +3,7 @@ import os as _os  # (gom_demo_len_web) trỏ dữ liệu vào thư mục du_lieu
 _G = _os.path.dirname(_os.path.abspath(__file__))
 _os.environ.setdefault("XAIIDS_WEB", "1")   # (gom_demo_len_web) bản web: máy chủ dùng chung cho mọi người xem
 for _k, _v in (("XAIIDS_DIR", "processed"), ("XAIIDS_TEST", "test_moi"), ("XAIIDS_LOCK", "tach_file"),
-               ("XAIIDS_PHONG_THI", "phong_thi")):
+               ("XAIIDS_PHONG_THI", "phong_thi"), ("XAIIDS_XAI", "khoa_xai")):   # 07/12: kết quả trên mô hình khóa
     _os.environ.setdefault(_k, _os.path.join(_G, "du_lieu", _v))
 if _os.name != "nt":  # (gom_demo_len_web) máy chủ web chạy giờ UTC: đặt giờ Việt Nam cho đồng hồ và nhật ký của demo
     import time as _time

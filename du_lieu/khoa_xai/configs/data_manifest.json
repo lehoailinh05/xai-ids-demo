@@ -1,0 +1,70 @@
+{
+ "ngay_tao": "2026-12-07T20:38:41+07:00",
+ "ho_so_niem_phong": {
+  "config_lock.json": "c4fbf686c91ee98e8516321f5d18bdd1fc1b352c073e4d2e8ab3df2a914d9a86",
+  "khop_config_lock.sha256.txt": true
+ },
+ "tep": {
+  "tach_file/model_HGB_B.joblib": {
+   "sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
+   "byte": 23472000
+  },
+  "tach_file/train.parquet": {
+   "sha256": "5f86aee1301ed46abf98706e0a6c2f4615ca079e6506b02eb897442e5092b0b7",
+   "so_dong": 990156,
+   "byte": 30460473
+  },
+  "tach_file/val.parquet": {
+   "sha256": "e72c4b1c76a8d9e24ff6594ecb91e0c2fadf3b82d0abd373a211f9fcbbf32161",
+   "so_dong": 211999,
+   "byte": 6805282,
+   "theo_lop": {
+    "Benign": 11010,
+    "BruteForce": 196,
+    "DDoS": 123224,
+    "DoS": 34776,
+    "Mirai": 25384,
+    "Recon": 10235,
+    "Spoofing": 6805,
+    "Web": 369
+   }
+  },
+  "tach_file/selected_features.json": {
+   "sha256": "50c63850dfce94c2ed9f55dbf63fce5d5f405e0beba90890089d1c4e25f400b2"
+  }
+ },
+ "mau": {
+  "xai_global_samples.csv": {
+   "sha256": "96310c1730f6c9410bfbd3fc2acd90e0ff2f8b83748967de29c870e7967d40cf",
+   "so_dong": 3565
+  },
+  "xai_comparison_samples.csv": {
+   "sha256": "696eb140cb480869689f133388a3f43efbc2d85c7f5de35129f63b0e3058cfe8",
+   "so_dong": 240
+  },
+  "xai_additivity_samples.csv": {
+   "sha256": "8da18467948fe39b25f4bb42ebe0f6a89b705446256af813a82853962c88f9e4",
+   "so_dong": 300
+  },
+  "xai_stability_samples.csv": {
+   "sha256": "ff0144f1b60d4bcfe2d5431502b04d64370c9e640f2bad92c7b378c68fbceec6",
+   "so_dong": 30
+  },
+  "xai_contrastive_samples.csv": {
+   "sha256": "fb8db0985f6e2e48c94bf600386b91b7ec976a0e5216e21a02084a3c9dd610a1",
+   "so_dong": 60
+  },
+  "gateway_replay_samples.csv": {
+   "sha256": "c73c2e31c92edaf16e247e8b03ca164f04288ad8e89dabcf0b9b8ba5ba773927",
+   "so_dong": 1000
+  },
+  "lime_background_20k.parquet": {
+   "sha256": "748f65ba08eeffa6a3ef14518dbb8ed6937f74aa0eaf0ce47e82a1d9da30cda8",
+   "so_dong": 20000
+  }
+ },
+ "khong_mo": [
+  "test_moi/test_theo_file.parquet (tập kiểm thử cuối)",
+  "phòng thi"
+ ]
+}

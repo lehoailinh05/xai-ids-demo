@@ -1,0 +1,321 @@
+{
+ "ngay_chay": "2026-12-07T21:03:10+07:00",
+ "mo_hinh_sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
+ "bang_5_5": {
+  "so_mau": 240,
+  "jaccard5": 0.35944113756613755,
+  "top1_phan_tram": 44.583333333333336,
+  "jaccard5_dung": 0.34384920634920635,
+  "jaccard5_sai": 0.390625,
+  "on_dinh_lime_J_stab": 0.714814814814815,
+  "trung_thanh_lime_R2_trung_binh": 0.22091756738441326,
+  "shap_p50_ms": 67.04325000009703,
+  "shap_p95_ms": 105.34943499924337,
+  "lime_p50_ms": 398.393749999741,
+  "lime_p95_ms": 532.7320449996022
+ },
+ "so_mau": {
+  "tong": 240,
+  "dung": 160,
+  "sai": 80,
+  "theo_lop": {
+   "Benign": 30,
+   "BruteForce": 30,
+   "DDoS": 30,
+   "DoS": 30,
+   "Mirai": 30,
+   "Recon": 30,
+   "Spoofing": 30,
+   "Web": 30
+  }
+ },
+ "dong_thuan": {
+  "tat_ca": {
+   "lop_that": "Tất cả",
+   "so_mau": 240,
+   "so_dung": 160,
+   "so_sai": 80,
+   "jaccard5_tb": 0.35944113756613755,
+   "top1_phan_tram": 44.583333333333336,
+   "jaccard5_dung": 0.34384920634920635,
+   "jaccard5_sai": 0.390625
+  },
+  "theo_lop": [
+   {
+    "lop_that": "Benign",
+    "so_mau": 30,
+    "so_dung": 20,
+    "so_sai": 10,
+    "jaccard5_tb": 0.3835978835978836,
+    "top1_phan_tram": 63.33333333333333,
+    "jaccard5_dung": 0.35218253968253965,
+    "jaccard5_sai": 0.44642857142857145
+   },
+   {
+    "lop_that": "BruteForce",
+    "so_mau": 30,
+    "so_dung": 20,
+    "so_sai": 10,
+    "jaccard5_tb": 0.3802910052910053,
+    "top1_phan_tram": 70.0,
+    "jaccard5_dung": 0.371031746031746,
+    "jaccard5_sai": 0.3988095238095238
+   },
+   {
+    "lop_that": "DDoS",
+    "so_mau": 30,
+    "so_dung": 20,
+    "so_sai": 10,
+    "jaccard5_tb": 0.41269841269841273,
+    "top1_phan_tram": 20.0,
+    "jaccard5_dung": 0.39880952380952384,
+    "jaccard5_sai": 0.4404761904761905
+   },
+   {
+    "lop_that": "DoS",
+    "so_mau": 30,
+    "so_dung": 20,
+    "so_sai": 10,
+    "jaccard5_tb": 0.3928571428571429,
+    "top1_phan_tram": 6.666666666666667,
+    "jaccard5_dung": 0.3898809523809524,
+    "jaccard5_sai": 0.39880952380952384
+   },
+   {
+    "lop_that": "Mirai",
+    "so_mau": 30,
+    "so_dung": 20,
+    "so_sai": 10,
+    "jaccard5_tb": 0.35317460317460314,
+    "top1_phan_tram": 40.0,
+    "jaccard5_dung": 0.36607142857142855,
+    "jaccard5_sai": 0.3273809523809524
+   },
+   {
+    "lop_that": "Recon",
+    "so_mau": 30,
+    "so_dung": 20,
+    "so_sai": 10,
+    "jaccard5_tb": 0.416005291005291,
+    "top1_phan_tram": 56.666666666666664,
+    "jaccard5_dung": 0.4523809523809524,
+    "jaccard5_sai": 0.34325396825396826
+   },
+   {
+    "lop_that": "Spoofing",
+    "so_mau": 30,
+    "so_dung": 20,
+    "so_sai": 10,
+    "jaccard5_tb": 0.298941798941799,
+    "top1_phan_tram": 56.666666666666664,
+    "jaccard5_dung": 0.2678571428571429,
+    "jaccard5_sai": 0.36111111111111105
+   },
+   {
+    "lop_that": "Web",
+    "so_mau": 30,
+    "so_dung": 20,
+    "so_sai": 10,
+    "jaccard5_tb": 0.23796296296296301,
+    "top1_phan_tram": 43.333333333333336,
+    "jaccard5_dung": 0.15257936507936506,
+    "jaccard5_sai": 0.4087301587301587
+   }
+  ],
+  "phan_bo_jaccard": {
+   "0.000": 7,
+   "0.111": 13,
+   "0.250": 81,
+   "0.429": 118,
+   "0.667": 21,
+   "1.000": 0
+  },
+  "jaccard5_trung_vi": 0.42857142857142855,
+  "moc_ngau_nhien": 0.174
+ },
+ "on_dinh": {
+  "so_mau": 30,
+  "hat": [
+   1,
+   2,
+   3
+  ],
+  "J_stab_tb": 0.714814814814815,
+  "J12_tb": 0.7428571428571431,
+  "J13_tb": 0.7015873015873019,
+  "J23_tb": 0.7
+ },
+ "shap_tat_dinh": {
+  "chenh_lon_nhat_hai_lan": 0.0,
+  "tat_dinh": true
+ },
+ "trung_thanh": {
+  "chi_so": "exp.score: R² có trọng số của mô hình tuyến tính thay thế trên các mẫu nhiễu",
+  "R2_tb": 0.22091756738441326,
+  "R2_trung_vi": 0.15897637582263502,
+  "chenh_du_doan_cuc_bo_tb": 0.5379211512908579
+ },
+ "thoi_gian": {
+  "giai_thich_ms": {
+   "SHAP": {
+    "n": 720,
+    "tb": 70.70982041666917,
+    "p50": 67.04325000009703,
+    "p95": 105.34943499924337,
+    "p99": 136.68207499960758,
+    "lon_nhat": 158.3920000002763,
+    "nho_nhat": 47.93750000044383,
+    "do_lech": 17.130443640765392
+   },
+   "LIME": {
+    "n": 720,
+    "tb": 413.0528963888866,
+    "p50": 398.393749999741,
+    "p95": 532.7320449996022,
+    "p99": 618.1067430006893,
+    "lon_nhat": 687.6894999995784,
+    "nho_nhat": 280.55849999964266,
+    "do_lech": 58.61260766118888
+   }
+  },
+  "theo_luot": {
+   "SHAP": {
+    "1": {
+     "n": 240,
+     "tb": 77.85066416667708,
+     "p50": 72.88564999953451,
+     "p95": 127.3329600002853,
+     "p99": 149.0024730004006,
+     "lon_nhat": 158.3920000002763,
+     "nho_nhat": 49.76340000030177,
+     "do_lech": 20.624676006195337
+    },
+    "2": {
+     "n": 240,
+     "tb": 65.25597291668343,
+     "p50": 64.36770000027536,
+     "p95": 81.60590500046965,
+     "p99": 89.73278499972365,
+     "lon_nhat": 94.76429999995162,
+     "nho_nhat": 50.596000000041386,
+     "do_lech": 8.04194684691545
+    },
+    "3": {
+     "n": 240,
+     "tb": 69.022824166647,
+     "p50": 65.45260000029884,
+     "p95": 102.18948500005348,
+     "p99": 129.96181100025743,
+     "lon_nhat": 142.24759999979142,
+     "nho_nhat": 47.93750000044383,
+     "do_lech": 17.573560269742355
+    }
+   },
+   "LIME": {
+    "1": {
+     "n": 240,
+     "tb": 428.0293166666979,
+     "p50": 407.31594999988374,
+     "p95": 568.3916499995574,
+     "p99": 656.6869790002689,
+     "lon_nhat": 684.0276000002632,
+     "nho_nhat": 280.55849999964266,
+     "do_lech": 72.42047913548627
+    },
+    "2": {
+     "n": 240,
+     "tb": 401.79526749999087,
+     "p50": 388.8377500002207,
+     "p95": 492.6952800000435,
+     "p99": 537.0368109996888,
+     "lon_nhat": 558.8698000001386,
+     "nho_nhat": 314.0600999995513,
+     "do_lech": 43.24190612681846
+    },
+    "3": {
+     "n": 240,
+     "tb": 409.3341049999708,
+     "p50": 402.03810000002704,
+     "p95": 489.44400499963194,
+     "p99": 588.5840619994174,
+     "lon_nhat": 687.6894999995784,
+     "nho_nhat": 280.65779999997176,
+     "do_lech": 53.423685203966144
+    }
+   }
+  },
+  "khoi_tao_ms": {
+   "SHAP": {
+    "n": 3,
+    "tb": 3001.899766666611,
+    "p50": 2828.1363999994937,
+    "p95": 3378.741639999771,
+    "p99": 3427.6843279997956,
+    "lon_nhat": 3439.919999999802,
+    "nho_nhat": 2737.6429000005373,
+    "do_lech": 382.02560384411737
+   },
+   "LIME": {
+    "n": 3,
+    "tb": 83.96270000018073,
+    "p50": 82.83099999971455,
+    "p95": 87.98629000048095,
+    "p99": 88.44453800054907,
+    "lon_nhat": 88.5591000005661,
+    "nho_nhat": 80.49800000026153,
+    "do_lech": 4.147998550146682
+   }
+  },
+  "khoi_dong_khong_tinh": 10,
+  "so_luot": 3,
+  "shap_check_additivity": false,
+  "dau_vao_shap": "DataFrame 1 dòng",
+  "dau_vao_lime": "mảng 1 chiều, 2.000 mẫu nhiễu",
+  "so_luong_cpu": 1
+ },
+ "cau_hinh_lime": {
+  "num_samples": 2000,
+  "seed_chinh": 42,
+  "seed_on_dinh": [
+   1,
+   2,
+   3
+  ],
+  "top_k": 5,
+  "num_features": 18,
+  "discretize_continuous": true,
+  "discretizer": "quartile",
+  "lop_giai_thich": "lớp dự đoán",
+  "nen": 20000,
+  "phien_ban": "0.2.0.1",
+  "giai_thich": "lớp dự đoán",
+  "so_theo": "exp.as_map() chỉ số gốc",
+  "hat_moi_mau": "đặt lại hạt 42 trước mỗi mẫu (cả bộ rời rạc hóa và LimeBase)",
+  "kieu_so_mau_nhieu": "float64, không ép về kiểu nguyên của dữ liệu (uint8, uint32)"
+ },
+ "phien_ban": {
+  "python": "3.14.8",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "scikit-learn": "1.9.1",
+  "shap": "0.54.1",
+  "lime": "0.2.0.1"
+ },
+ "so_bo_theo_huong_dan": {
+  "so_mau": "230",
+  "jaccard5": "0,401",
+  "top1": "44,8%",
+  "jaccard_dung": "0,408",
+  "jaccard_sai": "0,385",
+  "on_dinh": "0,647",
+  "trung_thanh": "Chưa báo cáo",
+  "shap": "66,4 / 71,2 ms",
+  "lime": "152,9 / 176,1 ms"
+ },
+ "giay": 558.0485646724701,
+ "mau_da_dung": {
+  "local": "696eb140cb480869689f133388a3f43efbc2d85c7f5de35129f63b0e3058cfe8",
+  "stability": "ff0144f1b60d4bcfe2d5431502b04d64370c9e640f2bad92c7b378c68fbceec6",
+  "nen_lime": "748f65ba08eeffa6a3ef14518dbb8ed6937f74aa0eaf0ce47e82a1d9da30cda8"
+ }
+}

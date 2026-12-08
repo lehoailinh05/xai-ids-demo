@@ -1,0 +1,76 @@
+
+##### 03_lime_comparison | bắt đầu 2026-12-07T20:53:51+07:00 | tham số: (không) | mã thực nghiệm bản 07/12/2026
+Python: D:\doan\venv_thu\Scripts\python.exe
+
+==============================================================================
+BƯỚC 3 (T3) – ĐỐI CHIẾU SHAP VÀ LIME
+==============================================================================
+
+--- Môi trường Python (không nâng cấp thư viện)
+  Python (khóa 3.14.8)                         3.14.8  ĐẠT
+  scikit-learn (khóa 1.9.1)                    1.9.1  ĐẠT
+  numpy (khóa 2.5.4)                           2.5.4  ĐẠT
+  pandas (khóa 3.1.0)                          3.1.0  ĐẠT
+  shap (khóa 0.54.1)                           0.54.1  ĐẠT
+  lime (khóa 0.2.0.1)                          0.2.0.1  ĐẠT
+  Mẫu so sánh 240 (đúng 160, sai 80); ổn định 30; nền LIME 20.000 dòng train; 2000 mẫu nhiễu; top 5
+  Kiểm nhanh: LIME trả 18 hệ số (cần 18), score 0.2575482168565739; SHAP mảng (18, 8)
+
+--- 1. Đồng thuận SHAP–LIME trên 240 mẫu (mục 5.2)
+     20/240 |     9 s | còn khoảng   99 s
+     40/240 |    18 s | còn khoảng   89 s
+     60/240 |    26 s | còn khoảng   79 s
+     80/240 |    35 s | còn khoảng   70 s
+    100/240 |    43 s | còn khoảng   61 s
+    120/240 |    52 s | còn khoảng   52 s
+    140/240 |    61 s | còn khoảng   44 s
+    160/240 |    69 s | còn khoảng   35 s
+    180/240 |    78 s | còn khoảng   26 s
+    200/240 |    86 s | còn khoảng   17 s
+    220/240 |    96 s | còn khoảng    9 s
+    240/240 |   105 s | còn khoảng    0 s
+  Jaccard@5 = 0,359 (mốc ngẫu nhiên 0,174) | Top-1 = 44,6% | đúng 0,344 (n = 160) | sai 0,391 (n = 80)
+    Benign      n = 30 | Jaccard 0,384 | Top-1 63%
+    BruteForce  n = 30 | Jaccard 0,380 | Top-1 70%
+    DDoS        n = 30 | Jaccard 0,413 | Top-1 20%
+    DoS         n = 30 | Jaccard 0,393 | Top-1 7%
+    Mirai       n = 30 | Jaccard 0,353 | Top-1 40%
+    Recon       n = 30 | Jaccard 0,416 | Top-1 57%
+    Spoofing    n = 30 | Jaccard 0,299 | Top-1 57%
+    Web         n = 30 | Jaccard 0,238 | Top-1 43%
+
+--- 2. Ổn định LIME (30 mẫu, hạt [1, 2, 3]), tất định SHAP, trung thành cục bộ (mục 5.3)
+  J_stab trung bình = 0,715 | SHAP hai lần chênh lớn nhất 0.0e+00 (tất định) | R² LIME trung bình 0,221 (trung vị 0,159)
+
+--- 3. Thời gian giải thích: 240 mẫu × 3 lượt, khởi động 10 lần (mục 5.4)
+  Đừng dùng máy trong lúc đo.
+    lượt 1/3 xong (  122 s)
+    lượt 2/3 xong (  234 s)
+    lượt 3/3 xong (  349 s)
+  SHAP: trung bình 70,7 | p50 67,0 | p95 105,3 | p99 136,7 ms | tạo explainer 2.828,1 ms
+  LIME: trung bình 413,1 | p50 398,4 | p95 532,7 | p99 618,1 ms | tạo explainer 82,8 ms
+
+--- 4. Vẽ hình
+  khoa_xai\figures\lime\fig_jaccard_distribution.png
+  khoa_xai\figures\lime\fig_xai_latency.png
+
+==============================================================================
+BẢNG 5.5 – KẾT QUẢ (cột sơ bộ chép từ hướng dẫn; hai cột khác mô hình và khác tập mẫu)
+==============================================================================
+  Chỉ số                    HGB_B sơ bộ         HGB_B đã khóa
+  Số mẫu                    230                 240
+  Jaccard@5                 0,401               0,359
+  Top-1 Agreement           44,8%               44,6%
+  Jaccard – đúng            0,408               0,344 (n = 160)
+  Jaccard – sai             0,385               0,391 (n = 80)
+  Ổn định LIME              0,647               0,715
+  Trung thành LIME (R² TB)  Chưa báo cáo        0,221
+  SHAP p50 / p95            66,4 / 71,2 ms      67,0 / 105,3 ms
+  LIME p50 / p95            152,9 / 176,1 ms    398,4 / 532,7 ms
+
+==============================================================================
+XONG BƯỚC 3 sau 9,3 phút.
+Bước tiếp (khoảng 30 phút, không dùng máy trong lúc chạy): python 04_gateway_evaluation.py
+==============================================================================
+
+##### 03_lime_comparison | XONG | 2026-12-07T21:03:10+07:00 | 9.3 phút

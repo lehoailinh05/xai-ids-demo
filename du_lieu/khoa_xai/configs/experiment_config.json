@@ -1,0 +1,323 @@
+{
+ "ngay_tao": "2026-12-07T20:38:41+07:00",
+ "ma_thuc_nghiem_ban": "07/12/2026",
+ "mo_hinh": {
+  "ten": "HGB_B đã khóa",
+  "tep": "tach_file/model_HGB_B.joblib",
+  "sha256": "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837",
+  "byte": 23472000,
+  "mib": 22.38,
+  "loai": "HistGradientBoostingClassifier",
+  "n_iter": 407,
+  "n_features": 18,
+  "classes": [
+   "Benign",
+   "BruteForce",
+   "DDoS",
+   "DoS",
+   "Mirai",
+   "Recon",
+   "Spoofing",
+   "Web"
+  ],
+  "random_state": 42,
+  "tham_so": {
+   "categorical_features": "from_dtype",
+   "class_weight": null,
+   "early_stopping": true,
+   "interaction_cst": null,
+   "l2_regularization": 1.0,
+   "learning_rate": 0.05,
+   "loss": "log_loss",
+   "max_bins": 255,
+   "max_depth": null,
+   "max_features": 1.0,
+   "max_iter": 600,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 20,
+   "monotonic_cst": null,
+   "n_iter_no_change": 20,
+   "random_state": 42,
+   "scoring": "loss",
+   "tol": 1e-07,
+   "validation_fraction": 0.1,
+   "verbose": 0,
+   "warm_start": false
+  }
+ },
+ "features": [
+  "mean_packet_size",
+  "max_packet_size",
+  "inter_arrival_time",
+  "time_to_live",
+  "ack_flag_number",
+  "min_packet_size",
+  "header_length",
+  "std_packet_size",
+  "protocol_type",
+  "https",
+  "psh_flag_number",
+  "ssh",
+  "tcp",
+  "udp",
+  "syn_flag_number",
+  "http",
+  "rst_flag_number",
+  "fin_flag_number"
+ ],
+ "dtypes": {
+  "mean_packet_size": "float32",
+  "max_packet_size": "uint32",
+  "inter_arrival_time": "float32",
+  "time_to_live": "float32",
+  "ack_flag_number": "float32",
+  "min_packet_size": "uint32",
+  "header_length": "float32",
+  "std_packet_size": "float32",
+  "protocol_type": "uint8",
+  "https": "float32",
+  "psh_flag_number": "float32",
+  "ssh": "float32",
+  "tcp": "float32",
+  "udp": "float32",
+  "syn_flag_number": "float32",
+  "http": "float32",
+  "rst_flag_number": "float32",
+  "fin_flag_number": "float32"
+ },
+ "seed": 42,
+ "shap": {
+  "explainer": "TreeExplainer",
+  "feature_perturbation": "tree_path_dependent",
+  "model_output": "raw",
+  "don_vi": "logit (điểm thô trước softmax)",
+  "phien_ban": "0.54.1"
+ },
+ "lime": {
+  "num_samples": 2000,
+  "seed_chinh": 42,
+  "seed_on_dinh": [
+   1,
+   2,
+   3
+  ],
+  "top_k": 5,
+  "num_features": 18,
+  "discretize_continuous": true,
+  "discretizer": "quartile",
+  "lop_giai_thich": "lớp dự đoán",
+  "nen": 20000,
+  "phien_ban": "0.2.0.1"
+ },
+ "do_thoi_gian": {
+  "khoi_dong": 10,
+  "so_luot": 3,
+  "so_luong_cpu": 1
+ },
+ "nguong_cong_tinh": 1e-06,
+ "moc_ngau_nhien_jaccard5": 0.174,
+ "gateway": {
+  "kich_ban": [
+   {
+    "ma": "GW01",
+    "toc_do": 5,
+    "tre_them_ms": 0,
+    "tat_xai": false,
+    "che_do": "SHAP bất đồng bộ"
+   },
+   {
+    "ma": "GW02",
+    "toc_do": 10,
+    "tre_them_ms": 0,
+    "tat_xai": false,
+    "che_do": "SHAP bất đồng bộ"
+   },
+   {
+    "ma": "GW03",
+    "toc_do": 20,
+    "tre_them_ms": 0,
+    "tat_xai": false,
+    "che_do": "SHAP bất đồng bộ"
+   },
+   {
+    "ma": "GW04",
+    "toc_do": 50,
+    "tre_them_ms": 0,
+    "tat_xai": false,
+    "che_do": "SHAP bất đồng bộ"
+   },
+   {
+    "ma": "GW05",
+    "toc_do": 20,
+    "tre_them_ms": 300,
+    "tat_xai": false,
+    "che_do": "Thêm trễ XAI 300 ms"
+   },
+   {
+    "ma": "GW06",
+    "toc_do": 20,
+    "tre_them_ms": 0,
+    "tat_xai": true,
+    "che_do": "Chỉ phát hiện, không XAI"
+   }
+  ],
+  "so_lan": 3,
+  "so_dong": 1000,
+  "hang_doi": 50
+ },
+ "mau": {
+  "global": {
+   "tep": "xai_global_samples.csv",
+   "so_dong": 3565,
+   "sha256": "96310c1730f6c9410bfbd3fc2acd90e0ff2f8b83748967de29c870e7967d40cf",
+   "cach_rut": "tối đa 500 dòng mỗi lớp thật",
+   "theo_lop": {
+    "Benign": 500,
+    "BruteForce": 196,
+    "DDoS": 500,
+    "DoS": 500,
+    "Mirai": 500,
+    "Recon": 500,
+    "Spoofing": 500,
+    "Web": 369
+   }
+  },
+  "local": {
+   "tep": "xai_comparison_samples.csv",
+   "so_dong": 240,
+   "sha256": "696eb140cb480869689f133388a3f43efbc2d85c7f5de35129f63b0e3058cfe8",
+   "cach_rut": "mỗi lớp thật tối đa 20 dự đoán đúng + 10 sai, không lặp",
+   "theo_lop": {
+    "Benign": {
+     "dung": 20,
+     "sai": 10
+    },
+    "BruteForce": {
+     "dung": 20,
+     "sai": 10
+    },
+    "DDoS": {
+     "dung": 20,
+     "sai": 10
+    },
+    "DoS": {
+     "dung": 20,
+     "sai": 10
+    },
+    "Mirai": {
+     "dung": 20,
+     "sai": 10
+    },
+    "Recon": {
+     "dung": 20,
+     "sai": 10
+    },
+    "Spoofing": {
+     "dung": 20,
+     "sai": 10
+    },
+    "Web": {
+     "dung": 20,
+     "sai": 10
+    }
+   }
+  },
+  "additivity": {
+   "tep": "xai_additivity_samples.csv",
+   "so_dong": 300,
+   "sha256": "8da18467948fe39b25f4bb42ebe0f6a89b705446256af813a82853962c88f9e4",
+   "cach_rut": "300 dòng ngẫu nhiên trên toàn tập kiểm định"
+  },
+  "stability": {
+   "tep": "xai_stability_samples.csv",
+   "so_dong": 30,
+   "sha256": "ff0144f1b60d4bcfe2d5431502b04d64370c9e640f2bad92c7b378c68fbceec6",
+   "cach_rut": "30 dòng lấy luân phiên từng lớp trong XAI-Local (hạt cố định)",
+   "theo_lop": {
+    "Benign": 4,
+    "BruteForce": 4,
+    "DDoS": 4,
+    "DoS": 4,
+    "Mirai": 4,
+    "Recon": 4,
+    "Spoofing": 3,
+    "Web": 3
+   }
+  },
+  "contrastive": {
+   "tep": "xai_contrastive_samples.csv",
+   "so_dong": 60,
+   "sha256": "fb8db0985f6e2e48c94bf600386b91b7ec976a0e5216e21a02084a3c9dd610a1",
+   "cach_rut": "A: DoS→DDoS ≤ 20; B: Benign→Recon ≤ 20; C: DoS đúng ≤ 10; D: Benign đúng ≤ 10",
+   "cap_lop": {
+    "A": "DDoS – DoS",
+    "B": "Recon – Benign",
+    "C": "DDoS – DoS",
+    "D": "Recon – Benign"
+   },
+   "theo_nhom": {
+    "A": 20,
+    "B": 20,
+    "C": 10,
+    "D": 10
+   }
+  },
+  "replay": {
+   "tep": "gateway_replay_samples.csv",
+   "so_dong": 1000,
+   "sha256": "c73c2e31c92edaf16e247e8b03ca164f04288ad8e89dabcf0b9b8ba5ba773927",
+   "cach_rut": "1000 dòng ngẫu nhiên, phát lại theo thứ tự dòng trong val.parquet",
+   "theo_lop": {
+    "Benign": 57,
+    "BruteForce": 2,
+    "DDoS": 564,
+    "DoS": 160,
+    "Mirai": 122,
+    "Recon": 59,
+    "Spoofing": 35,
+    "Web": 1
+   }
+  },
+  "nen_lime": {
+   "tep": "lime_background_20k.parquet",
+   "so_dong": 20000,
+   "sha256": "748f65ba08eeffa6a3ef14518dbb8ed6937f74aa0eaf0ce47e82a1d9da30cda8",
+   "cach_rut": "20000 dòng ngẫu nhiên của train.parquet (bản khóa), hạt 42"
+  }
+ },
+ "cot_phu_trong_mau": [
+  "label"
+ ],
+ "ghi_chu": [
+  "Mẫu lấy từ tập kiểm định của bản khóa; tập này dùng chung tệp nguồn với tập huấn luyện, nên tỷ lệ đúng, FAR trên mẫu và trên luồng gateway lạc quan hơn số đánh giá cuối.",
+  "Không mở tập kiểm thử cuối (test_theo_file.parquet). Số chính thức giữ nguyên: macro-F1 0,6089; DR 93,64%; FAR 38,30% (một tệp Benign)."
+ ],
+ "moi_truong": {
+  "python": "3.14.8",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "scikit-learn": "1.9.1",
+  "shap": "0.54.1",
+  "lime": "0.2.0.1",
+  "matplotlib": "3.11.2",
+  "pyarrow": "26.0.0",
+  "psutil": "7.2.2",
+  "joblib": "1.6.0",
+  "scipy": "1.18.1"
+ },
+ "may": {
+  "may": "DESKTOP-BGFJA8E",
+  "he_dieu_hanh": "Windows-11-10.0.26300-SP0",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1240P",
+  "so_nhan_vat_ly": 12,
+  "so_luong_logic": 16,
+  "ram_gib": 15.7,
+  "python": "D:\\doan\\venv_thu\\Scripts\\python.exe",
+  "so_luong_tinh_toan": {
+   "OMP_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  }
+ }
+}

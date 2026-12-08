@@ -1,0 +1,8 @@
+Phiên GW06_R3: phát lại 1000 dòng, tốc độ đặt 20/s, chỉ phát hiện (không XAI), hàng đợi tối đa 50
+  200/1000  {'pending': 0, 'explained': 0, 'dropped': 0, 'error': 0}
+  400/1000  {'pending': 0, 'explained': 0, 'dropped': 0, 'error': 0}
+  600/1000  {'pending': 0, 'explained': 0, 'dropped': 0, 'error': 0}
+  800/1000  {'pending': 0, 'explained': 0, 'dropped': 0, 'error': 0}
+  1000/1000  {'pending': 0, 'explained': 0, 'dropped': 0, 'error': 0}
+KẾT QUẢ GW06_R3: N_in 1000, N_det 1000, cảnh báo 936, giải thích None, bỏ None, lỗi None, tồn None, cân bằng None, Q 20.01/s, RAM đỉnh 203 MiB
+Đã lưu D:\doan\khoa_xai\results\gateway\GW06_R3\gateway_summary_GW06_R3.json

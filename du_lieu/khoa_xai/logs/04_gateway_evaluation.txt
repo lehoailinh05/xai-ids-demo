@@ -1,0 +1,74 @@
+
+##### 04_gateway_evaluation | bắt đầu 2026-12-07T21:07:24+07:00 | tham số: (không) | mã thực nghiệm bản 07/12/2026
+Python: D:\doan\venv_thu\Scripts\python.exe
+
+==============================================================================
+BƯỚC 4 (T4) – GATEWAY TRÊN HGB_B ĐÃ KHÓA: 6 KỊCH BẢN × 3 LẦN
+==============================================================================
+
+--- Môi trường Python (không nâng cấp thư viện)
+  Python (khóa 3.14.8)                         3.14.8  ĐẠT
+  scikit-learn (khóa 1.9.1)                    1.9.1  ĐẠT
+  numpy (khóa 2.5.4)                           2.5.4  ĐẠT
+  pandas (khóa 3.1.0)                          3.1.0  ĐẠT
+  shap (khóa 0.54.1)                           0.54.1  ĐẠT
+  lime (khóa 0.2.0.1)                          0.2.0.1  ĐẠT
+
+--- Kiểm tra trước khi chạy
+  Mô hình cho gateway (khoa_xai\model)         308e1bff5443d10c…  ĐẠT
+  Tệp phát lại gateway_replay_samples.csv      c73c2e31c92edaf1…  ĐẠT
+  Python dùng cho các phiên                    D:\doan\venv_thu\Scripts\python.exe
+  Còn 18/18 phiên, ước khoảng 28 phút. Cắm sạc, không dùng máy cho đến khi thấy chữ XONG BƯỚC 4.
+  Bị ngắt thì chạy lại đúng lệnh này: phiên đã xong được giữ, chỉ chạy phiên còn thiếu.
+  [ 1/18] GW01_R1 (5 dòng/s, SHAP bất đồng bộ) ... xong  205 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 5,00/s
+  [ 2/18] GW02_R1 (10 dòng/s, SHAP bất đồng bộ) ... xong  105 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 10,01/s
+  [ 3/18] GW03_R1 (20 dòng/s, SHAP bất đồng bộ) ... xong   57 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 19,24/s
+  [ 4/18] GW04_R1 (50 dòng/s, SHAP bất đồng bộ) ... xong   57 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 19,29/s
+  [ 5/18] GW05_R1 (20 dòng/s, Thêm trễ XAI 300 ms) ... xong   72 s | phân loại 1000 | cảnh báo 936 | giải thích 195 | bỏ 741 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 20,01/s
+  [ 6/18] GW06_R1 (20 dòng/s, Chỉ phát hiện, không XAI) ... xong   52 s | phân loại 1000 | cảnh báo 936 | giải thích N/A | bỏ N/A | lỗi N/A | tồn N/A | cân bằng N/A | Q 20,01/s
+  [ 7/18] GW01_R2 (5 dòng/s, SHAP bất đồng bộ) ... xong  205 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 5,00/s
+  [ 8/18] GW02_R2 (10 dòng/s, SHAP bất đồng bộ) ... xong  105 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 10,01/s
+  [ 9/18] GW03_R2 (20 dòng/s, SHAP bất đồng bộ) ... xong   57 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 19,15/s
+  [10/18] GW04_R2 (50 dòng/s, SHAP bất đồng bộ) ... xong   58 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 18,75/s
+  [11/18] GW05_R2 (20 dòng/s, Thêm trễ XAI 300 ms) ... xong   72 s | phân loại 1000 | cảnh báo 936 | giải thích 195 | bỏ 741 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 20,01/s
+  [12/18] GW06_R2 (20 dòng/s, Chỉ phát hiện, không XAI) ... xong   52 s | phân loại 1000 | cảnh báo 936 | giải thích N/A | bỏ N/A | lỗi N/A | tồn N/A | cân bằng N/A | Q 20,01/s
+  [13/18] GW01_R3 (5 dòng/s, SHAP bất đồng bộ) ... xong  205 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 5,00/s
+  [14/18] GW02_R3 (10 dòng/s, SHAP bất đồng bộ) ... xong  105 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 10,01/s
+  [15/18] GW03_R3 (20 dòng/s, SHAP bất đồng bộ) ... xong   58 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 19,00/s
+  [16/18] GW04_R3 (50 dòng/s, SHAP bất đồng bộ) ... xong   57 s | phân loại 1000 | cảnh báo 936 | giải thích 936 | bỏ 0 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 19,16/s
+  [17/18] GW05_R3 (20 dòng/s, Thêm trễ XAI 300 ms) ... xong   72 s | phân loại 1000 | cảnh báo 936 | giải thích 195 | bỏ 741 | lỗi 0 | tồn 0 | cân bằng ĐÚNG | Q 20,01/s
+  [18/18] GW06_R3 (20 dòng/s, Chỉ phát hiện, không XAI) ... xong   52 s | phân loại 1000 | cảnh báo 936 | giải thích N/A | bỏ N/A | lỗi N/A | tồn N/A | cân bằng N/A | Q 20,01/s
+
+--- Tổng hợp 18 phiên (mục 6.5 – 6.8)
+
+==============================================================================
+BẢNG 6.6 – KẾT QUẢ GATEWAY (trung bình ± độ lệch chuẩn qua các lần chạy)
+==============================================================================
+  Mã   Tốc độ thực      Det. p50       Det. p95       XAI p95 đầu cuối      R_exp %        RAM đỉnh MiB
+  GW01 5,00 ± 0,00      21,38 ± 0,03   24,18 ± 0,25   49 ± 0                100,0 ± 0,0    296 ± 0
+  GW02 10,01 ± 0,00     19,31 ± 0,63   23,01 ± 0,39   48 ± 0                100,0 ± 0,0    296 ± 0
+  GW03 19,13 ± 0,12     53,70 ± 0,12   56,58 ± 0,31   44 ± 2                100,0 ± 0,0    296 ± 0
+  GW04 19,07 ± 0,28     53,94 ± 0,65   56,71 ± 1,02   43 ± 2                100,0 ± 0,0    296 ± 0
+  GW05 20,01 ± 0,00     18,78 ± 0,16   51,41 ± 10,98  17.797 ± 20           20,8 ± 0,0     296 ± 0
+  GW06 20,01 ± 0,00     19,84 ± 0,29   22,83 ± 0,08   N/A                   N/A            203 ± 0
+
+  Số đếm (trung bình): mã | N_det | cảnh báo | giải thích | bỏ | lỗi | tồn | cân bằng mọi lần
+  GW01 | 1.000 ± 0 | 936 ± 0 | 936 ± 0 | 0 ± 0 | 0 ± 0 | 0 ± 0 | ĐÚNG
+  GW02 | 1.000 ± 0 | 936 ± 0 | 936 ± 0 | 0 ± 0 | 0 ± 0 | 0 ± 0 | ĐÚNG
+  GW03 | 1.000 ± 0 | 936 ± 0 | 936 ± 0 | 0 ± 0 | 0 ± 0 | 0 ± 0 | ĐÚNG
+  GW04 | 1.000 ± 0 | 936 ± 0 | 936 ± 0 | 0 ± 0 | 0 ± 0 | 0 ± 0 | ĐÚNG
+  GW05 | 1.000 ± 0 | 936 ± 0 | 195 ± 0 | 741 ± 0 | 0 ± 0 | 0 ± 0 | ĐÚNG
+  GW06 | 1.000 ± 0 | 936 ± 0 | N/A | N/A | N/A | N/A | N/A (tắt XAI)
+  khoa_xai\figures\gateway\fig_gateway_throughput.png
+  khoa_xai\figures\gateway\fig_gateway_latency.png
+  khoa_xai\figures\gateway\fig_gateway_coverage.png
+  khoa_xai\figures\gateway\fig_gateway_overload.png
+
+  Cân bằng N_alert = N_exp + N_drop + N_error + tồn đọng ở mọi phiên bật XAI: ĐÚNG; phân loại đủ 1000 dòng mọi phiên: ĐÚNG
+
+==============================================================================
+XONG BƯỚC 4 sau 27,5 phút.
+Bước tiếp: python 05_export_results.py
+==============================================================================
+
+##### 04_gateway_evaluation | XONG | 2026-12-07T21:34:52+07:00 | 27.5 phút

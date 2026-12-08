@@ -1,10 +1,13 @@
 """Thành phần giao diện dùng chung (phong cách trung tâm giám sát an ninh, nền tối).
 
-Mọi con số hiển thị đều đọc từ file kết quả và nhật ký thật trong thư mục dữ liệu (XAIIDS_DIR); không có số minh họa.
+Mọi con số hiển thị đều đọc từ file kết quả và nhật ký thật trong thư mục dữ liệu (XAIIDS_DIR: số sơ bộ; XAIIDS_XAI: kết quả
+thực nghiệm trên mô hình khóa, 07/12); không có số minh họa.
 Các hàm cũ (header, strip, section, note, alert_bar) giữ nguyên tên và cấu trúc HTML để các trang và script kiểm tra
 độc lập (code_pipeline_v2/kiem_tra_doc_lap.py) vẫn đọc được.
 """
+import datetime
 import glob
+import hashlib
 import html
 import json
 import numbers
@@ -427,7 +430,15 @@ def kv_rows(rows):
 
 # ---------- Phiên gateway (nhật ký thật) ----------
 def ten_phien(fname):
-    core = os.path.basename(fname).replace("gateway_log_rate", "").replace(".jsonl", "")
+    b = os.path.basename(str(fname))
+    m = re.match(r"gateway_log_(GW\d+)_R(\d+)\.jsonl$", b)          # 07/12 (lần 13): phiên thực nghiệm mô hình khóa
+    if m:
+        return f"{m.group(1)} lần {m.group(2)} · {mo_ta_kich_ban(m.group(1))}"
+    m = re.match(r"gateway_log_khoa_rate(\d+)((?:_x\d+)?)_live\.jsonl$", b)
+    if m:
+        return (f"{m.group(1)} dòng/s" + (f" · thử tải +{m.group(2)[2:]} ms" if m.group(2) else "")
+                + " · chạy từ ứng dụng")
+    core = b.replace("gateway_log_rate", "").replace(".jsonl", "")
     rate, _, tag = core.partition("_")
     parts = tag.split("_") if tag else []
     s = f"{rate} dòng/s"
@@ -462,11 +473,56 @@ def nhip_phien(path, S=None):
     thì dùng tốc độ thực (rows / stream_seconds), nếu chưa có thì dùng tốc độ đặt ghi trong tên file."""
     if S and S.get("rows") and S.get("stream_seconds"):
         return S["stream_seconds"] / S["rows"]
-    core = os.path.basename(path).replace("gateway_log_rate", "").split("_")[0].replace(".jsonl", "")
+    r = _toc_do_tu_ten(path)
+    return 1.0 / r if r else 0.1
+
+
+def _toc_do_tu_ten(path):
+    """Tốc độ đặt đọc từ tên nhật ký: gateway_log_rate10..., gateway_log_khoa_rate10..., gateway_log_GW02_R1 (theo kịch bản)."""
+    b = os.path.basename(str(path))
+    m = re.match(r"gateway_log_(GW\d+)_R\d+\.jsonl$", b)
+    if m:
+        try:
+            return float(kich_ban_gw().get(m.group(1), {}).get("toc_do") or 0) or None
+        except (TypeError, ValueError):
+            return None
+    m = re.match(r"gateway_log_(?:khoa_)?rate(\d+)", b)
+    return float(m.group(1)) if m else None
+
+
+def _chuan_hoa_tom_tat(S):
+    """Tóm tắt phiên của gateway mô hình khóa (N_in, toc_do_dat, ...) được thêm các khóa của bản cũ (rows, rate_per_s, ...),
+    để mọi trang đọc chung một kiểu. Không sửa tệp, không đổi số: chỉ đặt tên khác cho cùng giá trị."""
+    if not isinstance(S, dict) or "N_in" not in S:
+        return S
+    S.setdefault("rows", S.get("N_in"))
+    S.setdefault("rate_per_s", S.get("toc_do_dat"))
+    S.setdefault("stream_seconds", S.get("thoi_gian_phat_lai_s"))
+    S.setdefault("alerts", S.get("N_alert"))
+    S.setdefault("counters", {"explained": S.get("N_exp") or 0, "dropped": S.get("N_drop") or 0,
+                              "pending": S.get("ton_dong") or 0, "error": S.get("N_error") or 0})
+    S.setdefault("ram_peak_mb", S.get("ram_dinh_mib"))
+    S.setdefault("queue_max", S.get("hang_doi_toi_da"))
+    S.setdefault("extra_explain_delay_ms", S.get("tre_them_ms") or 0)
+    S.setdefault("explain_delay_ms", S.get("explain_e2e_ms"))
+    S.setdefault("stream_far", S.get("luong_FAR"))
+    S.setdefault("stream_detection", S.get("luong_ty_le_phat_hien"))
+    return S
+
+
+def gio_ghi(path, S=None, fmt="%d/%m %H:%M"):
+    """Thời điểm ghi phiên: giờ bắt đầu ghi trong tóm tắt (phiên mô hình khóa); không có thì giờ sửa tệp.
+    Trên web, Git không giữ giờ sửa tệp nên giờ bắt đầu trong tóm tắt mới là giờ thật của phiên."""
+    t = (S or {}).get("bat_dau")
+    if t:
+        try:
+            return datetime.datetime.fromisoformat(str(t)).strftime(fmt)
+        except ValueError:
+            pass
     try:
-        return 1.0 / float(core)
-    except ValueError:
-        return 0.1
+        return time.strftime(fmt, time.localtime(os.path.getmtime(path)))
+    except OSError:
+        return "–"
 
 
 @st.cache_data(show_spinner=False, max_entries=16)
@@ -482,16 +538,256 @@ def doc_phien(path, mtime):
                 det.append(e)
             elif e.get("type") == "explain":
                 exp[e["id"]] = e
-    sp = path.replace("gateway_log_", "gateway_summary_").replace(".jsonl", ".json")
+    d_, b_ = os.path.split(path)
+    sp = os.path.join(d_, b_.replace("gateway_log_", "gateway_summary_").replace(".jsonl", ".json"))
     S = None
     if os.path.exists(sp):
-        with open(sp, encoding="utf-8") as f:
-            S = json.load(f)
+        try:
+            with open(sp, encoding="utf-8") as f:
+                S = _chuan_hoa_tom_tat(json.load(f))
+        except (OSError, ValueError):                  # tóm tắt đang được ghi (phiên trực tiếp vừa xong)
+            S = None
     return pd.DataFrame(det), exp, S
 
 
 def dang_ghi(path, giay=5):
-    return path is not None and time.time() - os.path.getmtime(path) < giay
+    if path is not None and os.path.basename(str(path)).startswith("gateway_log_GW"):
+        return False        # 18 phiên của thực nghiệm đã xong; trên web giờ sửa tệp là giờ tải mã về, không phải đang ghi
+    try:
+        return path is not None and time.time() - os.path.getmtime(path) < giay
+    except OSError:
+        return False
+
+
+# ---------- 07/12 (lần 13): bộ số liệu mô hình khóa (thực nghiệm bổ sung T1–T5) ----------
+# Kết quả chính của đề tài dùng thống nhất HGB_B đã khóa (huấn luyện trên tập tách theo tệp nguồn). Thư mục XAIIDS_XAI
+# (mặc định du_lieu/khoa_xai) là bản chép kết quả thực nghiệm bổ sung 07/12 (D:\doan\khoa_xai, bỏ thư mục model và tệp zip);
+# mô hình đọc ở XAIIDS_LOCK (tach_file) và được so SHA-256 với bản khóa trước khi dùng. Số sơ bộ (thăm dò, test cũ chia theo
+# dòng) vẫn xem được khi chọn bộ số liệu "Sơ bộ" ở thanh bên. Không đụng niêm phong, điểm kiểm thử cuối, trang kiểm chứng.
+_APP_DIR = os.path.dirname(os.path.abspath(__file__))
+XAI_DIR = os.environ.get("XAIIDS_XAI", os.path.join(_APP_DIR, "du_lieu", "khoa_xai"))
+LOCK_DIR = os.environ.get("XAIIDS_LOCK", r"D:\doan\tach_file")
+SHA_KHOA = "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837"   # HGB_B đã khóa (config_lock.json)
+BO_SO_LIEU = {"khoa": "Mô hình khóa (kết quả chính)", "so_bo": "Sơ bộ (thăm dò, test cũ)"}
+_KB_MAC_DINH = {"GW01": (5, 0, False), "GW02": (10, 0, False), "GW03": (20, 0, False), "GW04": (50, 0, False),
+                "GW05": (20, 300, False), "GW06": (20, 0, True)}
+MAU_KHOA = {   # tệp mẫu của thực nghiệm (đều rút từ tập kiểm định của bản khóa, seed 42): tên hiển thị
+    "xai_comparison_samples.csv": "240 cảnh báo đúng/sai (20 đúng + 10 sai mỗi lớp)",
+    "xai_contrastive_samples.csv": "60 dòng đối chiếu hai lớp (DoS/DDoS, Benign/Recon)",
+    "gateway_replay_samples.csv": "1.000 dòng phát lại gateway",
+    "xai_global_samples.csv": "3.565 dòng SHAP toàn cục (tối đa 500 mỗi lớp)",
+}
+
+
+def px(*names):
+    return os.path.join(XAI_DIR, *names)
+
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def _doc_json_tep(path, mtime):
+    with open(path, encoding="utf-8-sig") as f:
+        return json.load(f)
+
+
+def doc_json_x(*names, mac_dinh=None):
+    """Đọc một tệp JSON trong thư mục kết quả mô hình khóa (XAIIDS_XAI)."""
+    p_ = px(*names)
+    try:
+        return _doc_json_tep(p_, os.path.getmtime(p_))
+    except Exception:
+        return mac_dinh
+
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def _doc_csv_tep(path, mtime):
+    return pd.read_csv(path, encoding="utf-8-sig")
+
+
+def doc_csv_x(*names):
+    """Đọc một bảng CSV kết quả (ghi UTF-8 có BOM) trong thư mục mô hình khóa; không có tệp thì trả None."""
+    p_ = px(*names)
+    try:
+        return _doc_csv_tep(p_, os.path.getmtime(p_)).copy()
+    except Exception:
+        return None
+
+
+def co_khoa():
+    """Có bộ kết quả mô hình khóa (cấu hình thực nghiệm) trong XAIIDS_XAI không."""
+    return os.path.exists(px("configs", "experiment_config.json"))
+
+
+def cfg_khoa():
+    return doc_json_x("configs", "experiment_config.json", mac_dinh={}) or {}
+
+
+def thong_tin_khoa():
+    """Phiên bản, mã nhận dạng mô hình, tập dữ liệu và thời điểm thực nghiệm của bộ số liệu mô hình khóa."""
+    cfg = cfg_khoa()
+    mh = cfg.get("mo_hinh") or {}
+    mt = cfg.get("moi_truong") or {}
+    sha = str(mh.get("sha256") or SHA_KHOA)
+    tao = str(cfg.get("ngay_tao") or "")
+    return {"ten": str(mh.get("ten") or "HGB_B đã khóa"), "sha": sha, "sha8": sha[:8],
+            "n_iter": mh.get("n_iter", 407), "mib": mh.get("mib", 22.38), "so_dt": mh.get("n_features", 18),
+            "ngay": str(cfg.get("ma_thuc_nghiem_ban") or "07/12/2026"), "ngay_tao": tao,
+            "du_lieu": "CICIoT2023, tách theo tệp nguồn", "mau": "mẫu tập kiểm định của bản khóa",
+            "python": mt.get("python", "?"), "sklearn": mt.get("scikit-learn", "?"), "shap": mt.get("shap", "?"),
+            "lime": mt.get("lime", "?"), "co": bool(cfg)}
+
+
+def mo_hinh_khoa_path():
+    return os.path.join(LOCK_DIR, "model_HGB_B.joblib")
+
+
+def dac_trung_khoa():
+    """18 đặc trưng của bản khóa (selected_features.json trong LOCK_DIR; dự phòng: cấu hình thực nghiệm)."""
+    try:
+        return _doc_json_tep(os.path.join(LOCK_DIR, "selected_features.json"),
+                             os.path.getmtime(os.path.join(LOCK_DIR, "selected_features.json")))["selected"]
+    except Exception:
+        return list(cfg_khoa().get("features") or [])
+
+
+@st.cache_data(show_spinner=False, max_entries=8)
+def _sha256_tep(path, mtime, size):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def kiem_mo_hinh_khoa():
+    """('khop' | 'lech' | 'thieu', sha256 đọc được) của tệp mô hình trong LOCK_DIR so với SHA-256 của bản khóa."""
+    p_ = mo_hinh_khoa_path()
+    try:
+        s_ = os.stat(p_)
+    except OSError:
+        return "thieu", ""
+    got = _sha256_tep(p_, s_.st_mtime, s_.st_size)
+    return ("khop" if got == thong_tin_khoa()["sha"] else "lech"), got
+
+
+def ket_qua_cuoi():
+    """Điểm kiểm thử cuối của HGB_B (tách theo tệp, chấm một lần), đọc nguyên văn từ cùng tệp với trang Kết quả cuối.
+    Trả về dict {macro_f1, far, det} (số thực) hoặc None. Không tính lại, không sửa."""
+    try:
+        d = os.environ.get("XAIIDS_TEST", r"D:\doan\test_moi")
+        R = _doc_json_tep(os.path.join(d, "test_results_theo_file.json"),
+                          os.path.getmtime(os.path.join(d, "test_results_theo_file.json")))
+        o = R["models"]["HGB_B"]["overall"]
+        return {"macro_f1": float(o["macro_f1"]["value"]), "far": float(o["far"]["value"]),
+                "det": float(o["det"]["value"])}
+    except Exception:
+        return None
+
+
+def kich_ban_gw():
+    """{mã: {toc_do, tre_them_ms, tat_xai}} của 6 kịch bản gateway, đọc ở experiment_config.json (dự phòng: bảng gốc)."""
+    out = {k: {"toc_do": a, "tre_them_ms": b, "tat_xai": c} for k, (a, b, c) in _KB_MAC_DINH.items()}
+    for kb in ((cfg_khoa().get("gateway") or {}).get("kich_ban") or []):
+        if isinstance(kb, dict) and kb.get("ma"):
+            out[str(kb["ma"])] = {"toc_do": kb.get("toc_do"), "tre_them_ms": kb.get("tre_them_ms") or 0,
+                                  "tat_xai": bool(kb.get("tat_xai"))}
+    return out
+
+
+def mo_ta_kich_ban(ma):
+    kb = kich_ban_gw().get(ma, {})
+    s = f"{kb.get('toc_do', '?')} dòng/s"
+    if kb.get("tat_xai"):
+        return s + " · tắt XAI (đối chứng)"
+    if kb.get("tre_them_ms"):
+        return s + f" · thử tải +{int(kb['tre_them_ms'])} ms"
+    return s + " · SHAP"
+
+
+def la_phien_khoa(path):
+    b = os.path.basename(str(path or ""))
+    return b.startswith("gateway_log_GW") or b.startswith("gateway_log_khoa_")
+
+
+def ds_phien_khoa():
+    """Nhật ký gateway trên mô hình khóa: 18 phiên của thực nghiệm (GW01_R1 … GW06_R3, theo thứ tự kịch bản) rồi các phiên
+    chạy từ ứng dụng (thư mục live, mới trước)."""
+    tn = sorted(glob.glob(px("results", "gateway", "GW*_R*", "gateway_log_GW*_R*.jsonl")),
+                key=lambda f: os.path.basename(f))
+    try:
+        app = sorted(glob.glob(px("live", "gateway_log_khoa_rate*.jsonl")), key=os.path.getmtime, reverse=True)
+    except OSError:
+        app = []
+    return tn + app
+
+
+def ds_phien_bo(bo=None):
+    return ds_phien_khoa() if (bo or bo_so_lieu()) == "khoa" else ds_phien()
+
+
+def phien_mac_dinh_bo(bo=None):
+    """Phiên mặc định của bộ số liệu: đang ghi (gateway trực tiếp) nếu có; bộ khóa: GW02 lần 1 (10 dòng/s, SHAP)."""
+    if (bo or bo_so_lieu()) != "khoa":
+        return phien_mac_dinh()
+    ds = ds_phien_khoa()
+    if not ds:
+        return None
+    dang = [f for f in ds if dang_ghi(f)]
+    if dang:
+        return dang[0]
+    return next((f for f in ds if os.path.basename(f) == "gateway_log_GW02_R1.jsonl"), ds[0])
+
+
+def bo_so_lieu():
+    """Bộ số liệu đang xem: 'khoa' (mặc định khi có kết quả mô hình khóa) hoặc 'so_bo'. Giữ qua các trang."""
+    try:
+        v = st.session_state.get("_bo_so_lieu")
+    except Exception:
+        v = None
+    if v == "khoa" and not co_khoa():
+        return "so_bo"
+    return v if v in BO_SO_LIEU else ("khoa" if co_khoa() else "so_bo")
+
+
+def the_bo_so_lieu(bo):
+    """Thẻ ở thanh bên: phiên bản, mã nhận dạng mô hình, tập dữ liệu, thời điểm thực nghiệm của bộ số liệu đang xem."""
+    if bo == "khoa":
+        T = thong_tin_khoa()
+        kq, _ = kiem_mo_hinh_khoa()
+        trang_thai = {"khop": '<span class="ok">● SHA-256 khớp bản khóa</span>',
+                      "lech": '<span class="warn">● SHA-256 KHÔNG khớp bản khóa</span>',
+                      "thieu": '<span class="warn">● Thiếu tệp mô hình khóa</span>'}[kq]
+        dong = [("Mô hình", f"HGB_B khóa · {T['n_iter']} vòng"), ("SHA-256", f"{T['sha8']}…"),
+                ("Dữ liệu", "tách theo tệp"), ("Thực nghiệm", T["ngay"]),
+                ("scikit-learn", str(T["sklearn"])), ("SHAP · LIME", f"{T['shap']} · {T['lime']}")]
+    else:
+        trang_thai = '<span class="warn">● Số thăm dò, không phải kết quả chính</span>'
+        dong = [("Mô hình", f"{MAIN} · thăm dò"), ("Dữ liệu", "test cũ, chia dòng"),
+                ("Đã chấm", "2 lần (28/10, 31/10)")]
+    st.markdown('<div class="may">' + "".join(f'<div class="r"><span>{esc(k)}</span><span class="m">{esc(v)}</span></div>'
+                                              for k, v in dong)
+                + f'<div class="r">{trang_thai}</div></div>', unsafe_allow_html=True)
+
+
+def chon_bo_so_lieu(ep=None):
+    """Ô chọn bộ số liệu ở thanh bên của các trang Vận hành và An ninh AI; lựa chọn giữ khi chuyển trang.
+    ep: buộc một bộ và khóa ô chọn (ví dụ khi gateway trực tiếp của bộ đó đang chạy). Trả về 'khoa' hoặc 'so_bo'."""
+    hien = ep if ep in BO_SO_LIEU else bo_so_lieu()
+    if hien == "khoa" and not co_khoa():
+        hien = "so_bo"
+    st.session_state["_bo_so_lieu"] = hien
+    st.session_state["_bsl_o"] = hien       # đặt trước khi vẽ ô chọn: ô bị xóa trạng thái khi sang trang không có nó
+
+    def _doi():
+        st.session_state["_bo_so_lieu"] = st.session_state.get("_bsl_o", hien)
+
+    with st.sidebar:
+        st.radio("Bộ số liệu", list(BO_SO_LIEU), key="_bsl_o", format_func=BO_SO_LIEU.get, on_change=_doi,
+                 disabled=bool(ep) or not co_khoa(),
+                 help="Mô hình khóa: HGB_B đã khóa (SHA-256 308e1bff…), kết quả thực nghiệm bổ sung 07/12, là kết quả chính. "
+                      "Sơ bộ: số thăm dò trên mô hình và test cũ chia theo dòng, giữ để đối chiếu. "
+                      "Trang Kết quả cuối và hai trang kiểm chứng không đổi theo ô này.")
+        the_bo_so_lieu(hien)
+    return hien
 
 
 NGUONG_DE_DOA = (0.10, 0.50)     # tỷ lệ cảnh báo trong 50 dòng gần nhất: < 10% bình thường, < 50% nghi ngờ, còn lại tấn công
@@ -573,26 +869,42 @@ def status_bar(nhom=None):
             '<span class="who"><span><div class="t">Chuyên đề tốt nghiệp</div></span></span></div>',
             unsafe_allow_html=True)
         return
+    BO = bo_so_lieu()
     sb = st.session_state.get("_sb")
-    if sb and time.time() - sb["ts"] < 4:
+    if sb and time.time() - sb["ts"] < 4 and sb.get("bo", "so_bo") == BO:
         muc, tone, k, m, thap = sb["muc"], sb["tone"], sb["k"], sb["m"], sb["thap"]
         ds = sb.get("ds", [])
         gw = status_chip(sb["che_do"], sb["che_do_tone"], live=sb.get("live", False))
     else:
-        path = phien_mac_dinh()
-        det = doc_phien(path, os.path.getmtime(path))[0] if path else None
+        path = phien_mac_dinh_bo(BO)
+        try:
+            det = doc_phien(path, os.path.getmtime(path))[0] if path else None
+        except OSError:
+            det = None
         muc, tone, k, m = muc_de_doa(det)
         thap = int(((det["alert"]) & (det["p"] < 0.6)).sum()) if det is not None and len(det) else 0
         ds = ds_chuong(det)
         gw = (status_chip("Gateway trực tiếp", "ok", live=True) if gateway_dang_chay() or dang_ghi(path)
               else status_chip("Phiên đã ghi", "info"))
-    TR = doc_json("test_results.json") or {}
-    phien_ban = "V2" if "test_opening_note" in TR else "THĂM DÒ"
+    if BO == "khoa":
+        # 07/12 (lần 13): ghi phiên bản, mã nhận dạng mô hình, tập dữ liệu và thời điểm thực nghiệm (mục 7 hướng dẫn T5)
+        T = thong_tin_khoa()
+        nhan = "XAI-IDS · MÔ HÌNH KHÓA"
+        mo_hinh = (f'<span class="sbl">Mô hình</span><span class="lab" title="{esc(T["ten"])}, {T["n_iter"]} vòng boosting, '
+                   f'SHA-256 {esc(T["sha"])}">HGB_B khóa · {esc(T["sha8"])}…</span>'
+                   f'<span class="sbl">Dữ liệu</span><span class="lab" title="{esc(T["du_lieu"])}; luồng gateway và mẫu giải thích '
+                   f'lấy từ tập kiểm định của bản khóa">tách theo tệp</span>'
+                   f'<span class="sbl">Thực nghiệm</span><span class="lab" title="Thực nghiệm bổ sung T1–T5 trên mô hình khóa">'
+                   f'{esc(T["ngay"])}</span>')
+    else:
+        TR = doc_json("test_results.json") or {}
+        nhan = "XAI-IDS · DỮ LIỆU " + ("V2" if "test_opening_note" in TR else "THĂM DÒ")
+        mo_hinh = f'<span class="sbl">Mô hình</span><span class="lab" title="Mô hình thăm dò, test cũ chia theo dòng">{esc(MAIN)} · sơ bộ</span>'
     st.markdown(
-        f'<div class="sbar"><span class="lab">XAI-IDS · DỮ LIỆU {phien_ban}</span>{gw}'
+        f'<div class="sbar"><span class="lab">{nhan}</span>{gw}'
         f'<span class="sbl">Mối đe dọa</span><span title="Tỷ lệ cảnh báo trong {m} dòng gần nhất của phiên: {k}/{m}. '
         f'Dưới 10%: bình thường; 10–50%: nghi ngờ; từ 50%: tấn công.">{status_chip(muc, tone, live=(tone == "alert"))}</span>'
-        f'<span class="sbl">Mô hình</span><span class="lab">{esc(MAIN)}</span><span class="sp"></span>'
+        f'{mo_hinh}<span class="sp"></span>'
         f'<span class="lab" title="Giờ máy chạy demo">{time.strftime("%H:%M:%S")}</span>'
         f'{chuong_html(thap, ds)}'
         '<span class="who"><span><div class="t">Chuyên đề tốt nghiệp</div></span></span></div>',
@@ -607,7 +919,7 @@ def sidebar_may():
         ram = f"{so(psutil.Process().memory_info().rss / 2**30):.2f} GB"
     except Exception:
         cpu, ram = "–", "–"
-    co_mh = os.path.exists(p(MODEL_FILE))
+    co_mh = os.path.exists(mo_hinh_khoa_path() if bo_so_lieu() == "khoa" else p(MODEL_FILE))
     trang_thai = ('<span class="ok">● Mô hình đã sẵn sàng</span>' if co_mh else '<span class="warn">● Thiếu file mô hình</span>')
     L = gateway_dang_chay()
     gw = (f'<div class="r"><span class="ok">● Gateway đang chạy</span><span class="m">PID {L["proc"].pid}</span></div>' if L else "")

@@ -1,0 +1,86 @@
+
+##### 02_shap_evaluation | bắt đầu 2026-12-07T20:46:35+07:00 | tham số: (không) | mã thực nghiệm bản 07/12/2026
+Python: D:\doan\venv_thu\Scripts\python.exe
+
+==============================================================================
+BƯỚC 2 (T2) – TÍNH LẠI SHAP TRÊN HGB_B ĐÃ KHÓA
+==============================================================================
+
+--- Môi trường Python (không nâng cấp thư viện)
+  Python (khóa 3.14.8)                         3.14.8  ĐẠT
+  scikit-learn (khóa 1.9.1)                    1.9.1  ĐẠT
+  numpy (khóa 2.5.4)                           2.5.4  ĐẠT
+  pandas (khóa 3.1.0)                          3.1.0  ĐẠT
+  shap (khóa 0.54.1)                           0.54.1  ĐẠT
+  lime (khóa 0.2.0.1)                          0.2.0.1  ĐẠT
+  Mô hình 308e1bff… | shap 0.54.1 | tạo TreeExplainer 1.814,8 ms
+  Kiểm nhanh 2 dòng: mảng 18 × 8 mỗi dòng, sai số cộng tính lớn nhất 2.49e-14
+
+--- 1. Kiểm tra cộng tính: 300 mẫu × 8 lớp (mục 4.1)
+    cộng tính:   250/300 dòng |     12 s | còn khoảng     2 s
+    cộng tính:   300/300 dòng |     14 s | còn khoảng     0 s
+  Số cặp (mẫu, lớp)                            2.400
+  Sai số trung bình / p95 / lớn nhất           9.92e-15 / 2.75e-14 / 9.59e-14
+  Số ca vượt 1e-6                              0  ĐẠT
+
+--- 2. SHAP toàn cục và theo lớp (mục 4.2)
+    toàn cục:   250/3565 dòng |     15 s | còn khoảng   200 s
+    toàn cục:   500/3565 dòng |     31 s | còn khoảng   188 s
+    toàn cục:   750/3565 dòng |     46 s | còn khoảng   171 s
+    toàn cục:  1000/3565 dòng |     62 s | còn khoảng   160 s
+    toàn cục:  1250/3565 dòng |     83 s | còn khoảng   153 s
+    toàn cục:  1500/3565 dòng |    101 s | còn khoảng   139 s
+    toàn cục:  1750/3565 dòng |    122 s | còn khoảng   126 s
+    toàn cục:  2000/3565 dòng |    140 s | còn khoảng   110 s
+    toàn cục:  2250/3565 dòng |    158 s | còn khoảng    92 s
+    toàn cục:  2500/3565 dòng |    175 s | còn khoảng    75 s
+    toàn cục:  2750/3565 dòng |    193 s | còn khoảng    57 s
+    toàn cục:  3000/3565 dòng |    212 s | còn khoảng    40 s
+    toàn cục:  3250/3565 dòng |    230 s | còn khoảng    22 s
+    toàn cục:  3500/3565 dòng |    248 s | còn khoảng     5 s
+    toàn cục:  3565/3565 dòng |    252 s | còn khoảng     0 s
+  Số mẫu: 3.565 (Benign 500, BruteForce 196, DDoS 500, DoS 500, Mirai 500, Recon 500, Spoofing 500, Web 369); 252 s
+  Hạng  Đặc trưng               I_j (logit)   Lớp đóng góp lớn nhất   Hạng sơ bộ
+     1  mean_packet_size           2,4194   Mirai       54,2%        1
+     2  inter_arrival_time         1,5498   Web         26,1%        2
+     3  ack_flag_number            1,0119   Recon       31,7%        3
+     4  header_length              0,7691   DoS         19,6%        4
+     5  max_packet_size            0,6393   Mirai       39,2%        5
+     6  min_packet_size            0,6219   Spoofing    58,3%        6
+     7  https                      0,4321   Benign      44,7%        7
+     8  std_packet_size            0,4307   Mirai       61,1%       11
+     9  protocol_type              0,4233   Mirai       74,9%        8
+    10  syn_flag_number            0,4176   Benign      26,1%        9
+  kích thước gói trung bình (mean_packet_size): hạng 1 (sơ bộ: hạng 1)
+  khoảng thời gian giữa hai gói (inter_arrival_time): hạng 2 (sơ bộ: hạng 2)
+  Hai đặc trưng này VẪN đứng hai hạng đầu. Hạng 1: mean_packet_size, lớp đóng góp lớn nhất Mirai (54,2% tổng các lớp); phần của Mirai 54,2%.
+
+--- 3. Nhóm đặc trưng tương quan mạnh, |r| ≥ 0,65 theo Spearman hoặc Pearson (20.000 dòng nền train)
+  Nhóm 1: mean_packet_size, max_packet_size, std_packet_size | tổng I = 3,489 (33,3%)
+  Nhóm 2: ack_flag_number, psh_flag_number | tổng I = 1,280 (12,2%)
+  Nhóm 3: header_length, tcp | tổng I = 0,957 (9,1%)
+  Nhóm 4: fin_flag_number, rst_flag_number | tổng I = 0,361 (3,4%)
+
+--- 4. SHAP cục bộ của XAI-Local (lớp dự đoán)
+  240 mẫu (160 đúng, 80 sai), 15,9 s
+
+--- 5. Đối chiếu hai lớp: DDoS–DoS (nhóm A, C), Recon–Benign (nhóm B, D) (mục 4.3)
+  Nhóm A (DDoS – DoS): 20 mẫu | tổng Δ trung bình 0,830 logit | ủng hộ lớp 1: 100% | top: header_length (-1,24), fin_flag_number (-1,02), psh_flag_number (-0,71)
+  Nhóm B (Recon – Benign): 20 mẫu | tổng Δ trung bình 1,217 logit | ủng hộ lớp 1: 100% | top: header_length (0,94), ack_flag_number (0,80), https (-0,42)
+  Nhóm C (DDoS – DoS): 10 mẫu | tổng Δ trung bình -7,275 logit | ủng hộ lớp 1: 0% | top: mean_packet_size (-3,91), header_length (-1,36), min_packet_size (-1,24)
+  Nhóm D (Recon – Benign): 10 mẫu | tổng Δ trung bình -2,451 logit | ủng hộ lớp 1: 0% | top: https (-1,62), header_length (0,76), inter_arrival_time (-0,72)
+  |Δφ0 + ΣΔφ − ln(p1/p2)| lớn nhất: 7.15e-14
+
+--- 6. Vẽ hình
+  khoa_xai\figures\shap\fig_shap_global.png
+  khoa_xai\figures\shap\fig_shap_by_class.png
+  khoa_xai\figures\shap\fig_contrastive_dos_ddos.png
+  khoa_xai\figures\shap\fig_contrastive_benign_recon.png
+
+==============================================================================
+XONG BƯỚC 2 sau 4,9 phút. Cộng tính: ĐẠT (sai số lớn nhất 9.6e-14).
+Top 3 toàn cục: mean_packet_size, inter_arrival_time, ack_flag_number.
+Bước tiếp (tắt bớt ứng dụng, cắm sạc vì có đo thời gian): python 03_lime_comparison.py
+==============================================================================
+
+##### 02_shap_evaluation | XONG | 2026-12-07T20:51:30+07:00 | 4.9 phút

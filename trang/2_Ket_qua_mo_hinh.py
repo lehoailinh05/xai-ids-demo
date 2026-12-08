@@ -4,6 +4,414 @@ import altair as alt
 import ui_common as ui
 
 ui.inject_css()
+BO = ui.chon_bo_so_lieu()
+
+# ======================= 07/12 (lần 13): bộ số liệu MÔ HÌNH KHÓA =======================
+# Kết quả chính dùng thống nhất HGB_B đã khóa (mục 7 hướng dẫn T5: "Hiệu năng mô hình: SHAP toàn cục và cấu hình mới").
+# Mọi số đọc từ du_lieu/khoa_xai (kết quả thực nghiệm bổ sung 07/12), không tính lại; điểm kiểm thử cuối đọc nguyên văn từ
+# cùng tệp với trang Kết quả cuối. Bộ "Sơ bộ" (phần dưới của trang) giữ nguyên như cũ.
+VI_DT = {"mean_packet_size": "kích thước gói trung bình", "max_packet_size": "kích thước gói lớn nhất",
+         "min_packet_size": "kích thước gói nhỏ nhất", "std_packet_size": "độ lệch chuẩn kích thước gói",
+         "inter_arrival_time": "thời gian giữa hai gói", "time_to_live": "TTL", "header_length": "độ dài tiêu đề",
+         "protocol_type": "số hiệu giao thức", "ack_flag_number": "cờ ACK", "psh_flag_number": "cờ PSH",
+         "syn_flag_number": "cờ SYN", "rst_flag_number": "cờ RST", "fin_flag_number": "cờ FIN", "tcp": "tỷ lệ TCP",
+         "udp": "tỷ lệ UDP", "http": "tỷ lệ HTTP", "https": "tỷ lệ HTTPS", "ssh": "tỷ lệ SSH"}
+MAU_NHOM = ["#38BDF8", "#F59E0B", "#A78BFA", "#F472B6", "#8B98A8"]
+
+
+def _so(x, k=4, dau=False):
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        return "–"
+    if x != x:
+        return "–"
+    return f"{ui.so(x):+.{k}f}" if dau else f"{ui.so(x):,.{k}f}"
+
+
+def _bang_kv(rows):
+    st.dataframe(pd.DataFrame(rows, columns=["Mục", "Giá trị"]), hide_index=True, width="stretch",
+                 column_config={"Mục": st.column_config.TextColumn("Mục", width="medium")})
+
+
+def _trang_mo_hinh_khoa():
+    T = ui.thong_tin_khoa()
+    cfg = ui.cfg_khoa()
+    KQ = ui.ket_qua_cuoi()
+    kt, sha_doc = ui.kiem_mo_hinh_khoa()
+    SS = ui.doc_json_x("results", "shap", "shap_summary.json", mac_dinh={}) or {}
+    AD = ui.doc_json_x("results", "shap", "shap_additivity_summary.json", mac_dinh={}) or {}
+    XS = ui.doc_json_x("results", "lime", "xai_summary.json", mac_dinh={}) or {}
+    ui.header("Hiệu năng mô hình: HGB_B đã khóa",
+              "Kết quả chính của đề tài trên mô hình đã khóa: SHAP toàn cục và theo lớp, đối chiếu hai lớp, so sánh SHAP với LIME, kiểm tra "
+              "cộng tính và cấu hình thực nghiệm bổ sung. Điểm kiểm thử cuối chỉ đọc lại từ trang Kết quả cuối, không chấm lại.",
+              [("Mô hình", f"HGB_B · {T['sha8']}…"), ("Dữ liệu", "tách theo tệp nguồn"), ("Thực nghiệm", T["ngay"]),
+               ("scikit-learn", T["sklearn"]), ("SHAP · LIME", f"{T['shap']} · {T['lime']}")])
+    cells = []
+    if KQ:
+        cells += [("Macro-F1 kiểm thử cuối", _so(KQ["macro_f1"]), "test tách theo tệp, chấm một lần", "info"),
+                  ("FAR kiểm thử cuối", f"{_so(KQ['far'] * 100, 2)}%", "đo trên 1 tệp Benign", "warn"),
+                  ("Phát hiện tấn công", f"{_so(KQ['det'] * 100, 2)}%", "kiểm thử cuối", "ok")]
+    cells += [("Mô hình", f"{_so(T['mib'], 2)} MiB", f"{T['n_iter']} vòng boosting, {T['so_dt']} đặc trưng", ""),
+              ("SHA-256", f"{T['sha8']}…", {"khop": "tệp mô hình khớp bản khóa", "lech": "tệp mô hình KHÔNG khớp",
+                                            "thieu": "không thấy tệp mô hình"}[kt], "ok" if kt == "khop" else "alert")]
+    if AD:
+        cells.append(("Cộng tính SHAP", f"{AD.get('sai_so_lon_nhat', 0):.1e}".replace(".", ","),
+                      f"sai số lớn nhất, {ui.so(AD.get('so_cap_mau_lop', 0)):,} cặp mẫu × lớp", "ok" if AD.get("dat") else "alert"))
+    ui.strip(cells)
+    ui.note("Số kiểm thử cuối là số của lần chấm duy nhất trên test tách theo tệp (trang Kết quả cuối), trang này chỉ đọc lại. Mẫu dùng "
+            "cho SHAP, LIME và gateway lấy từ tập kiểm định của bản khóa (dùng chung tệp nguồn với tập huấn luyện), nên chỉ dùng để giải "
+            "thích, không dùng để đánh giá. Số sơ bộ (so sánh nhiều mô hình trên test cũ chia theo dòng) xem bằng ô Bộ số liệu ở thanh bên.")
+
+    TEN = ["SHAP toàn cục", "SHAP theo lớp", "Đối chiếu hai lớp", "SHAP và LIME", "Cộng tính", "Cấu hình thực nghiệm"]
+    tabs = dict(zip(TEN, st.tabs(TEN)))
+    g = ui.doc_csv_x("results", "shap", "shap_global.csv")
+    nt = ui.doc_csv_x("results", "shap", "shap_nhom_tuong_quan.csv")
+    nhom_cua = {}
+    if nt is not None:
+        nhom_cua = {str(r.dac_trung): f"Nhóm {int(r.nhom)}" for r in nt.itertuples()}
+
+    # ---------------- SHAP toàn cục ----------------
+    with tabs["SHAP toàn cục"]:
+        tc = SS.get("toan_cuc") or {}
+        ui.section("Độ quan trọng đặc trưng toàn cục (SHAP trên mô hình khóa)",
+                   f"I_j: trung bình |φ| trên các dòng có nhãn thật là lớp c, rồi lấy trung bình đều 8 lớp; "
+                   f"{ui.so(tc.get('so_mau', 0)):,} dòng tập kiểm định (tối đa 500 mỗi lớp). Đơn vị: logit (điểm thô trước softmax).")
+        if g is None:
+            ui.note("Thiếu results/shap/shap_global.csv.", "warn")
+        else:
+            g = g.sort_values("hang").reset_index(drop=True)
+            g["nhom"] = g["dac_trung"].map(nhom_cua).fillna("Không thuộc nhóm")
+            dom = sorted(set(g["nhom"]) - {"Không thuộc nhóm"}) + ["Không thuộc nhóm"]
+            st.altair_chart(ui.bd(alt.Chart(g).mark_bar(cornerRadiusEnd=3).encode(
+                y=alt.Y("dac_trung:N", sort=list(g["dac_trung"]), title=None, axis=alt.Axis(labelOverlap=False, labelLimit=220)),
+                x=alt.X("I_j_trung_binh_deu_8_lop:Q", title="I_j: trung bình |SHAP|, trung bình đều 8 lớp (logit)"),
+                color=alt.Color("nhom:N", title="Nhóm tương quan", scale=alt.Scale(domain=dom, range=MAU_NHOM[:len(dom)]),
+                                legend=alt.Legend(orient="top")),
+                tooltip=[alt.Tooltip("hang:Q", title="Hạng"), alt.Tooltip("dac_trung:N", title="Đặc trưng"),
+                         alt.Tooltip("I_j_trung_binh_deu_8_lop:Q", title="I_j", format=".4f"),
+                         alt.Tooltip("ty_le_phan_tram:Q", title="Tỷ lệ (%)", format=".1f"),
+                         alt.Tooltip("lop_dong_gop_lon_nhat:N", title="Lớp đóng góp lớn nhất"),
+                         alt.Tooltip("hang_so_bo:Q", title="Hạng sơ bộ")]).properties(height=max(300, 24 * len(g)))),
+                width="stretch")
+            bang = pd.DataFrame({
+                "Hạng": g["hang"], "Đặc trưng": g["dac_trung"], "Ý nghĩa": g["dac_trung"].map(VI_DT).fillna(""),
+                "I_j": g["I_j_trung_binh_deu_8_lop"], "Tỷ lệ (%)": g["ty_le_phan_tram"],
+                "Lớp đóng góp lớn nhất": [f"{a_} ({ui.so(float(b_)):.1f}%)" for a_, b_ in
+                                          zip(g["lop_dong_gop_lon_nhat"], g["ty_le_cua_lop_do_phan_tram"])],
+                "Hạng sơ bộ": g.get("hang_so_bo")})
+            st.dataframe(bang.style.format({"I_j": "{:.4f}", "Tỷ lệ (%)": "{:.1f}", "Hạng sơ bộ": "{:.0f}"}, na_rep="–", **ui.VN),
+                         hide_index=True, width="stretch")
+            k_trung = 0
+            if "hang_so_bo" in g.columns:
+                for h_, hs_ in zip(g["hang"], g["hang_so_bo"]):
+                    if hs_ == hs_ and int(h_) == int(hs_):
+                        k_trung += 1
+                    else:
+                        break
+            st.caption(f"Năm đặc trưng đứng đầu: {', '.join(tc.get('top5') or list(g['dac_trung'][:5]))}. "
+                       + (f"{k_trung} hạng đầu trùng hệ thống với kết quả sơ bộ (mô hình thăm dò, cùng cách tổng hợp). " if k_trung else "")
+                       + "Lớp đóng góp lớn nhất: lớp có I_jc lớn nhất trong 8 lớp, kèm tỷ lệ của lớp đó trong tổng I_jc.")
+        if nt is not None:
+            ui.section("Nhóm đặc trưng tương quan mạnh",
+                       f"Đo trên 20.000 dòng nền LIME (train của bản khóa), ngưỡng |r| ≥ "
+                       f"{ui.so((SS.get('nhom_tuong_quan') or {}).get('nguong', 0.65)):.2f} theo Spearman hoặc Pearson. Các đặc trưng trong "
+                       "cùng nhóm mang thông tin chồng lấn nên chia nhau đóng góp SHAP: nên đọc theo nhóm.")
+            gn = (nt.groupby("nhom").agg(dac_trung=("dac_trung", lambda s_: ", ".join(s_)), tong=("tong_I_nhom", "first"),
+                                         ty_le=("ty_le_nhom_phan_tram", "first")).reset_index())
+            st.dataframe(gn.rename(columns={"nhom": "Nhóm", "dac_trung": "Đặc trưng", "tong": "Tổng I_j", "ty_le": "Tỷ lệ (%)"})
+                         .style.format({"Tổng I_j": "{:.4f}", "Tỷ lệ (%)": "{:.1f}"}, **ui.VN), hide_index=True, width="stretch")
+            cap_ = (SS.get("nhom_tuong_quan") or {}).get("cap") or []
+            if cap_:
+                with st.expander(f"{len(cap_)} cặp tương quan mạnh"):
+                    st.dataframe(pd.DataFrame([{"Đặc trưng 1": c_["dac_trung_1"], "Đặc trưng 2": c_["dac_trung_2"],
+                                                "Spearman": c_["spearman"], "Pearson": c_["pearson"]} for c_ in cap_])
+                                 .style.format({"Spearman": "{:.3f}", "Pearson": "{:.3f}"}, **ui.VN), hide_index=True, width="stretch")
+        ui.note("SHAP toàn cục cho biết mô hình dùng đặc trưng nào nhiều nhất trên mẫu đã tính. Đó không phải nguyên nhân thật của tấn công "
+                "và không thay cho giải thích từng cảnh báo.")
+        for t_, f_ in (("Hình SHAP toàn cục trong báo cáo", "fig_shap_global.png"),):
+            if os.path.exists(ui.px("figures", "shap", f_)):
+                with st.expander(t_ + f" ({f_})"):
+                    st.image(ui.px("figures", "shap", f_))
+
+    # ---------------- SHAP theo lớp ----------------
+    with tabs["SHAP theo lớp"]:
+        bc = ui.doc_csv_x("results", "shap", "shap_by_class.csv")
+        if bc is None:
+            ui.note("Thiếu results/shap/shap_by_class.csv.", "warn")
+        else:
+            dts = [c_ for c_ in bc.columns if c_ not in ("lop", "so_mau", "top5")]
+            thu_tu = [d_ for d_ in (list(g["dac_trung"]) if g is not None else []) if d_ in dts] or dts
+            ui.section("Bản đồ nhiệt 8 lớp × 18 đặc trưng",
+                       "Ô: trung bình |φ| của đầu ra lớp đó trên các dòng có nhãn thật là lớp đó (I_jc, logit). Cột xếp theo hạng toàn cục. "
+                       "Màu theo thang căn bậc hai để các ô nhỏ vẫn phân biệt được (ô Mirai × mean_packet_size lớn hơn hẳn); "
+                       "di chuột vào ô để xem số.")
+            dai = bc.melt(id_vars=["lop", "so_mau"], value_vars=dts, var_name="dac_trung", value_name="I")
+            st.altair_chart(ui.bd(alt.Chart(dai).mark_rect(stroke="#0B0F17", strokeWidth=1).encode(
+                x=alt.X("dac_trung:N", sort=thu_tu, title=None, axis=alt.Axis(labelAngle=-40, labelLimit=160, labelOverlap=False)),
+                y=alt.Y("lop:N", title=None),
+                color=alt.Color("I:Q", title="I_jc", scale=alt.Scale(scheme="blues", type="sqrt")),
+                tooltip=[alt.Tooltip("lop:N", title="Lớp"), alt.Tooltip("dac_trung:N", title="Đặc trưng"),
+                         alt.Tooltip("I:Q", title="I_jc", format=".4f"), alt.Tooltip("so_mau:Q", title="Số dòng")]
+            ).properties(height=330)), width="stretch")
+            lop_ = st.selectbox("Xem một lớp", list(bc["lop"]), key="khoa_shap_lop")
+            r_ = bc[bc["lop"] == lop_].iloc[0]
+            d_ = pd.DataFrame({"dac_trung": dts, "I": [float(r_[c_]) for c_ in dts]}).sort_values("I", ascending=False).head(10)
+            a_, b_ = st.columns([3, 2])
+            with a_:
+                st.altair_chart(ui.bd(alt.Chart(d_).mark_bar(cornerRadiusEnd=3, color=ui.BLUE).encode(
+                    y=alt.Y("dac_trung:N", sort=list(d_["dac_trung"]), title=None, axis=alt.Axis(labelOverlap=False, labelLimit=220)),
+                    x=alt.X("I:Q", title=f"I_jc của lớp {lop_} (logit)"),
+                    tooltip=["dac_trung", alt.Tooltip("I:Q", format=".4f")]).properties(height=300)), width="stretch")
+            with b_:
+                st.markdown(f"**{lop_}**: {ui.so(int(r_['so_mau'])):,} dòng tập kiểm định.")
+                st.markdown("Năm đặc trưng ảnh hưởng nhiều nhất: " + ", ".join(f"`{x_.strip()}`" for x_ in str(r_["top5"]).split(";")))
+            st.dataframe(bc[["lop", "so_mau", "top5"]].rename(columns={"lop": "Lớp", "so_mau": "Số dòng",
+                                                                        "top5": "5 đặc trưng ảnh hưởng nhiều nhất"}),
+                         hide_index=True, width="stretch")
+        if os.path.exists(ui.px("figures", "shap", "fig_shap_by_class.png")):
+            with st.expander("Hình SHAP theo lớp trong báo cáo (fig_shap_by_class.png)"):
+                st.image(ui.px("figures", "shap", "fig_shap_by_class.png"))
+
+    # ---------------- Đối chiếu hai lớp ----------------
+    with tabs["Đối chiếu hai lớp"]:
+        nh = ui.doc_csv_x("results", "shap", "shap_contrastive_nhom.csv")
+        ct = ui.doc_csv_x("results", "shap", "shap_contrastive.csv")
+        ui.section("SHAP đối chiếu hai lớp (contrastive)",
+                   "Δφ = φ(lớp 1) − φ(lớp 2) trên điểm thô. Với mỗi dòng: Δφ₀ + ΣΔφ = z₁ − z₂ = ln(p₁/p₂). Dương: mô hình nghiêng về "
+                   "lớp 1; âm: nghiêng về lớp 2. Δφ₀ là hiệu giá trị nền (đầu ra trung bình của mô hình trên dữ liệu huấn luyện).")
+        if nh is None or ct is None:
+            ui.note("Thiếu results/shap/shap_contrastive_nhom.csv hoặc shap_contrastive.csv.", "warn")
+        else:
+            mo_ta = {}
+            for n_, d_ in ct.groupby("nhom"):
+                c_, p_ = d_["category"].mode().iloc[0], d_["du_doan"].mode().iloc[0]
+                mo_ta[n_] = f"{c_} bị đoán {p_} (sai)" if c_ != p_ else f"{c_} đoán đúng"
+            tb = ct.groupby("nhom")[["hieu_phi0", "tong_hieu_phi", "tong"]].mean()
+            bang = pd.DataFrame({
+                "Nhóm": nh["nhom"], "Trường hợp": nh["nhom"].map(mo_ta), "Lớp 1 – lớp 2": nh["cap"], "Số dòng": nh["so_mau"],
+                "Δφ₀": nh["nhom"].map(tb["hieu_phi0"]), "ΣΔφ (TB)": nh["nhom"].map(tb["tong_hieu_phi"]),
+                "Tổng = ln(p₁/p₂) (TB)": nh["tong_trung_binh"], "Trung vị tổng": nh["tong_trung_vi"],
+                "Nghiêng về lớp 1 (%)": nh["ty_le_ung_ho_lop_1_phan_tram"], "Sai số lớn nhất": nh["sai_so_lon_nhat"]})
+            st.dataframe(bang.style.format({"Δφ₀": "{:+.3f}", "ΣΔφ (TB)": "{:+.3f}", "Tổng = ln(p₁/p₂) (TB)": "{:+.3f}",
+                                            "Trung vị tổng": "{:+.3f}", "Nghiêng về lớp 1 (%)": "{:.0f}",
+                                            "Sai số lớn nhất": "{:.1e}"}, **ui.VN), hide_index=True, width="stretch")
+            chon = st.radio("Nhóm", list(nh["nhom"]), horizontal=True, key="khoa_dc_nhom",
+                            format_func=lambda n_: f"{n_}: {mo_ta.get(n_, '')}")
+            d_ = ct[ct["nhom"] == chon]
+            l1, l2 = str(d_["lop_1"].iloc[0]), str(d_["lop_2"].iloc[0])
+            cot = [c_ for c_ in d_.columns if c_.startswith("dphi_")]
+            mdp = pd.DataFrame({"muc": [c_[5:] for c_ in cot], "delta": [float(d_[c_].mean()) for c_ in cot]})
+            mdp = mdp.reindex(mdp["delta"].abs().sort_values(ascending=False).index).head(8)
+            d0, ds_, tg_ = float(d_["hieu_phi0"].mean()), float(d_["tong_hieu_phi"].mean()), float(d_["tong"].mean())
+            ve = pd.concat([pd.DataFrame({"muc": ["φ₀ (giá trị nền)"], "delta": [d0], "loai": ["giá trị nền"]}),
+                            mdp.assign(loai="đặc trưng")], ignore_index=True)
+            c1_, c2_ = st.columns([3, 2])
+            with c1_:
+                st.altair_chart(ui.bd(alt.Chart(ve).mark_bar(cornerRadiusEnd=3).encode(
+                    y=alt.Y("muc:N", sort=list(ve["muc"]), title=None, axis=alt.Axis(labelOverlap=False, labelLimit=220)),
+                    x=alt.X("delta:Q", title=f"Δ trung bình (logit): + nghiêng về {l1}, − nghiêng về {l2}"),
+                    color=alt.condition(alt.datum.delta > 0, alt.value(ui.ALERT), alt.value(ui.TEAL)),
+                    opacity=alt.condition(alt.datum.loai == "giá trị nền", alt.value(0.55), alt.value(1.0)),
+                    tooltip=[alt.Tooltip("muc:N", title="Mục"), alt.Tooltip("delta:Q", title="Δ", format="+.4f")]
+                ).properties(height=320)), width="stretch")
+            with c2_:
+                chon_lop = l1 if tg_ > 0 else l2
+                st.markdown(f"**Nhóm {chon}: {mo_ta.get(chon, '')}** ({len(d_)} dòng)")
+                st.markdown(f"- Hiệu giá trị nền Δφ₀ = φ₀({l1}) − φ₀({l2}) = **{_so(d0, 3, True)}**: "
+                            f"{'nghiêng về ' + l1 if d0 > 0 else 'nghiêng về ' + l2}.\n"
+                            f"- Tổng hiệu SHAP của 18 đặc trưng ΣΔφ = **{_so(ds_, 3, True)}**: "
+                            f"{'nghiêng về ' + l1 if ds_ > 0 else 'nghiêng về ' + l2}.\n"
+                            f"- Tổng **{_so(tg_, 3, True)}** = ln(p_{l1}/p_{l2}) trung bình: mô hình chọn **{chon_lop}**.")
+                if d0 > 0 > ds_ and tg_ > 0:
+                    st.markdown(f"Bằng chứng từ đặc trưng nghiêng về {l2} nhưng không bù được lợi thế giá trị nền của {l1}: lớp {l1} "
+                                f"có giá trị nền cao hơn vì chiếm phần lớn dữ liệu huấn luyện.")
+                elif d0 > 0 and ds_ < 0 and tg_ < 0:
+                    st.markdown(f"Đặc trưng nghiêng mạnh về {l2}, vượt lợi thế giá trị nền của {l1}, nên mô hình chọn đúng {l2}.")
+                st.caption("Δ trung bình trên các dòng của nhóm; thanh mờ là giá trị nền. Sai số cộng tính mỗi dòng cỡ 1e-14.")
+        st.caption("Nhóm A, B: cảnh báo sai (DoS bị đoán DDoS, Benign bị đoán Recon); C, D: dòng đoán đúng cùng cặp lớp, để so sánh. "
+                   "Đối chiếu cho từng cảnh báo xem ở trang Điều tra cảnh báo (mục SHAP đối chiếu hai lớp).")
+
+    # ---------------- SHAP và LIME ----------------
+    with tabs["SHAP và LIME"]:
+        b = XS.get("bang_5_5") or {}
+        sb = XS.get("so_bo_theo_huong_dan") or {}
+        tt_ = (XS.get("trung_thanh") or {})
+        ui.section("So sánh SHAP và LIME (Bảng 5.5)",
+                   f"{b.get('so_mau', '–')} cảnh báo (mỗi lớp 20 đoán đúng + 10 đoán sai), top 5 đặc trưng, LIME 2.000 mẫu nhiễu, nền "
+                   "20.000 dòng train của bản khóa, hạt 42; thời gian đo 1 luồng CPU, bỏ 10 lần khởi động, 3 lượt.")
+        if not b:
+            ui.note("Thiếu results/lime/xai_summary.json.", "warn")
+        else:
+            hang = [
+                ("Số mẫu so sánh", f"{b['so_mau']}", sb.get("so_mau", "–")),
+                ("Jaccard@5 trung bình", _so(b["jaccard5"], 3), sb.get("jaccard5", "–")),
+                ("Top-1 trùng (%)", _so(b["top1_phan_tram"], 1), sb.get("top1", "–")),
+                ("Jaccard@5: dự đoán đúng / sai", f"{_so(b['jaccard5_dung'], 3)} / {_so(b['jaccard5_sai'], 3)}",
+                 f"{sb.get('jaccard_dung', '–')} / {sb.get('jaccard_sai', '–')}"),
+                ("Ổn định LIME (3 hạt, Jaccard)", _so(b["on_dinh_lime_J_stab"], 3), sb.get("on_dinh", "–")),
+                ("R² cục bộ của LIME: trung bình (trung vị)",
+                 f"{_so(b['trung_thanh_lime_R2_trung_binh'], 3)} ({_so(tt_.get('R2_trung_vi'), 3)})", sb.get("trung_thanh", "–")),
+                ("SHAP p50 / p95 (ms)", f"{_so(b['shap_p50_ms'], 1)} / {_so(b['shap_p95_ms'], 1)}", sb.get("shap", "–")),
+                ("LIME p50 / p95 (ms)", f"{_so(b['lime_p50_ms'], 1)} / {_so(b['lime_p95_ms'], 1)}", sb.get("lime", "–"))]
+            st.dataframe(pd.DataFrame(hang, columns=["Chỉ số", "Mô hình khóa (07/12)", "Sơ bộ (đối chiếu)"]),
+                         hide_index=True, width="stretch")
+            st.caption("Cột sơ bộ: mô hình thăm dò (592 vòng) và tập mẫu khác, không gọi chênh lệch là cải thiện. LIME đợt mới chậm hơn số "
+                       "sơ bộ chủ yếu do cách đo: đợt mới giới hạn 1 luồng tính toán, bản sơ bộ để mô hình dự đoán nhiều luồng. Mốc ngẫu "
+                       f"nhiên của Jaccard@5 khi chọn bừa 5 trong 18 đặc trưng: {_so((XS.get('dong_thuan') or {}).get('moc_ngau_nhien', 0.174), 3)}.")
+            blc = ui.doc_csv_x("results", "lime", "shap_lime_by_class.csv")
+            c1_, c2_ = st.columns(2)
+            with c1_:
+                ui.section("Phân bố Jaccard@5", "Số cảnh báo theo giá trị Jaccard@5; vạch đỏ là mốc ngẫu nhiên.")
+                pb = (XS.get("dong_thuan") or {}).get("phan_bo_jaccard") or {}
+                if pb:
+                    dpb = pd.DataFrame({"J": [float(k_) for k_ in pb], "n": list(pb.values())})
+                    dpb["nhan"] = [f"{ui.so(x_):.3f}" for x_ in dpb["J"]]
+                    st.altair_chart(ui.bd((alt.Chart(dpb).mark_bar(color=ui.TEAL, cornerRadiusEnd=3, size=26).encode(
+                        x=alt.X("J:Q", title="Jaccard@5", scale=alt.Scale(domain=[-0.05, 1.05])), y=alt.Y("n:Q", title="Số cảnh báo"),
+                        tooltip=[alt.Tooltip("nhan:N", title="Jaccard@5"), alt.Tooltip("n:Q", title="Số cảnh báo")])
+                        + alt.Chart(pd.DataFrame({"x": [float((XS.get("dong_thuan") or {}).get("moc_ngau_nhien", 0.174))]}))
+                        .mark_rule(color=ui.ALERT, strokeDash=[4, 3]).encode(x="x:Q")).properties(height=240)), width="stretch")
+            with c2_:
+                ui.section("Thời gian giải thích một cảnh báo", "p50 và p95 trên 720 lần đo (240 mẫu × 3 lượt).")
+                gt = ((XS.get("thoi_gian") or {}).get("giai_thich_ms")) or {}
+                if gt:
+                    dt_ = pd.DataFrame([{"PP": pp_, "Phân vị": q_, "ms": float(gt[pp_][q_])} for pp_ in ("SHAP", "LIME")
+                                        for q_ in ("p50", "p95") if pp_ in gt])
+                    st.altair_chart(ui.bd(alt.Chart(dt_).mark_bar(cornerRadiusEnd=3).encode(
+                        x=alt.X("PP:N", title=None), xOffset=alt.XOffset("Phân vị:N"), y=alt.Y("ms:Q", title="ms"),
+                        color=alt.Color("Phân vị:N", scale=alt.Scale(domain=["p50", "p95"], range=[ui.TEAL, ui.WARN]),
+                                        legend=alt.Legend(orient="top", title=None)),
+                        tooltip=["PP", "Phân vị", alt.Tooltip("ms:Q", format=".1f")]).properties(height=240)), width="stretch")
+            if blc is not None:
+                ui.section("Theo lớp thật", "Mỗi lớp 30 cảnh báo (20 đúng + 10 sai).")
+                st.dataframe(blc.rename(columns={"lop_that": "Lớp thật", "so_mau": "Số mẫu", "so_dung": "Đúng", "so_sai": "Sai",
+                                                 "jaccard5_tb": "Jaccard@5", "top1_phan_tram": "Top-1 trùng (%)",
+                                                 "jaccard5_dung": "Jaccard@5 (đúng)", "jaccard5_sai": "Jaccard@5 (sai)"})
+                             .style.format({"Jaccard@5": "{:.3f}", "Top-1 trùng (%)": "{:.1f}", "Jaccard@5 (đúng)": "{:.3f}",
+                                            "Jaccard@5 (sai)": "{:.3f}"}, **ui.VN), hide_index=True, width="stretch")
+            od = XS.get("on_dinh") or {}
+            td = XS.get("shap_tat_dinh") or {}
+            ui.note(f"SHAP tất định: chạy lại cho cùng kết quả (chênh lớn nhất {_so(td.get('chenh_lon_nhat_hai_lan', 0), 1)}). "
+                    f"LIME đổi theo hạt: giữa 3 hạt {', '.join(str(x_) for x_ in od.get('hat', [1, 2, 3]))}, Jaccard@5 trung bình "
+                    f"{_so(od.get('J_stab_tb'), 3)}. R² cục bộ của LIME thấp (trung bình {_so(tt_.get('R2_tb'), 3)}): mô hình tuyến tính "
+                    "thay thế chỉ khớp một phần mô hình cây quanh từng điểm. Độ trùng thấp không cho biết phương pháp nào đúng; SHAP là "
+                    "phương pháp chính, LIME để đối chiếu.")
+        for t_, f_ in (("Phân bố Jaccard (hình báo cáo)", "fig_jaccard_distribution.png"), ("Thời gian XAI (hình báo cáo)", "fig_xai_latency.png")):
+            if os.path.exists(ui.px("figures", "lime", f_)):
+                with st.expander(f"{t_}: {f_}"):
+                    st.image(ui.px("figures", "lime", f_))
+
+    # ---------------- Cộng tính ----------------
+    with tabs["Cộng tính"]:
+        ui.section("Kiểm tra cộng tính SHAP",
+                   "Với mỗi dòng và mỗi lớp: giá trị nền φ₀ cộng tổng 18 đóng góp φ phải bằng điểm thô z = decision_function của mô hình; "
+                   "đưa z của 8 lớp qua softmax ra đúng xác suất predict_proba.")
+        if not AD:
+            ui.note("Thiếu results/shap/shap_additivity_summary.json.", "warn")
+        else:
+            ui.strip([("Số dòng", f"{AD.get('so_mau')}", "ngẫu nhiên trên tập kiểm định", "info"),
+                      ("Cặp dòng × lớp", f"{ui.so(AD.get('so_cap_mau_lop', 0)):,}", f"{AD.get('so_lop')} lớp", ""),
+                      ("Sai số lớn nhất", f"{AD.get('sai_so_lon_nhat', 0):.2e}".replace(".", ","), "logit", "ok"),
+                      ("Sai số trung bình", f"{AD.get('sai_so_trung_binh', 0):.2e}".replace(".", ","), "", ""),
+                      ("Vượt ngưỡng", f"{AD.get('so_ca_vuot_nguong', 0)}", f"ngưỡng {AD.get('nguong', 1e-6):.0e}".replace(".", ","),
+                       "ok" if AD.get("dat") else "alert")])
+            p0 = AD.get("phi0_theo_lop") or {}
+            tl = AD.get("theo_lop") or {}
+            st.dataframe(pd.DataFrame([{"Lớp": c_, "φ₀ (giá trị nền, logit)": float(v_),
+                                        "Sai số TB": float((tl.get(c_) or {}).get("trung_binh", float("nan"))),
+                                        "Sai số lớn nhất": float((tl.get(c_) or {}).get("lon_nhat", float("nan")))}
+                                       for c_, v_ in p0.items()])
+                         .style.format({"φ₀ (giá trị nền, logit)": "{:+.4f}", "Sai số TB": "{:.1e}", "Sai số lớn nhất": "{:.1e}"},
+                                       **ui.VN), hide_index=True, width="stretch")
+            st.caption(f"{AD.get('explainer', '')}; đầu ra: {AD.get('dau_ra', '')}. Kiểu số đầu vào: "
+                       f"{', '.join(AD.get('kieu_so_dau_vao') or [])}. φ₀ khác nhau giữa các lớp vì đó là đầu ra trung bình của mô hình "
+                       "trên dữ liệu huấn luyện: DDoS chiếm phần lớn dữ liệu nên φ₀ của DDoS cao nhất.")
+
+    # ---------------- Cấu hình thực nghiệm ----------------
+    with tabs["Cấu hình thực nghiệm"]:
+        mh = cfg.get("mo_hinh") or {}
+        ui.section("Mô hình đã khóa", "Nạp lại và so SHA-256 trước mỗi bước của thực nghiệm; trang này so lại trên máy đang chạy.")
+        _bang_kv([("Tên", str(mh.get("ten", ""))), ("Tệp", str(mh.get("tep", ""))), ("SHA-256", str(mh.get("sha256", ""))),
+                  ("Kiểm trên máy này", {"khop": "khớp", "lech": f"KHÔNG khớp ({sha_doc[:16]}…)", "thieu": "không thấy tệp"}[kt]),
+                  ("Dung lượng", f"{ui.so(int(mh.get('byte', 0))):,} byte ({_so(mh.get('mib'), 2)} MiB)"),
+                  ("Loại", str(mh.get("loai", ""))), ("Số vòng boosting", str(mh.get("n_iter", ""))),
+                  ("Số đặc trưng", str(mh.get("n_features", ""))), ("Các lớp", ", ".join(mh.get("classes") or [])),
+                  ("random_state", str(mh.get("random_state", "")))])
+        ts = mh.get("tham_so") or {}
+        if ts:
+            with st.expander("Siêu tham số đầy đủ (get_params)"):
+                st.dataframe(pd.DataFrame([{"Tham số": k_, "Giá trị": "None" if v_ is None else str(v_)} for k_, v_ in ts.items()]),
+                             hide_index=True, width="stretch")
+        dm = ui.doc_json_x("configs", "data_manifest.json", mac_dinh={}) or {}
+        if dm:
+            ui.section("Dữ liệu", "Mã băm các tệp đầu vào của bản khóa; tập kiểm thử cuối và phòng thi không được mở.")
+            hs = dm.get("ho_so_niem_phong") or {}
+            rows_ = [("config_lock.json (SHA-256)", str(hs.get("config_lock.json", ""))),
+                     ("Khớp config_lock.sha256.txt", "có" if hs.get("khop_config_lock.sha256.txt") else "không")]
+            for ten_, v_ in (dm.get("tep") or {}).items():
+                rows_.append((ten_, f"{v_.get('sha256', '')[:16]}…" + (f" · {ui.so(int(v_['so_dong'])):,} dòng" if v_.get("so_dong") else "")))
+            rows_.append(("Không mở", "; ".join(dm.get("khong_mo") or [])))
+            _bang_kv(rows_)
+        mau = cfg.get("mau") or {}
+        if mau:
+            ui.section("Tệp mẫu", "Đều rút từ tập kiểm định của bản khóa (trừ nền LIME: từ tập huấn luyện), hạt 42.")
+            st.dataframe(pd.DataFrame([{"Tệp": v_.get("tep"), "Số dòng": v_.get("so_dong"), "Cách rút": v_.get("cach_rut", ""),
+                                        "SHA-256": str(v_.get("sha256", ""))[:16] + "…"} for v_ in mau.values()])
+                         .style.format({"Số dòng": "{:,.0f}"}, **ui.VN), hide_index=True, width="stretch")
+        ui.section("Cấu hình XAI và đo thời gian")
+        sh, li, dt = cfg.get("shap") or {}, cfg.get("lime") or {}, cfg.get("do_thoi_gian") or {}
+        _bang_kv([("SHAP", f"{sh.get('explainer', '')}, feature_perturbation = {sh.get('feature_perturbation', '')}, "
+                           f"model_output = {sh.get('model_output', '')}, đơn vị {sh.get('don_vi', '')}"),
+                  ("LIME", f"{li.get('num_samples', '')} mẫu nhiễu, nền {ui.so(int(li.get('nen', 0) or 0)):,} dòng, rời rạc hóa "
+                           f"{li.get('discretizer', '')}, top {li.get('top_k', '')}, hạt {li.get('seed_chinh', '')}, ổn định với hạt "
+                           f"{', '.join(str(x_) for x_ in li.get('seed_on_dinh') or [])}, giải thích {li.get('lop_giai_thich', '')}"),
+                  ("Đo thời gian", f"bỏ {dt.get('khoi_dong', '')} lần khởi động, {dt.get('so_luot', '')} lượt, "
+                                   f"{dt.get('so_luong_cpu', '')} luồng CPU"),
+                  ("Ngưỡng cộng tính", f"{cfg.get('nguong_cong_tinh', 1e-6):.0e}".replace(".", ",")),
+                  ("Hạt ngẫu nhiên", str(cfg.get("seed", "")))])
+        gwc = cfg.get("gateway") or {}
+        if gwc.get("kich_ban"):
+            ui.section("Kịch bản gateway", f"Mỗi kịch bản {gwc.get('so_lan', 3)} lần, {ui.so(int(gwc.get('so_dong', 1000))):,} dòng, "
+                                           f"hàng đợi {gwc.get('hang_doi', 50)} phần tử.")
+            st.dataframe(pd.DataFrame([{"Mã": k_.get("ma"), "Tốc độ đặt (dòng/s)": k_.get("toc_do"),
+                                        "Trễ thêm (ms)": k_.get("tre_them_ms"), "XAI": "tắt" if k_.get("tat_xai") else "bật",
+                                        "Chế độ": k_.get("che_do", "")} for k_ in gwc["kich_ban"]]),
+                         hide_index=True, width="stretch")
+        mt, may = cfg.get("moi_truong") or {}, cfg.get("may") or {}
+        ui.section("Môi trường chạy")
+        c1_, c2_ = st.columns(2)
+        with c1_:
+            st.dataframe(pd.DataFrame([{"Thư viện": k_, "Phiên bản": v_} for k_, v_ in mt.items()]), hide_index=True, width="stretch")
+        with c2_:
+            _bang_kv([("CPU", str(may.get("cpu", ""))), ("Lõi / luồng logic", f"{may.get('so_nhan_vat_ly', '')} / {may.get('so_luong_logic', '')}"),
+                      ("RAM", f"{_so(may.get('ram_gib'), 1)} GiB"), ("Hệ điều hành", str(may.get("he_dieu_hanh", ""))),
+                      ("Luồng tính toán", ", ".join(f"{k_} = {v_}" for k_, v_ in (may.get("so_luong_tinh_toan") or {}).items())),
+                      ("Ngày tạo cấu hình", ui.gio_ghi("", {"bat_dau": cfg.get("ngay_tao")}, "%d/%m/%Y %H:%M"))])
+        for gc_ in cfg.get("ghi_chu") or []:
+            ui.note(str(gc_))
+        vm_p = os.path.join(ui.LOCK_DIR, "val_metrics_HGB_B.json")
+        if os.path.exists(vm_p):
+            try:
+                vm = json.load(open(vm_p, encoding="utf-8-sig"))
+                v_ = vm.get("val") or {}
+                with st.expander("Số kiểm định lúc khóa cấu hình (val_metrics_HGB_B.json)"):
+                    st.caption("Đo trên tập kiểm định tách theo tệp lúc khóa cấu hình (dùng chung tệp nguồn với tập huấn luyện); không phải "
+                               "điểm đánh giá cuối.")
+                    ui.strip([("Macro-F1", _so(v_.get("macro_f1")), "kiểm định", "info"), ("Accuracy", _so(v_.get("accuracy")), "", ""),
+                              ("FAR", f"{_so((v_.get('far') or 0) * 100, 2)}%", "", "warn"),
+                              ("Phát hiện", f"{_so((v_.get('detection') or 0) * 100, 2)}%", "", "ok"),
+                              ("Dòng huấn luyện / kiểm định", f"{ui.so(int(vm.get('train_rows', 0))):,} / {ui.so(int(vm.get('val_rows', 0))):,}", "", "")])
+            except Exception:
+                pass
+        if os.path.exists(ui.px("configs", "experiment_config.json")):
+            with open(ui.px("configs", "experiment_config.json"), "rb") as fh_:
+                st.download_button("Tải experiment_config.json", fh_.read(), file_name="experiment_config.json")
+
+
+if BO == "khoa":
+    _trang_mo_hinh_khoa()
+    st.stop()
 
 R = json.load(open(ui.p("test_results.json"), encoding="utf-8"))
 classes, models, main = R["classes"], R["models"], R["main_model"]
@@ -22,6 +430,8 @@ ui.header("Hiệu năng mô hình (thăm dò, test cũ chia theo dòng)",
           [("Mô hình chính", main), ("Dòng test", f"{ui.so(R['test_rows']):,}"),
            ("Python", env.get("python", "?")), ("scikit-learn", env.get("sklearn", "?"))])
 
+ui.note("Bộ số liệu SƠ BỘ: các số dưới đây là số thăm dò trên test cũ chia theo dòng. Kết quả chính dùng HGB_B đã khóa: chọn "
+        "Mô hình khóa ở thanh bên.", "warn")
 ui.note(f"Huấn luyện trên: {str(R['trained_on']).replace('train only', 'chỉ tập train').replace('trên val)', 'trên validation)')}. Tập test giữ phân bố thật, không cân bằng lại, "
         "mô hình chính được chọn trên validation. "
         + R.get("test_opening_note", "Test cũ (chia theo dòng) đã được chấm hai lần (28/10 và 31/10) nên chỉ là số thăm dò; số chính thức ở trang Kết quả cuối.")

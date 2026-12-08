@@ -39,6 +39,8 @@ Cần Python 3.14 (nhóm dùng 3.14.8). Mở cmd trong thư mục này:
 
 Tệp mẫu để thử trang Điều tra cảnh báo nằm trong `data_sample` (đổi bằng biến `XAIIDS_SAMPLES`; mặc định là thư mục `data_sample` cạnh ứng dụng). Trang Kết quả cuối đọc `XAIIDS_TEST` (mặc định `D:\doan\test_moi`) và `XAIIDS_LOCK` (mặc định `D:\doan\tach_file`), chỉ đọc, không ghi.
 
+Từ 07/12/2026, năm trang Vận hành và An ninh AI có ô **Bộ số liệu** ở thanh bên. Mặc định là **Mô hình khóa**: HGB_B đã khóa (`XAIIDS_LOCK\model_HGB_B.joblib`, SHA-256 `308e1bff…`, được so lại trước khi nạp) và kết quả thực nghiệm bổ sung trong `XAIIDS_XAI` (mặc định `du_lieu\khoa_xai` cạnh ứng dụng; là bản chép của `D:\doan\khoa_xai`, bỏ thư mục model và tệp zip): `configs` (cấu hình, mã băm), `samples` (tệp mẫu rút từ tập kiểm định, nền LIME 20.000 dòng), `results` (SHAP, LIME, 18 phiên gateway GW01–GW06), `figures`, `logs`. Chọn **Sơ bộ** để xem lại số thăm dò trên test cũ chia theo dòng. Phiên gateway chạy từ ứng dụng trên mô hình khóa ghi vào `du_lieu\khoa_xai\live` (không đưa lên GitHub).
+
 ## 4. Chạy ứng dụng
 
     chay_ung_dung.bat
@@ -119,12 +121,20 @@ Lưu ý khi so với thực nghiệm 1: test này gần cân bằng nên Macro-F
 
 FAR là tỷ lệ Benign bị báo là tấn công. Thực nghiệm 1: recall BruteForce 22,6%, recall Web 13,3%, DoS→DDoS 46,6% (HGB_B).
 
+### Thực nghiệm bổ sung (07/12/2026): XAI và gateway trên HGB_B đã khóa
+
+Mã nguồn trong `scripts_thuc_nghiem/05_xai_mo_hinh_khoa`, kết quả trong `du_lieu/khoa_xai`; trang Hiệu năng mô hình và Giám sát Gateway (bộ Mô hình khóa) hiển thị đủ.
+
+- SHAP: cộng tính đạt trên 300 dòng × 8 lớp (sai số lớn nhất 9,6e-14); năm đặc trưng đứng đầu: mean_packet_size, inter_arrival_time, ack_flag_number, header_length, max_packet_size.
+- SHAP và LIME (240 cảnh báo, Bảng 5.5): Jaccard@5 0,359, top-1 trùng 44,6%, ổn định LIME 0,715, R² LIME trung bình 0,221; SHAP p50 67,0 ms, LIME p50 398,4 ms (1 luồng CPU).
+- Gateway (6 kịch bản × 3 lần, Bảng 6.6): ở 5 và 10 dòng/s đạt đúng tốc độ đặt, giải thích 100% cảnh báo; đặt 20 và 50 dòng/s chỉ đạt khoảng 19,1 dòng/s vì SHAP và phát hiện dùng chung một tiến trình; thử tải +300 ms chỉ giải thích được 20,8% cảnh báo nhưng vẫn phát hiện đủ 1.000/1.000 dòng; tắt XAI giảm RAM đỉnh từ khoảng 296 xuống 203 MiB.
+
 ## 7. Giới hạn
 
 - Bốn lớp BruteForce, Recon, Spoofing và Web tách theo dòng (cùng tệp với tập huấn luyện) nên số đo của chúng không chứng tỏ khái quát sang tệp mới.
 - FAR chỉ đo trên một tệp Benign; BruteForce cũng chỉ có một tệp; Recon và Spoofing có hơn một nửa số dòng test từ một tệp.
 - Mô hình và cấu hình được phát triển khi nhóm đã thấy tập kiểm định và hai lần chấm test cũ. Đánh giá cuối chạy trên dữ liệu chưa từng dùng nhưng không hoàn toàn độc lập với quá trình phát triển.
-- Phần giải thích SHAP, LIME và gateway của demo dùng HGB_B của thực nghiệm 1 (huấn luyện trên tập chia theo dòng, 32,5 MB), không phải HGB_B huấn luyện lại (990.156 dòng, 22,4 MB) đã chấm ở thực nghiệm 2.
+- Từ 07/12/2026, phần giải thích SHAP, LIME và gateway của demo mặc định dùng HGB_B đã khóa (990.156 dòng huấn luyện, 22,4 MB, cùng tệp đã chấm ở thực nghiệm 2). Bộ số liệu Sơ bộ vẫn giữ HGB_B của thực nghiệm 1 (chia theo dòng, 32,5 MB) để đối chiếu. Mẫu dùng cho SHAP, LIME và gateway của mô hình khóa lấy từ tập kiểm định (dùng chung tệp nguồn với tập huấn luyện), nên tỷ lệ đúng và FAR trên các mẫu đó lạc quan hơn đánh giá cuối.
 - Cỡ test (tối đa 50.000 dòng mỗi lớp) do nhóm đề xuất.
 - Bản CSV của CICIoT2023 không có dấu thời gian, IP hay mã thiết bị nên không chia theo thời gian hay thiết bị được; thực nghiệm 2 chia theo tệp nguồn.
 - SHAP và LIME mô tả cách mô hình dùng đặc trưng, không phải nguyên nhân thật của cuộc tấn công. Độ trùng top 5 giữa hai phương pháp thấp, không cho biết phương pháp nào đúng.

@@ -1,0 +1,5 @@
+﻿nhom,so_mau,cap,tong_trung_binh,tong_trung_vi,ty_le_ung_ho_lop_1_phan_tram,sai_so_lon_nhat,top5_trung_binh
+A,20,DDoS – DoS,0.8297157002351465,0.7858494956433062,100.0,1.3766765505351941e-14,header_length -1.240; fin_flag_number -1.018; psh_flag_number -0.711; mean_packet_size +0.365; protocol_type -0.228
+B,20,Recon – Benign,1.2170338390209356,1.1538620775004786,100.0,6.639133687258436e-14,header_length +0.943; ack_flag_number +0.802; https -0.417; inter_arrival_time -0.409; syn_flag_number -0.350
+C,10,DDoS – DoS,-7.274561679361652,-8.513068923991703,0.0,4.263256414560601e-14,mean_packet_size -3.912; header_length -1.356; min_packet_size -1.235; fin_flag_number -0.999; udp -0.727
+D,10,Recon – Benign,-2.451450436417747,-2.608432140870181,0.0,7.149836278586008e-14,https -1.617; header_length +0.758; inter_arrival_time -0.721; ack_flag_number +0.706; syn_flag_number -0.676

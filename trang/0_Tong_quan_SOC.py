@@ -9,6 +9,10 @@ Gateway phát lại vector đặc trưng ĐÃ TRÍCH SẴN của tập test (ch�
   giải thích của cảnh báo i hiện ở giây i/tốc độ + độ trễ giải thích đã ghi. Không thêm hay sửa sự kiện nào; ở cuối phiên mọi
   số trùng với nhật ký và tóm tắt phiên (đã kiểm ở kiem_tra_doc_lap.py mục H).
 Nhãn thật của từng dòng lấy lại từ test.parquet bằng đúng cách gateway chọn dòng (seed 42), như kiem_tra_doc_lap.py mục H.
+
+07/12 (lần 13): thêm bộ số liệu MÔ HÌNH KHÓA (mặc định, chọn ở thanh bên): HGB_B đã khóa (SHA-256 308e1bff…), 18 phiên gateway
+của thực nghiệm bổ sung (GW01–GW06, mỗi kịch bản 3 lần) phát lại 1.000 dòng tập kiểm định của bản khóa; nhãn thật đọc thẳng từ
+nhật ký (trường true). Gateway thật và Thử nhanh một luồng chạy trên mô hình khóa sau khi so SHA-256. Bộ "Sơ bộ" giữ nguyên như cũ.
 """
 import json
 import os
@@ -27,10 +31,20 @@ import ui_common as ui
 ui.inject_css()
 APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = os.path.join(APP_DIR, "gateway_cli.py")
+_L0 = st.session_state.get("gw_live")
+_L0_chay = bool(_L0) and _L0["proc"].poll() is None
+BO = ui.chon_bo_so_lieu(ep=(_L0.get("bo", "so_bo") if _L0_chay else None))   # gateway đang chạy: giữ bộ của nó
+LK = BO == "khoa"                     # 07/12 (lần 13): đang xem bộ số liệu mô hình khóa
+TK = ui.thong_tin_khoa()
+KQC = ui.ket_qua_cuoi() if LK else None
+MH_KHOA = ui.kiem_mo_hinh_khoa()[0] if LK else None      # 'khop' | 'lech' | 'thieu'
+MAU_PHAT = ui.px("samples", "gateway_replay_samples.csv")
+MAU_THU = ui.px("samples", "xai_global_samples.csv")
+TEN_MH = TK["ten"] if LK else ui.MAIN
 TR = ui.doc_json("test_results.json") or {}
 XN = ui.doc_json("xac_nhan_results.json")
 KD = ui.doc_json("KIEM_TRA_DOC_LAP.json")
-FEATS = (ui.doc_json("selected_features.json") or {}).get("selected", [])
+FEATS = ui.dac_trung_khoa() if LK else (ui.doc_json("selected_features.json") or {}).get("selected", [])
 MM = (TR.get("models") or {}).get(ui.MAIN, {})
 QD = []
 if os.path.exists(ui.p("nhat_ky_quyet_dinh.jsonl")):
@@ -43,13 +57,29 @@ KY_NGAN = next((v for k_, v in (("_sqrtw", "trọng số √balanced"), ("_cw", 
 SO_SU_KIEN = 14          # số dòng trong luồng sự kiện
 CUA_SO = 60              # cửa sổ biểu đồ lưu lượng (giây của đồng hồ phiên)
 
-ui.header("Trung tâm giám sát",
-          "Gateway phát lại vector đặc trưng đã trích sẵn của tập test cũ (chia theo dòng), phân loại từng dòng bằng ML và giải thích cảnh báo bằng SHAP. "
-          "Chạy gateway ngay tại đây, hoặc chiếu lại một phiên đã ghi đúng nhịp thời gian. Độ trễ là thời gian suy luận trên máy chạy gateway (phiên ghi sẵn: PC của nhóm; chạy trên web: máy chủ web dùng chung), "
-          "một luồng CPU; chưa gồm bắt gói và trích đặc trưng.",
-          [("Mô hình", ui.MAIN), ("Dòng test", f"{ui.so(TR.get('test_rows', 0)):,}"), ("Macro-F1 test cũ", f4(MM.get("macro_f1")))])
-ui.note("Trang này minh họa chuỗi phát hiện và giải thích, chạy trên HGB_B và tập test cũ (chia theo dòng) của thực nghiệm thăm dò. "
-        "Đánh giá cuối của đề tài (test tách theo tệp, chấm một lần) nằm ở trang Kết quả cuối.")
+if LK:
+    ui.header("Trung tâm giám sát",
+              "Gateway phát lại vector đặc trưng đã trích sẵn, phân loại từng dòng bằng HGB_B đã khóa và giải thích cảnh báo bằng SHAP. "
+              "Chạy gateway ngay tại đây, hoặc chiếu lại đúng nhịp thời gian một phiên đã ghi của thực nghiệm bổ sung. Độ trễ là thời gian "
+              "suy luận trên máy chạy gateway (phiên ghi sẵn: máy cá nhân, i5-1240P; chạy trên web: máy chủ web dùng chung), một luồng CPU; "
+              "chưa gồm bắt gói và trích đặc trưng.",
+              [("Mô hình", f"HGB_B khóa · {TK['sha8']}…"), ("Dữ liệu phát lại", "tập kiểm định · tách theo tệp"),
+               ("Thực nghiệm", TK["ngay"]), ("Macro-F1 kiểm thử cuối", f4(KQC["macro_f1"]) if KQC else "–")])
+    ui.note("Trang này chạy trên HGB_B đã khóa, cùng tệp mô hình với trang Kết quả cuối (SHA-256 "
+            f"{TK['sha8']}…, {TK['n_iter']} vòng boosting). Luồng phát lại là 1.000 dòng rút từ tập kiểm định của bản khóa (seed 42); "
+            "tập này dùng chung tệp nguồn với tập huấn luyện, nên tỷ lệ đúng, FAR và tỷ lệ phát hiện trên luồng chỉ để minh họa, lạc quan hơn "
+            "đánh giá cuối (test tách theo tệp, chấm một lần) ở trang Kết quả cuối. Số sơ bộ (test cũ chia theo dòng) xem bằng ô Bộ số liệu ở thanh bên.")
+    if MH_KHOA != "khop":
+        ui.note("Tệp mô hình khóa " + ("không có trong thư mục tach_file" if MH_KHOA == "thieu" else "có SHA-256 KHÔNG khớp bản khóa")
+                + ": trang không chạy gateway thật và Thử nhanh một luồng trên tệp này. Phiên đã ghi vẫn xem được.", "alert")
+else:
+    ui.header("Trung tâm giám sát",
+              "Gateway phát lại vector đặc trưng đã trích sẵn của tập test cũ (chia theo dòng), phân loại từng dòng bằng ML và giải thích cảnh báo bằng SHAP. "
+              "Chạy gateway ngay tại đây, hoặc chiếu lại một phiên đã ghi đúng nhịp thời gian. Độ trễ là thời gian suy luận trên máy chạy gateway (phiên ghi sẵn: PC của nhóm; chạy trên web: máy chủ web dùng chung), "
+              "một luồng CPU; chưa gồm bắt gói và trích đặc trưng.",
+              [("Mô hình", ui.MAIN), ("Dòng test", f"{ui.so(TR.get('test_rows', 0)):,}"), ("Macro-F1 test cũ", f4(MM.get("macro_f1")))])
+    ui.note("Bộ số liệu SƠ BỘ: trang này minh họa chuỗi phát hiện và giải thích trên HGB_B thăm dò và tập test cũ (chia theo dòng). "
+            "Kết quả chính dùng HGB_B đã khóa (chọn Mô hình khóa ở thanh bên); đánh giá cuối (test tách theo tệp, chấm một lần) nằm ở trang Kết quả cuối.")
 
 
 # ---------------- Trạng thái phiên: trực tiếp hoặc phát lại ----------------
@@ -73,17 +103,32 @@ def nhan_that(so_dong):
     return y[sel]
 
 
-logs = ui.ds_phien()
+def nhan_tu_nhat_ky(det_all):
+    """Nhãn thật ghi ngay trong nhật ký (gateway mô hình khóa và gateway lần 13 ghi trường true), xếp theo mã dòng."""
+    if det_all is None or det_all.empty or "true" not in det_all.columns:
+        return None
+    y = np.full(int(det_all["id"].max()) + 1, None, dtype=object)
+    y[det_all["id"].to_numpy(dtype=int)] = det_all["true"].astype(str).to_numpy()
+    return y
+
+
+def duong_log(L_):
+    """Đường dẫn nhật ký của phiên trực tiếp (bộ khóa ghi ở du_lieu/khoa_xai/live, bộ sơ bộ ở thư mục dữ liệu)."""
+    return L_.get("log_path") or ui.p(L_["log"])
+
+
+logs = ui.ds_phien_bo(BO)
 L = st.session_state.get("gw_live")
 live_chay = bool(L) and L["proc"].poll() is None
 if L and not live_chay and not L.get("da_xem"):          # phiên trực tiếp vừa kết thúc: chuyển sang xem toàn bộ phiên đó
     L["da_xem"] = True
-    if ui.p(L["log"]) in logs:
-        st.session_state["pl"] = {"path": ui.p(L["log"]), "t0": 0.0, "toc": st.session_state.get("pl", {}).get("toc", 1)}
-        st.session_state["nguon"] = ui.p(L["log"])
+    if duong_log(L) in logs:
+        st.session_state["pl"] = {"path": duong_log(L), "t0": 0.0, "toc": st.session_state.get("pl", {}).get("toc", 1)}
+        st.session_state["nguon"] = duong_log(L)
 pl = st.session_state.get("pl")
-if logs and (not pl or pl["path"] not in logs):           # lần đầu mở trang: phát lại phiên mặc định từ đầu, tốc độ thật
-    pl = st.session_state["pl"] = {"path": ui.phien_mac_dinh(), "t0": time.time(), "toc": 1}
+if logs and (not pl or pl["path"] not in logs):           # lần đầu mở trang (hoặc vừa đổi bộ số liệu): phát lại phiên mặc định
+    pl = st.session_state["pl"] = {"path": ui.phien_mac_dinh_bo(BO), "t0": time.time(),
+                                   "toc": (pl or {}).get("toc", 1)}
 if pl and st.session_state.get("nguon") not in logs:
     st.session_state["nguon"] = pl["path"]
 if pl and "toc_sel" not in st.session_state:
@@ -111,10 +156,29 @@ def toi_cuoi():
 
 
 def bat_gateway():
-    rate, n = int(st.session_state.get("lv_rate", 10)), int(st.session_state.get("lv_n", 1000))
+    rate, n = int(st.session_state.get("lv_rate", 10)), int(st.session_state.get("lv_n_k" if LK else "lv_n", 1000))
     _ban = gw.ban_khac(ui.DATA_DIR) if hasattr(gw, "ban_khac") else None   # (gom_demo_len_web) bản web
     if _ban:
         st.session_state["lv_loi"] = _ban
+        return
+    if LK:      # 07/12 (lần 13): HGB_B đã khóa (gateway so SHA-256 trước khi nạp), phát lại tệp mẫu tập kiểm định
+        out_dir = ui.px("live")
+        lg, sm = gw.log_names_khoa(rate, 0)
+        for f in (lg, sm):
+            try:
+                os.remove(os.path.join(out_dir, f))
+            except OSError:
+                pass
+        try:
+            proc, fh, out_path = gw.start_khoa(CLI, ui.LOCK_DIR, MAU_PHAT, out_dir, rate, n, 0, TK["sha"], ui.DATA_DIR,
+                                               nguon="mẫu phát lại tập kiểm định (mô hình khóa)")
+        except Exception as ex:
+            st.session_state["lv_loi"] = str(ex)
+            return
+        # đường dẫn đầy đủ: trang Gateway trực tiếp đọc cùng phiên bằng ui.p(log), với đường dẫn đầy đủ thì ui.p giữ nguyên
+        st.session_state["gw_live"] = {"proc": proc, "fh": fh, "stdout": out_path, "log": os.path.join(out_dir, lg),
+                                       "summary": os.path.join(out_dir, sm), "log_path": os.path.join(out_dir, lg),
+                                       "n": n, "rate": rate, "extra": 0, "t0": time.time(), "stopped": False, "bo": "khoa"}
         return
     lg, sm = gw.log_names(rate, 0)
     for f in (lg, sm):
@@ -128,7 +192,7 @@ def bat_gateway():
         st.session_state["lv_loi"] = str(ex)
         return
     st.session_state["gw_live"] = {"proc": proc, "fh": fh, "stdout": out_path, "log": lg, "summary": sm,
-                                   "n": n, "rate": rate, "extra": 0, "t0": time.time(), "stopped": False}
+                                   "n": n, "rate": rate, "extra": 0, "t0": time.time(), "stopped": False, "bo": "so_bo"}
 
 
 def dung_gateway():
@@ -138,7 +202,13 @@ def dung_gateway():
         L_["stopped"] = True
 
 
-thieu = [f for f in ("test.parquet", ui.MODEL_FILE, "selected_features.json") if not os.path.exists(ui.p(f))]
+if LK:
+    thieu = [os.path.basename(f) for f in (MAU_PHAT, ui.mo_hinh_khoa_path(), os.path.join(ui.LOCK_DIR, "selected_features.json"))
+             if not os.path.exists(f)]
+    if MH_KHOA == "lech":
+        thieu.append("mô hình khóa đúng SHA-256")
+else:
+    thieu = [f for f in ("test.parquet", ui.MODEL_FILE, "selected_features.json") if not os.path.exists(ui.p(f))]
 if not os.path.exists(CLI):
     thieu.append("gateway_cli.py")
 # 28/11: hai hàng điều khiển (phát lại phiên đã ghi / gateway thật) để nút không bị cắt chữ khi khung hẹp
@@ -156,19 +226,28 @@ with c2:
 c3.button("Từ đầu", icon=":material/replay:", on_click=tu_dau, disabled=live_chay or not logs, width="stretch")
 c4.button("Tới cuối", icon=":material/skip_next:", on_click=toi_cuoi, disabled=live_chay or not logs, width="stretch")
 d1, d2, d3 = st.columns([1.5, 1.1, 3.1], vertical_alignment="center")
-d3.caption("Gateway thật: mô hình phân loại từng dòng ngay lúc này, SHAP giải thích cảnh báo (khác với phát lại phiên đã ghi).")
+d3.caption(("Gateway thật: HGB_B đã khóa phân loại từng dòng của tệp mẫu ngay lúc này" if LK else
+            "Gateway thật: mô hình phân loại từng dòng ngay lúc này")
+           + ", SHAP giải thích cảnh báo (khác với phát lại phiên đã ghi).")
 if live_chay:
     d1.button("Dừng gateway", icon=":material/stop_circle:", on_click=dung_gateway, width="stretch")
 else:
     d1.button("Chạy gateway thật", icon=":material/play_arrow:", type="primary", on_click=bat_gateway,
               disabled=bool(thieu), width="stretch",
               help=("Thiếu: " + ", ".join(thieu)) if thieu else
-              "Khởi động gateway thật: mô hình phân loại từng dòng của tập test ngay lúc này, SHAP giải thích cảnh báo.")
+              ("Khởi động gateway thật trên HGB_B đã khóa (so SHA-256 trước khi nạp): phân loại từng dòng của tệp mẫu tập kiểm "
+               "định, SHAP giải thích cảnh báo." if LK else
+               "Khởi động gateway thật: mô hình phân loại từng dòng của tập test ngay lúc này, SHAP giải thích cảnh báo."))
 with d2.popover("Tham số", icon=":material/tune:", width="stretch", disabled=live_chay):
     st.select_slider("Tốc độ gateway (dòng/giây)", [5, 10, 20], value=10, key="lv_rate")
-    st.select_slider("Số dòng phát", [500, 1000, 2000, 5000], value=1000, key="lv_n")
-    st.caption("Dòng lấy ngẫu nhiên (seed 42) từ tập test cũ (chia theo dòng). Nhật ký ghi vào thư mục dữ liệu với nhãn "
-               "'chạy từ ứng dụng'; phiên đo cho báo cáo (chạy bằng dòng lệnh) không bị ghi đè.")
+    if LK:
+        st.select_slider("Số dòng phát", [200, 500, 1000], value=1000, key="lv_n_k")
+        st.caption("Phát lại theo thứ tự tệp mẫu gateway_replay_samples.csv (1.000 dòng tập kiểm định của bản khóa, cùng tệp với 18 phiên "
+                   "thực nghiệm). Nhật ký ghi vào du_lieu/khoa_xai/live với nhãn 'chạy từ ứng dụng'; các phiên của thực nghiệm không bị ghi đè.")
+    else:
+        st.select_slider("Số dòng phát", [500, 1000, 2000, 5000], value=1000, key="lv_n")
+        st.caption("Dòng lấy ngẫu nhiên (seed 42) từ tập test cũ (chia theo dòng). Nhật ký ghi vào thư mục dữ liệu với nhãn "
+                   "'chạy từ ứng dụng'; phiên đo cho báo cáo (chạy bằng dòng lệnh) không bị ghi đè.")
 loi = st.session_state.pop("lv_loi", None)
 if loi:
     ui.note(f"Không khởi động được gateway: {loi}", "alert")
@@ -229,9 +308,10 @@ def man_hinh(che_do, dang_chay):
     if che_do == "live":
         if not (L_ and L_["proc"].poll() is None):
             st.rerun()                                     # gateway vừa dừng: chạy lại cả trang để chuyển sang xem toàn phiên
-        path = ui.p(L_["log"])
+        path = duong_log(L_)
         if not os.path.exists(path) or os.path.getsize(path) == 0:
-            ui.note(f"Đang khởi động gateway: nạp mô hình, tập test và SHAP ({ui.so(now - L_['t0']):,.0f} giây)…")
+            ui.note(("Đang khởi động gateway: so SHA-256 và nạp mô hình khóa, tệp mẫu và SHAP" if L_.get("bo") == "khoa"
+                     else "Đang khởi động gateway: nạp mô hình, tập test và SHAP") + f" ({ui.so(now - L_['t0']):,.0f} giây)…")
             return
         det_all, exp_all, S = ui.doc_phien(path, os.path.getmtime(path))
         if det_all.empty:
@@ -240,7 +320,10 @@ def man_hinh(che_do, dang_chay):
         dt, N, rate = 1.0 / L_["rate"], int(L_["n"]), float(L_["rate"])
         det, exp = det_all, exp_all
         t, T = float(det["id"].max()) * dt, (N - 1) * dt
-        ys, khoa_moi = nhan_that(N), (path, L_["t0"])
+        ys = nhan_tu_nhat_ky(det_all)
+        if ys is None:
+            ys = nhan_that(N)
+        khoa_moi = (path, L_["t0"])
         dang_phat = True
     else:
         pl_ = st.session_state["pl"]
@@ -258,7 +341,10 @@ def man_hinh(che_do, dang_chay):
         exp = {i: e for i, e in exp_all.items() if i * dt + e["delay_ms"] / 1000 <= t + 1e-9}
         N = int(S["rows"]) if S else len(det_all)
         rate = float(S["rate_per_s"]) if S else 1.0 / dt
-        ys, khoa_moi = (nhan_that(N) if S else None), (path, pl_["t0"])
+        ys = nhan_tu_nhat_ky(det_all)
+        if ys is None and S and not ui.la_phien_khoa(path):
+            ys = nhan_that(N)
+        khoa_moi = (path, pl_["t0"])
         dang_phat = dang_chay
 
     n = len(det)
@@ -278,13 +364,13 @@ def man_hinh(che_do, dang_chay):
     toc = st.session_state["pl"]["toc"] if che_do != "live" else 1
     nhan_che_do = "Gateway trực tiếp" if che_do == "live" else (f"Phát lại ×{toc}" if dang_phat else "Phiên đã ghi")
     st.session_state["_sb"] = dict(ts=now, muc=muc, tone=tone, k=k, m=m, thap=thap, ds=ui.ds_chuong(det), che_do=nhan_che_do,
-                                   che_do_tone="ok" if che_do == "live" else "info", live=dang_phat)
+                                   che_do_tone="ok" if che_do == "live" else "info", live=dang_phat, bo=BO)
 
     # ---- dải trạng thái phiên ----
-    ghi_luc = time.strftime("%d/%m %H:%M", time.localtime(os.path.getmtime(path)))
+    ghi_luc = ui.gio_ghi(path, S)
     if che_do == "live":
         chip = ui.status_chip("Trực tiếp", "ok", live=True)
-        mo_ta = f"<b>Gateway đang chạy</b> · {ui.so(rate):g} dòng/s · {ui.esc(ui.MAIN)} phân loại từng dòng ngay lúc này"
+        mo_ta = f"<b>Gateway đang chạy</b> · {ui.so(rate):g} dòng/s · {ui.esc(TEN_MH)} phân loại từng dòng ngay lúc này"
     elif dang_phat:
         chip = ui.status_chip(f"Phát lại ×{toc}", "info", live=True)
         mo_ta = (f"<b>Chiếu lại nhật ký</b> {ui.esc(ui.ten_phien(path))} · ghi lúc {ghi_luc} · "
@@ -316,25 +402,38 @@ def man_hinh(che_do, dang_chay):
             expl = {"p50": float(np.median([e["explain_ms"] for e in exp.values()]))}
         tong_kd, lech_kd = (KD or {}).get("tong"), (KD or {}).get("lech")
         last = det.iloc[-1]
+        if LK:
+            nguon_phu = f"tập kiểm định bản khóa, {ui.so(N):,} dòng"
+            nguon_goi_y = ("1.000 dòng rút từ tập kiểm định của bản khóa (seed 42), cùng tệp với 18 phiên thực nghiệm. Tập kiểm định "
+                           "dùng chung tệp nguồn với tập huấn luyện, nên số trên luồng lạc quan hơn đánh giá cuối")
+        else:
+            nguon_phu = f"test cũ (chia theo dòng), {ui.so(TR.get('test_rows', 0)):,} dòng"
+            nguon_goi_y = "Dòng lấy ngẫu nhiên (seed 42) từ tập test cũ (chia theo dòng), mô hình chưa từng thấy khi huấn luyện"
         nodes = [
-            dict(ten="Nguồn phát lại", icon="db", phu=f"test cũ (chia theo dòng), {ui.so(TR.get('test_rows', 0)):,} dòng", hang=1, cot=1, noi_phai=True,
-                 pct=tien_do, nhan_pct=f"{ui.so(n):,}/{ui.so(N):,}", mau=ui.OK,
-                 goi_y="Dòng lấy ngẫu nhiên (seed 42) từ tập test cũ (chia theo dòng), mô hình chưa từng thấy khi huấn luyện"),
+            dict(ten="Nguồn phát lại", icon="db", phu=nguon_phu, hang=1, cot=1, noi_phai=True,
+                 pct=tien_do, nhan_pct=f"{ui.so(n):,}/{ui.so(N):,}", mau=ui.OK, goi_y=nguon_goi_y),
             dict(ten="Gateway", icon="router", phu=f"đặt {ui.so(rate):g} dòng/s", hang=1, cot=2, noi_phai=True,
                  pct=(r5 / rate) if r5 else None, nhan_pct=f"{ui.so(r5):.1f} dòng/s" if r5 else "",
                  mau=ui.OK if not r5 or r5 >= 0.9 * rate else ui.WARN),
             dict(ten="Phân loại", icon="cpu", phu=f"#{int(last['id'])} → {last['pred']} ({ui.so(last['p']):.1%})", hang=1, cot=3,
                  noi_phai=True, pct=alerts / n, nhan_pct=f"cảnh báo {alerts / n:.0%}", mau=ui.ALERT if alerts else ui.OK,
-                 hot=bool(last["alert"]) and dang_phat, goi_y=f"{ui.MAIN}, {len(FEATS)} đặc trưng. Thanh: tỷ lệ dòng bị báo tấn công"),
+                 hot=bool(last["alert"]) and dang_phat, goi_y=f"{TEN_MH}, {len(FEATS)} đặc trưng. Thanh: tỷ lệ dòng bị báo tấn công"),
             dict(ten="Hàng đợi", icon="queue", phu=f"tối đa {gw.QMAX}, đang chờ {cho}{' + 1 đang giải thích' if dang_gt else ''}",
                  hang=1, cot=4, noi_phai=True, pct=cho / gw.QMAX, nhan_pct=f"{cho}/{gw.QMAX}",
                  mau=ui.WARN if n_drop or cho >= 0.6 * gw.QMAX else ui.OK,
                  goi_y=f"Cảnh báo chờ tính SHAP, tối đa {gw.QMAX}. Hàng đợi đầy thì cảnh báo mới vẫn được ghi nhưng không được giải thích (bị bỏ)."),
             dict(ten="Nhật ký", icon="log", phu=os.path.basename(path).replace("gateway_log_", ""), hang=1, cot=5, pct=tien_do,
                  nhan_pct=f"{ui.so(n + n_exp):,} sự kiện", mau=ui.OK),
-            dict(ten="Kiểm chứng", icon="check", phu=f"Macro-F1 test cũ {f4(MM.get('macro_f1'))}", hang=2, cot=3, noi_tren=True,
-                 pct=MM.get("macro_f1"), nhan_pct=f"xác nhận {f4(XN['ket_qua'][ui.MAIN]['macro_f1'])}" if XN else "",
-                 mau=ui.OK if tong_kd and lech_kd == 0 else ui.WARN, goi_y="Đánh giá cuối (test tách theo tệp): xem trang Kết quả cuối"),
+            (dict(ten="Kiểm chứng", icon="check",
+                  phu=(f"kiểm thử cuối: Macro-F1 {f4(KQC['macro_f1'])}" if KQC else "kiểm thử cuối: trang Kết quả cuối"),
+                  hang=2, cot=3, noi_tren=True, pct=(KQC or {}).get("macro_f1"),
+                  nhan_pct=("SHA-256 khớp bản khóa" if MH_KHOA == "khop" else "SHA-256 chưa khớp"),
+                  mau=ui.OK if MH_KHOA == "khop" else ui.WARN,
+                  goi_y=f"Điểm chấm một lần trên test tách theo tệp (trang Kết quả cuối), cùng tệp mô hình SHA-256 {TK['sha8']}…")
+             if LK else
+             dict(ten="Kiểm chứng", icon="check", phu=f"Macro-F1 test cũ {f4(MM.get('macro_f1'))}", hang=2, cot=3, noi_tren=True,
+                  pct=MM.get("macro_f1"), nhan_pct=f"xác nhận {f4(XN['ket_qua'][ui.MAIN]['macro_f1'])}" if XN else "",
+                  mau=ui.OK if tong_kd and lech_kd == 0 else ui.WARN, goi_y="Đánh giá cuối (test tách theo tệp): xem trang Kết quả cuối")),
             dict(ten="Điều tra", icon="log", phu=f"{ui.so(thap):,} cảnh báo p < 0,6 cần người xem", hang=2, cot=5, noi_tren=True,
                  pct=None, mau=ui.WARN if thap else ui.OK, goi_y="Xem ở trang Điều tra cảnh báo"),
         ]
@@ -397,17 +496,28 @@ def man_hinh(che_do, dang_chay):
                   f'#{int(al_last["id"])} · {tg(float(al_last["id"]) * dt)}</span><span class="mono">{ui.so(al_last["p"]):.1%}</span></div></div>'
                   if al_last is not None else "")
                + "</div>")
-        kv = [("Mô hình", ui.MAIN, ""),
-              ("Xử lý mất cân bằng", KY_NGAN, ""),
-              ("Số đặc trưng", str(len(FEATS)), ""),
-              ("Cấu hình", "ĐÃ KHÓA" if KHOA else "–", "ok" if KHOA else ""),
-              ("Dự đoán / phút", f"{ui.so(r5 * 60):,.0f}" if r5 else "–", ""),
-              ("Macro-F1 test cũ (chia theo dòng)", f4(MM.get("macro_f1")), ""),
-              ("Đánh giá cuối", "xem trang Kết quả cuối", "")]
-        if XN:
-            kv.append(("Macro-F1 tập xác nhận", f4(XN["ket_qua"][ui.MAIN]["macro_f1"]), ""))
-        if tong_kd:
-            kv.append(("Kiểm chứng độc lập", f"{tong_kd - lech_kd}/{tong_kd} khớp", "ok" if lech_kd == 0 else "alert"))
+        if LK:
+            kv = [("Mô hình", TK["ten"], ""),
+                  ("SHA-256", f"{TK['sha8']}…", "ok" if MH_KHOA == "khop" else "alert"),
+                  ("Số vòng boosting", str(TK["n_iter"]), ""),
+                  ("Số đặc trưng", str(len(FEATS)), ""),
+                  ("Dữ liệu huấn luyện", "tách theo tệp nguồn", ""),
+                  ("Thực nghiệm XAI, gateway", TK["ngay"], ""),
+                  ("Dự đoán / phút", f"{ui.so(r5 * 60):,.0f}" if r5 else "–", ""),
+                  ("Macro-F1 kiểm thử cuối", f4(KQC["macro_f1"]) if KQC else "–", ""),
+                  ("Đánh giá cuối", "xem trang Kết quả cuối", "")]
+        else:
+            kv = [("Mô hình", ui.MAIN, ""),
+                  ("Xử lý mất cân bằng", KY_NGAN, ""),
+                  ("Số đặc trưng", str(len(FEATS)), ""),
+                  ("Cấu hình", "ĐÃ KHÓA" if KHOA else "–", "ok" if KHOA else ""),
+                  ("Dự đoán / phút", f"{ui.so(r5 * 60):,.0f}" if r5 else "–", ""),
+                  ("Macro-F1 test cũ (chia theo dòng)", f4(MM.get("macro_f1")), ""),
+                  ("Đánh giá cuối", "xem trang Kết quả cuối", "")]
+            if XN:
+                kv.append(("Macro-F1 tập xác nhận", f4(XN["ket_qua"][ui.MAIN]["macro_f1"]), ""))
+            if tong_kd:
+                kv.append(("Kiểm chứng độc lập", f"{tong_kd - lech_kd}/{tong_kd} khớp", "ok" if lech_kd == 0 else "alert"))
         st.markdown('<div class="panel">' + ui.panel_head("Trạng thái ML-IDS", "Bộ phân loại tại gateway", chip2) + box
                     + thuoc_do(k, m) + ui.kv_rows(kv) + "</div>", unsafe_allow_html=True)
 
@@ -423,10 +533,16 @@ def man_hinh(che_do, dang_chay):
                    ("Báo động giả (FAR)", f"{ui.so(far):.2%}" if far is not None else "–", "warn" if far and far > 0.1 else ""),
                    ("Tỷ lệ phát hiện tấn công", f"{ui.so(dr):.2%}" if dr is not None else "–", "ok" if dr and dr > 0.95 else ""),
                    ("Tấn công bị bỏ sót", f"{ui.so(int(((pr == 'Benign') & ~isb).sum())):,}", "")]
-            st.markdown('<div class="panel">' + ui.panel_head("Độ chính xác trên luồng", "Cập nhật theo từng dòng đã phát")
+            st.markdown('<div class="panel">' + ui.panel_head("Độ chính xác trên luồng", "Cập nhật theo từng dòng đã phát"
+                                                              + (" · mẫu tập kiểm định" if ui.la_phien_khoa(path) else ""))
                         + ui.kv_rows(kv2) + "</div>", unsafe_allow_html=True)
-            st.caption("Nhãn thật lấy lại từ tập test theo đúng cách gateway chọn dòng (seed 42). Ở cuối phiên, FAR và tỷ lệ "
-                       "phát hiện trùng với tóm tắt phiên. Chỉ tính được vì luồng phát lại từ tập test có nhãn.")
+            if ui.la_phien_khoa(path):
+                st.caption("Nhãn thật ghi ngay trong nhật ký gateway (cột category của tệp mẫu phát lại). Ở cuối phiên, FAR và tỷ lệ "
+                           "phát hiện trùng với tóm tắt phiên. Mẫu lấy từ tập kiểm định, dùng chung tệp nguồn với tập huấn luyện, nên "
+                           "các số này lạc quan hơn đánh giá cuối và không phải số đánh giá.")
+            else:
+                st.caption("Nhãn thật lấy lại từ tập test theo đúng cách gateway chọn dòng (seed 42). Ở cuối phiên, FAR và tỷ lệ "
+                           "phát hiện trùng với tóm tắt phiên. Chỉ tính được vì luồng phát lại từ tập test có nhãn.")
 
         vc = det["pred"].value_counts().rename_axis("nhan").reset_index(name="so_dong")
         with st.container(border=True):
@@ -454,24 +570,35 @@ else:
 
 # ---------------- Thử nhanh một luồng ----------------
 @st.cache_resource(show_spinner=False)
-def mo_hinh():
-    m = joblib.load(ui.p(ui.MODEL_FILE))
+def mo_hinh(path):
+    m = joblib.load(path)
     return m, shap.TreeExplainer(m)
 
 
 @st.cache_data(show_spinner=False)
-def du_lieu_test(feats):
-    return pd.read_parquet(ui.p("test.parquet"), columns=list(feats) + ["category"])
+def du_lieu_mau(path, feats):
+    """Bảng dòng có nhãn để thử: test.parquet (sơ bộ) hoặc tệp mẫu CSV của thực nghiệm (bộ khóa)."""
+    if path.endswith(".parquet"):
+        return pd.read_parquet(path, columns=list(feats) + ["category"])
+    d_ = pd.read_csv(path, encoding="utf-8-sig")
+    return d_[list(feats) + ["category"] + (["ma_dong"] if "ma_dong" in d_.columns else [])]
 
 
+NGUON_THU = MAU_THU if LK else ui.p("test.parquet")
+MH_THU = ui.mo_hinh_khoa_path() if LK else ui.p(ui.MODEL_FILE)
 with st.container(border=True):
     st.markdown(ui.panel_head("Thử nhanh một luồng",
+                              ("Lấy ngẫu nhiên một dòng của mẫu tập kiểm định (3.565 dòng, tối đa 500 mỗi lớp, nhãn đã biết), phân loại "
+                               "bằng HGB_B đã khóa và giải thích bằng SHAP ngay tại đây") if LK else
                               "Lấy ngẫu nhiên một dòng của test cũ (chia theo dòng) (nhãn đã biết), phân loại và giải thích bằng SHAP ngay tại đây"),
                 unsafe_allow_html=True)
-    if not (FEATS and os.path.exists(ui.p("test.parquet")) and os.path.exists(ui.p(ui.MODEL_FILE))):
-        ui.note("Thiếu test.parquet hoặc file mô hình trong thư mục dữ liệu.", "warn")
+    if not (FEATS and os.path.exists(NGUON_THU) and os.path.exists(MH_THU)):
+        ui.note("Thiếu tệp mẫu xai_global_samples.csv hoặc tệp mô hình khóa." if LK else
+                "Thiếu test.parquet hoặc file mô hình trong thư mục dữ liệu.", "warn")
+    elif LK and MH_KHOA != "khop":
+        ui.note("Tệp mô hình khóa không khớp SHA-256 bản khóa nên không nạp.", "alert")
     else:
-        te = du_lieu_test(tuple(FEATS))
+        te = du_lieu_mau(NGUON_THU, tuple(FEATS))
         a, b, _ = st.columns([1.6, 1.3, 2.5], vertical_alignment="bottom")
         with a:
             lop = st.selectbox("Lớp thật của dòng", ["Ngẫu nhiên"] + sorted(te["category"].astype(str).unique()))
@@ -482,7 +609,7 @@ with st.container(border=True):
         pool = te.index.to_numpy() if lop == "Ngẫu nhiên" else te.index[te["category"].astype(str) == lop].to_numpy()
         i = int(np.random.default_rng(1000 + k).choice(pool))
         X = te.loc[[i], FEATS].astype("float32")
-        m, ex = mo_hinh()
+        m, ex = mo_hinh(MH_THU)
         P = m.predict_proba(X)[0]
         cl = [str(c) for c in m.classes_]
         j = int(P.argmax())
@@ -502,7 +629,9 @@ with st.container(border=True):
                 f'<div class="bv"><span class="tag" style="color:{ui.OK if cl[j] == "Benign" else ui.ALERT}">{ui.esc(cl[j])}</span>'
                 f'<span class="mono">{ui.so(P[j]):.1%}</span></div></div>'
                 f'<div class="full"><div class="bl">Kết quả</div><div class="bv" style="color:{ui.OK if dung else ui.WARN}">'
-                f'<span class="d"></span>{"Đúng" if dung else "Sai"} · dòng #{i} của test cũ (chia theo dòng)</div></div></div>'
+                f'<span class="d"></span>{"Đúng" if dung else "Sai"} · '
+                + (f'dòng #{int(te.at[i, "ma_dong"]) if "ma_dong" in te.columns else i} của tập kiểm định' if LK
+                   else f'dòng #{i} của test cũ (chia theo dòng)') + '</div></div></div>'
                 + ui.kv_rows([(f"P({cl[t]})", f"{ui.so(P[t]):.3f}", "") for t in top3]), unsafe_allow_html=True)
         with l2:
             sd = pd.DataFrame({"dac_trung": [FEATS[t] for t in o], "shap": v[o], "gia_tri": X.iloc[0].to_numpy()[o]})

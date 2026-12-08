@@ -1,0 +1,30 @@
+
+##### 05_export_results | bắt đầu 2026-12-07T21:38:25+07:00 | tham số: (không) | mã thực nghiệm bản 07/12/2026
+Python: D:\doan\venv_thu\Scripts\python.exe
+
+==============================================================================
+BƯỚC 5 (T5) – TỔNG HỢP, ĐỐI CHIẾU VÀ ĐÓNG GÓI
+==============================================================================
+
+--- 1. Kiểm đủ tệp đầu ra
+  T1: 11/11 tệp                                đủ  ĐẠT
+  T2: 11/11 tệp                                đủ  ĐẠT
+  T3: 8/8 tệp                                  đủ  ĐẠT
+  T4: 43/43 tệp                                đủ  ĐẠT
+  Cân bằng gateway ở mọi phiên bật XAI         ĐÚNG  ĐẠT
+  Mọi phiên dùng đúng mô hình khóa             308e1bff  ĐẠT
+
+--- 2. results\final_summary.csv và bảng đối chiếu
+  khoa_xai\results\final_summary.csv
+  khoa_xai\results\bang_doi_chieu_so_bo_va_khoa.csv
+  khoa_xai\results\bang_ket_qua.md
+
+--- 3. manifest.json, README.md và gói zip
+  khoa_xai\CDTN_Linh_HGBB_XAI_Final.zip: 113 tệp, 3,2 MiB
+
+==============================================================================
+XONG BƯỚC 5 sau 3 s. Đủ kết quả T1–T4.
+Gửi em ảnh màn hình này; em kiểm số rồi làm tiếp phần dashboard.
+==============================================================================
+
+##### 05_export_results | XONG | 2026-12-07T21:38:28+07:00 | 0.1 phút

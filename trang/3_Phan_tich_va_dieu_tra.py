@@ -5,7 +5,6 @@ import ui_common as ui
 from sklearn.metrics import classification_report, confusion_matrix
 
 D = ui.DATA_DIR
-SAMPLE_DIR = ui.SAMPLE_DIR
 LOG = ui.p("app_analysis_log.jsonl")
 # Bản web (công cụ gom đặt XAIIDS_WEB=1): máy chủ dùng chung cho mọi người xem, nên quyết định và ghi chú của mỗi người chỉ
 # giữ trong phiên của người đó, không ghi vào tệp nhật ký chung. Trên máy nhóm: ghi nối vào tệp như trước.
@@ -16,6 +15,18 @@ LCOL = {"Cần xem xét": ui.WARN, "Khá chắc": ui.TEAL, "Rất chắc": "#3B4
 DECISIONS = ["Xác nhận là tấn công", "Báo động giả (lưu lượng bình thường)", "Cần theo dõi thêm", "Bỏ qua"]
 
 ui.inject_css()
+BO = ui.chon_bo_so_lieu()
+LK = BO == "khoa"          # 07/12 (lần 13): điều tra trên HGB_B đã khóa, tệp mẫu của thực nghiệm, LIME như T3
+TK = ui.thong_tin_khoa()
+TEN_KHOA = "HGB_B đã khóa"
+SAMPLE_DIR = ui.px("samples") if LK else ui.SAMPLE_DIR
+MODEL_PATH = ui.mo_hinh_khoa_path() if LK else ui.p(ui.MODEL_FILE)
+FEATS_PATH = os.path.join(ui.LOCK_DIR, "selected_features.json") if LK else ui.p("selected_features.json")
+MA_MH = f"khoa:{TK['sha']}" if LK else f"so_bo:{ui.MAIN}"
+if LK and ui.kiem_mo_hinh_khoa()[0] != "khop":
+    ui.note("Tệp mô hình khóa (tach_file/model_HGB_B.joblib) không có hoặc SHA-256 không khớp bản khóa, nên trang không nạp. "
+            "Chọn bộ Sơ bộ ở thanh bên để xem số thăm dò.", "alert")
+    st.stop()
 
 INFO = {
     "DDoS": ("Từ chối dịch vụ phân tán: nhiều nguồn cùng gửi lưu lượng lớn làm quá tải mục tiêu.",
@@ -84,38 +95,56 @@ def gio_ngan(t):
 now = lambda: datetime.datetime.now().isoformat(timespec="seconds")
 
 @st.cache_resource
-def load_all():
-    feats = json.load(open(ui.p("selected_features.json"), encoding="utf-8"))["selected"]
-    m = joblib.load(ui.p(ui.MODEL_FILE))
+def load_all(model_path, feats_path):
+    feats = json.load(open(feats_path, encoding="utf-8"))["selected"]
+    m = joblib.load(model_path)
     return feats, m, shap.TreeExplainer(m)
 
-FEATS, m, expl = load_all()
+FEATS, m, expl = load_all(MODEL_PATH, FEATS_PATH)
 CL = [str(c) for c in m.classes_]
 BEN = CL.index("Benign")
+# LIME: bộ sơ bộ giữ như cũ (nền 5.000 dòng train.parquet, 8 đặc trưng); bộ khóa dùng đúng cấu hình T3: nền 20.000 dòng train
+# của bản khóa, 18 đặc trưng, rời rạc hóa tứ phân vị, đặt lại hạt 42 cho cả bộ rời rạc hóa và LimeBase, mẫu nhiễu đưa vào mô hình
+# dạng float64 (không ép về kiểu nguyên uint8/uint32 của dữ liệu).
+LIME_NEN = ui.px("samples", "lime_background_20k.parquet") if LK else ui.p("train.parquet")
+LIME_SO_NEN = None if LK else 5000
+LIME_SO_DT = len(FEATS) if LK else 8
 
 
 @st.cache_resource(show_spinner=False)
-def lime_explainer():
+def lime_explainer(nen_path, so_nen, feats_t, cl_t):
     from lime.lime_tabular import LimeTabularExplainer
-    tr = pd.read_parquet(ui.p("train.parquet"), columns=FEATS)
-    bg = tr.sample(n=min(5000, len(tr)), random_state=42).to_numpy(dtype="float64")
-    return LimeTabularExplainer(bg, feature_names=FEATS, class_names=CL, mode="classification",
+    tr = pd.read_parquet(nen_path, columns=list(feats_t))
+    if so_nen:
+        tr = tr.sample(n=min(so_nen, len(tr)), random_state=42)
+    bg = tr.to_numpy(dtype="float64")
+    return LimeTabularExplainer(bg, feature_names=list(feats_t), class_names=list(cl_t), mode="classification",
                                 discretize_continuous=True, random_state=42)
 
 
 def run_lime(x, k):
-    ex = lime_explainer()
+    ex = lime_explainer(LIME_NEN, LIME_SO_NEN, tuple(FEATS), tuple(CL))
     rs = np.random.RandomState(42)
     ex.random_state = rs
-    if hasattr(ex, "base"):
-        ex.base.random_state = rs
-    fn = lambda a: m.predict_proba(pd.DataFrame(a, columns=FEATS).astype("float32"))
+    if LK:
+        for phan in ("discretizer", "base"):        # như T3: bộ rời rạc hóa và LimeBase dùng chung một bộ sinh số
+            d_ = getattr(ex, phan, None)
+            if d_ is not None and hasattr(d_, "random_state"):
+                d_.random_state = rs
+        fn = lambda a: m.predict_proba(pd.DataFrame(np.asarray(a, dtype=np.float64), columns=FEATS))
+    else:
+        if hasattr(ex, "base"):
+            ex.base.random_state = rs
+        fn = lambda a: m.predict_proba(pd.DataFrame(a, columns=FEATS).astype("float32"))
     t0 = time.perf_counter()
-    e = ex.explain_instance(np.asarray(x, dtype="float64"), fn, labels=(k,), num_features=8, num_samples=2000)
+    e = ex.explain_instance(np.asarray(x, dtype="float64"), fn, labels=(k,), num_features=LIME_SO_DT, num_samples=2000)
     ms = (time.perf_counter() - t0) * 1000
-    mp = e.as_map()[k]
+    mp = sorted(e.as_map()[k], key=lambda t_: -abs(t_[1]))
+    sc = getattr(e, "score", None)
+    sc = sc.get(k) if isinstance(sc, dict) else sc
+    rule = dict((int(i_), r_) for (i_, _), (r_, _) in zip(e.as_map()[k], e.as_list(label=k)))
     return {"ms": ms, "idx": [int(i) for i, _ in mp], "w": [float(w) for _, w in mp],
-            "rule": [r for r, _ in e.as_list(label=k)]}
+            "rule": [rule.get(int(i), FEATS[int(i)]) for i, _ in mp], "r2": (float(sc) if sc is not None else None)}
 
 def run_pipeline(Xo, n_raw, n_drop, n_shap_req, slow):
     """Cho file đi qua từng bước như gateway (nạp, phân loại theo lô, xếp hàng đợi, giải thích SHAP) và hiện tiến độ."""
@@ -197,12 +226,17 @@ with st.sidebar:
     st.header("Nạp dữ liệu")
     src = st.radio("Nguồn", ["File mẫu có sẵn", "Tải file lên"])
     if src.startswith("File"):
-        files = sorted(f for f in os.listdir(SAMPLE_DIR) if f.endswith((".csv", ".parquet"))) if os.path.isdir(SAMPLE_DIR) else []
+        if LK:      # tệp mẫu của thực nghiệm bổ sung (đều rút từ tập kiểm định của bản khóa), không gồm nền LIME
+            files = [f for f in ui.MAU_KHOA if os.path.exists(os.path.join(SAMPLE_DIR, f))]
+        else:
+            files = sorted(f for f in os.listdir(SAMPLE_DIR) if f.endswith((".csv", ".parquet"))) if os.path.isdir(SAMPLE_DIR) else []
         if not files:
             st.error("Chưa có file mẫu."); st.stop()
-        fname = st.selectbox("Chọn file", files, index=next((i for i, f_ in enumerate(files) if "with_label" in f_), 0))
+        fname = st.selectbox("Chọn file", files, key=("chon_tep_khoa" if LK else "chon_tep_so_bo"),
+                             index=(0 if LK else next((i for i, f_ in enumerate(files) if "with_label" in f_), 0)),
+                             format_func=(lambda f_: f"{f_} · {ui.MAU_KHOA.get(f_, '')}") if LK else str)
         path = os.path.join(SAMPLE_DIR, fname)
-        raw = pd.read_parquet(path) if fname.endswith(".parquet") else pd.read_csv(path)
+        raw = pd.read_parquet(path) if fname.endswith(".parquet") else pd.read_csv(path, encoding="utf-8-sig")
         with open(path, "rb") as fh_:
             fsha = hashlib.sha256(fh_.read()).hexdigest()
     else:
@@ -212,7 +246,7 @@ with st.sidebar:
         fname = up.name
         fsha = hashlib.sha256(up.getvalue()).hexdigest()
         up.seek(0)
-        raw = pd.read_parquet(up) if fname.endswith(".parquet") else pd.read_csv(up)
+        raw = pd.read_parquet(up) if fname.endswith(".parquet") else pd.read_csv(up, encoding="utf-8-sig")
 
 missing = [f for f in FEATS if f not in raw.columns]
 if missing:
@@ -231,7 +265,8 @@ if len(Xo) == 0:
 
 # ---------- Quy trình xử lý (thanh bên) ----------
 pipes = st.session_state.setdefault("pipes", {})
-pkey = f"{fname}|{len(Xo)}|{float(Xo.to_numpy(dtype='float64').sum()):.8g}"
+FK = f"{BO}|{fname}"          # khóa trạng thái theo bộ số liệu: hai mô hình không dùng chung kết quả đã tính
+pkey = f"{FK}|{len(Xo)}|{float(Xo.to_numpy(dtype='float64').sum()):.8g}"
 with st.sidebar:
     st.divider()
     st.subheader("Quy trình xử lý file")
@@ -246,7 +281,7 @@ if pp_replay:
 
 # ---------- Phân loại ----------
 @st.cache_data(show_spinner="Đang phân loại...")
-def run_predict(Xin):
+def run_predict(Xin, ma_mo_hinh):
     t0 = time.perf_counter()
     P = m.predict_proba(Xin)
     return P, (time.perf_counter() - t0) * 1000
@@ -258,10 +293,19 @@ def zmat(Xin):
     sd[sd == 0] = 1.0
     return (A - A.mean(axis=0)) / sd
 
-ui.header("Điều tra cảnh báo",
-          "Xem hàng đợi cảnh báo theo độ tin cậy, đọc giải thích và ghi quyết định của bạn vào nhật ký. "
-          "SHAP là phương pháp giải thích chính; LIME chỉ để đối chiếu.",
-          [("Mô hình", ui.MAIN), ("File đang mở", fname), ("Số dòng", f"{ui.so(len(Xo)):,}")])
+if LK:
+    ui.header("Điều tra cảnh báo",
+              "Xem hàng đợi cảnh báo theo độ tin cậy, đọc giải thích và ghi quyết định của bạn vào nhật ký. SHAP là phương pháp giải "
+              "thích chính; LIME (nền 20.000 dòng, cấu hình như thực nghiệm T3) chỉ để đối chiếu; đối chiếu hai lớp cho biết vì sao mô "
+              "hình chọn lớp này thay vì lớp kia.",
+              [("Mô hình", f"HGB_B khóa · {TK['sha8']}…"), ("File đang mở", fname), ("Số dòng", f"{ui.so(len(Xo)):,}"),
+               ("Thực nghiệm", TK["ngay"])])
+else:
+    ui.header("Điều tra cảnh báo",
+              "Xem hàng đợi cảnh báo theo độ tin cậy, đọc giải thích và ghi quyết định của bạn vào nhật ký. "
+              "SHAP là phương pháp giải thích chính; LIME chỉ để đối chiếu.",
+              [("Mô hình", ui.MAIN), ("File đang mở", fname), ("Số dòng", f"{ui.so(len(Xo)):,}")])
+    ui.note("Bộ số liệu SƠ BỘ: mô hình thăm dò. Kết quả chính dùng HGB_B đã khóa: chọn Mô hình khóa ở thanh bên.")
 
 if use_pipe and pkey not in pipes:
     pipes[pkey] = run_pipeline(Xo, len(raw), int((~ok).sum()), pp_n, pp_slow)
@@ -271,7 +315,7 @@ pipe = pipes.get(pkey) if use_pipe else None
 if pipe is not None:
     P, batch_ms = pipe["P"], pipe["classify_ms"]
 else:
-    P, batch_ms = run_predict(Xo)
+    P, batch_ms = run_predict(Xo, MA_MH)
 shap_pre = pipe["shap"] if pipe is not None else {}
 ids = Xo.index.to_numpy()
 oi = np.argsort(P, axis=1)
@@ -298,6 +342,8 @@ xl = {}
 for e_ in dec_all:
     if e_.get("file") != fname or ("file_sha256" in e_ and e_["file_sha256"] != fsha):
         continue
+    if (e_.get("mo_hinh") == TEN_KHOA) != LK:          # quyết định trên mô hình khóa và trên mô hình sơ bộ tính riêng
+        continue
     try:
         xl[int(e_["row_id"])] = e_
     except (KeyError, TypeError, ValueError):
@@ -309,7 +355,8 @@ with st.sidebar:
     st.divider()
     st.subheader("Thông số hệ thống")
     try:
-        st.write(f"Kích thước mô hình: **{ui.so(os.path.getsize(ui.p(ui.MODEL_FILE)) / 2**20):.1f} MB**")
+        st.write(f"Kích thước mô hình: **{ui.so(os.path.getsize(MODEL_PATH) / 2**20):.1f} MB**"
+                 + (f" (HGB_B đã khóa, SHA-256 {TK['sha8']}…)" if LK else ""))
     except Exception:
         pass
     try:
@@ -361,7 +408,21 @@ if pipe is not None:
                    + "Muốn xem lại từng bước, bấm Chạy lại quy trình ở thanh bên.")
 
 # ---------- Số liệu toàn bộ test, tải kết quả, đối chiếu nhãn ----------
+if LK:
+    _kq = ui.ket_qua_cuoi()
+    _cau = (f"HGB_B đã khóa: điểm kiểm thử cuối (test tách theo tệp, chấm một lần) Macro-F1 = {ui.so(_kq['macro_f1']):.4f}, "
+            f"báo động giả (FAR, một tệp Benign) = {ui.so(_kq['far'] * 100):.2f}%, tỷ lệ phát hiện = {ui.so(_kq['det'] * 100):.2f}% "
+            "(trang Kết quả cuối). " if _kq else "Điểm kiểm thử cuối của HGB_B đã khóa ở trang Kết quả cuối. ")
+    _cau += ("Các tệp mẫu ở đây rút từ tập kiểm định (dùng chung tệp nguồn với tập huấn luyện) với số dòng mỗi lớp được ấn định, "
+             "nên tỷ lệ đúng trên một tệp mẫu không phải số đánh giá.")
+    if "du_doan" in raw.columns:
+        _dd = raw.loc[ids, "du_doan"].astype(str).to_numpy()
+        _khop = int((_dd == res.pred.to_numpy()).sum())
+        _cau += (f" Kiểm lại: dự đoán của trang trùng cột du_doan ghi lúc rút mẫu (bước T1) ở {ui.so(_khop):,}/{ui.so(len(res)):,} dòng.")
+    st.caption(_cau)
 try:
+    if LK:
+        raise KeyError("bộ khóa không dùng test cũ")
     R = json.load(open(ui.p("test_results.json"), encoding="utf-8"))
     mm = R["models"][R["main_model"]]
     st.caption(f"Mô hình {R['main_model']}: trên toàn bộ test cũ chia theo dòng ({ui.so(R['test_rows']):,} dòng, thăm dò) Macro-F1 = {ui.so(mm['macro_f1']):.4f}, "
@@ -411,7 +472,10 @@ if has_label:
             cm = pd.DataFrame(confusion_matrix(res.true, res.pred, labels=CL), index=CL, columns=CL)
             st.markdown("Ma trận nhầm lẫn (hàng = nhãn trong file, cột = dự đoán)")
             st.dataframe(cm.style.background_gradient(cmap="Blues", axis=None))
-        st.caption("Lớp có ít dòng cho số đo rất nhiễu. File mẫu 'by_class' có phân bố nhân tạo nên không dùng để tính Macro-F1 chính thức.")
+        st.caption("Lớp có ít dòng cho số đo rất nhiễu. "
+                   + ("Tệp mẫu của thực nghiệm ấn định số dòng mỗi lớp (ví dụ 20 đúng + 10 sai mỗi lớp) nên không dùng để tính "
+                      "Macro-F1 chính thức." if LK else
+                      "File mẫu 'by_class' có phân bố nhân tạo nên không dùng để tính Macro-F1 chính thức."))
 
 # ---------- Biểu đồ theo loại tấn công (bấm vào cột để lọc hàng đợi) ----------
 attack_classes = [c for c in CL if c != "Benign"]
@@ -505,9 +569,9 @@ with left:
     st.caption(cap_mtc)
     rows = ev.selection.rows
     if rows and not st.session_state.pop("skip_sel", False) and rows[0] < len(q):
-        st.session_state["sel_id"] = (fname, int(q.row_id.iloc[rows[0]]))
+        st.session_state["sel_id"] = (FK, int(q.row_id.iloc[rows[0]]))
     cur = st.session_state.get("sel_id")
-    sel = cur[1] if cur and cur[0] == fname and bool((res.row_id == cur[1]).any()) else None
+    sel = cur[1] if cur and cur[0] == FK and bool((res.row_id == cur[1]).any()) else None
 
 with right:
     st.subheader("Khu điều tra")
@@ -571,7 +635,7 @@ with right:
         # softmax từ điểm thô dựng lại bằng SHAP để so với xác suất mô hình trả về; câu viết lại cho rõ phép cộng.
         _ev = np.asarray(expl.expected_value, dtype=float).ravel()
         _c1 = CL.index(r0.pred)
-        _sv8_key = f"sv8|{fname}|{sel}"
+        _sv8_key = f"sv8|{FK}|{sel}"
         _sv8 = st.session_state.get(_sv8_key)
         if _sv8 is None:
             _sv_raw = expl.shap_values(row)
@@ -601,24 +665,39 @@ with right:
         st.caption(_cau)
 
         # SHAP đối chiếu lớp 1 với lớp 2 cho cảnh báo "Cần xem xét"
-        if r0.level == "Cần xem xét" and len(pr) >= 2:
-            _c2_name = str(pr.index[1])
-            _c2 = CL.index(_c2_name)
-            _d_phi0 = float(_ev[_c1] - _ev[_c2])
-            _d_phi = _sv8[:, _c1] - _sv8[:, _c2]
-            _d_sum = float(np.sum(_d_phi))
-            _d_tot = _d_phi0 + _d_sum
-            _log_r = float(np.log(max(float(pr.iloc[0]), 1e-12) / max(float(pr.iloc[1]), 1e-12)))
+        # 07/12 (lần 13), bộ khóa: hiện cho mọi cảnh báo (mục "đối chiếu hai lớp" của hướng dẫn T5), chọn được lớp so sánh;
+        # mặc định là nhãn thật khi tệp có nhãn và mô hình đoán sai (ví dụ DoS bị đoán DDoS), nếu không là lớp xác suất thứ hai.
+        _that = str(r0.true) if (has_label and "true" in r0.index) else None
+        _sai = bool(_that) and _that != r0.pred and _that in CL
+        if (r0.level == "Cần xem xét" or LK) and len(pr) >= 2:
+            _ds_c2 = [str(c_) for c_ in pr.index if str(c_) != r0.pred]
+            _c2_md = _that if (LK and _sai) else _ds_c2[0]     # lớp có xác suất cao thứ hai
             with st.expander(
+                (f"SHAP đối chiếu hai lớp: vì sao {r0.pred} mà không phải lớp khác"
+                 + (f" (nhãn trong file: {_that})" if _sai else "")) if LK else
                 f"SHAP đối chiếu trực tiếp: {r0.pred} ({ui.so(float(pr.iloc[0])*100):.0f}%) so với "
-                f"{_c2_name} ({ui.so(float(pr.iloc[1])*100):.0f}%)",
-                expanded=True,
+                f"{_c2_md} ({ui.so(float(pr[_c2_md])*100):.0f}%)",
+                expanded=(r0.level == "Cần xem xét" or _sai),
             ):
+                if LK:
+                    _c2_name = st.selectbox("Lớp so sánh", _ds_c2, index=_ds_c2.index(_c2_md), key=f"dc2|{FK}|{sel}",
+                                            format_func=lambda c_: f"{c_} (xác suất {ui.so(float(pr[c_]) * 100):.1f}%)"
+                                                                   + (" · nhãn trong file" if c_ == _that else ""))
+                else:
+                    _c2_name = _c2_md
+                _c2 = CL.index(_c2_name)
+                _p2 = float(pr[_c2_name])
+                _d_phi0 = float(_ev[_c1] - _ev[_c2])
+                _d_phi = _sv8[:, _c1] - _sv8[:, _c2]
+                _d_sum = float(np.sum(_d_phi))
+                _d_tot = _d_phi0 + _d_sum
+                _log_r = float(np.log(max(float(pr.iloc[0]), 1e-12) / max(_p2, 1e-12)))
                 st.caption(
                     f"Hiệu điểm thô giữa hai lớp: hiệu giá trị nền (φ₀ của {r0.pred} trừ φ₀ của {_c2_name}) "
                     f"`{ui.so(_d_phi0):+.4f}` cộng tổng hiệu SHAP `{ui.so(_d_sum):+.4f}` được **`{ui.so(_d_tot):+.4f}`**, "
                     f"{'đúng bằng' if abs(_d_tot - _log_r) < 1e-3 else 'so với'} ln(p₁/p₂) = `{ui.so(_log_r):+.4f}` "
-                    f"tính từ xác suất mô hình (p₁, p₂ là xác suất của {r0.pred} và {_c2_name}). "
+                    f"tính từ xác suất mô hình (p₁, p₂ là xác suất của {r0.pred} và {_c2_name}: "
+                    f"{ui.so(float(pr.iloc[0]) * 100):.1f}% và {ui.so(_p2 * 100):.1f}%). "
                     f"Thanh đỏ đẩy về **{r0.pred}**; thanh xanh đẩy về **{_c2_name}**."
                 )
                 _od = np.argsort(-np.abs(_d_phi))[:TOPK]
@@ -646,7 +725,7 @@ with right:
                     hide_index=True, width="stretch",
                 )
         top = [{"feature": FEATS[i], "shap": float(v[i]), "value": float(vals[i])} for i in o]
-        key_cmp = f"{fname}|{sel}"
+        key_cmp = f"{FK}|{sel}"
         with st.expander("Xem chi tiết SHAP"):
             t = pd.DataFrame({"Đặc trưng": [FEATS[i] for i in o], "SHAP": v[o], "Giá trị": vals[o]}).set_index("Đặc trưng")
             tb = pd.DataFrame({"feature": [str(x) for x in t.index], "shap": [float(x) for x in t["SHAP"]]})
@@ -665,7 +744,7 @@ with right:
             st.caption("LIME dựng một mô hình tuyến tính cục bộ quanh cảnh báo này từ 2.000 điểm nhiễu loạn ngẫu nhiên, "
                        "nên kết quả thay đổi theo seed. Chỉ dùng để đối chiếu với SHAP, không dùng để kết luận. "
                        "Chậm hơn SHAP nên chỉ tính khi bạn bấm nút.")
-            lkey = f"lime|{fname}|{sel}"
+            lkey = f"lime|{FK}|{sel}"
             if st.button("Tính LIME cho cảnh báo này", key="bt_" + lkey):
                 with st.spinner("Đang tính LIME..."):
                     try:
@@ -673,7 +752,9 @@ with right:
                     except ModuleNotFoundError:
                         st.session_state[lkey] = {"error": "Chưa cài thư viện lime. Chạy: pip install lime"}
                     except FileNotFoundError:
-                        st.session_state[lkey] = {"error": "Thiếu train.parquet trong thư mục dữ liệu (LIME cần nó làm dữ liệu nền)."}
+                        st.session_state[lkey] = {"error": ("Thiếu lime_background_20k.parquet trong du_lieu/khoa_xai/samples" if LK else
+                                                         "Thiếu train.parquet trong thư mục dữ liệu")
+                                                        + " (LIME cần nó làm dữ liệu nền)."}
                     except Exception as ex_:
                         st.session_state[lkey] = {"error": f"{type(ex_).__name__}: {ex_}"}
             lr = st.session_state.get(lkey)
@@ -693,16 +774,31 @@ with right:
                     {"Trọng số": lambda x_: f"{ui.so(x_):+.4f}"}), hide_index=True, width="stretch",
                     column_config={"Trong top 5 SHAP": st.column_config.TextColumn(
                         "Trong top 5 SHAP", help="Đặc trưng của quy tắc này có nằm trong 5 đặc trưng SHAP lớn nhất không")})
-                st.markdown(f"Độ trùng top 5 giữa SHAP và LIME (Jaccard@5): **{ui.so(jac):.2f}**. "
-                            f"Thời gian tính: LIME {ui.so(lr['ms']):,.0f} ms, SHAP {ui.so(ex_ms):,.0f} ms.")
-                cap = ("Mỗi quy tắc ghi tên đặc trưng và khoảng giá trị. Trọng số dương nghĩa là đặc trưng đẩy về nhãn dự đoán, "
-                       "âm là kéo ngược lại. Cấu hình: 2.000 mẫu, dữ liệu nền 5.000 dòng "
-                       "của tập train, seed 42, tham số mặc định của thư viện lime. Độ trùng thấp không cho biết phương pháp nào đúng.")
-                try:
-                    jm = json.load(open(ui.p("lime_jaccard_results.json"), encoding="utf-8"))["summary"]["j5_mean"]
-                    cap += f" Trung bình ngoại tuyến trên các mẫu đã đo: Jaccard@5 = {ui.so(jm):.2f}."
-                except Exception:
-                    pass
+                st.markdown(f"Độ trùng top 5 giữa SHAP và LIME (Jaccard@5): **{ui.so(jac):.2f}**"
+                            + (f", R² cục bộ của LIME: **{ui.so(lr['r2']):.3f}**" if LK and lr.get("r2") is not None else "")
+                            + f". Thời gian tính: LIME {ui.so(lr['ms']):,.0f} ms, SHAP {ui.so(ex_ms):,.0f} ms.")
+                if LK:
+                    cap = ("Mỗi quy tắc ghi tên đặc trưng và khoảng giá trị. Trọng số dương nghĩa là đặc trưng đẩy về nhãn dự đoán, âm là kéo "
+                           "ngược lại. Cấu hình như thực nghiệm T3: 2.000 mẫu nhiễu, nền 20.000 dòng train của bản khóa, rời rạc hóa tứ phân "
+                           "vị, 18 đặc trưng, hạt 42 đặt lại trước mỗi lần (cả bộ rời rạc hóa), mẫu nhiễu đưa vào mô hình dạng float64. "
+                           "Độ trùng thấp không cho biết phương pháp nào đúng.")
+                    _b = (ui.doc_json_x("results", "lime", "xai_summary.json", mac_dinh={}) or {})
+                    _b55 = _b.get("bang_5_5") or {}
+                    if _b55:
+                        cap += (f" Trên {_b55['so_mau']} mẫu của T3 (Bảng 5.5): Jaccard@5 trung bình {ui.so(_b55['jaccard5']):.3f} "
+                                f"(mốc ngẫu nhiên {ui.so((_b.get('dong_thuan') or {}).get('moc_ngau_nhien', 0.174)):.3f}), top-1 trùng "
+                                f"{ui.so(_b55['top1_phan_tram']):.1f}%, ổn định LIME {ui.so(_b55['on_dinh_lime_J_stab']):.3f}, R² trung bình "
+                                f"{ui.so(_b55['trung_thanh_lime_R2_trung_binh']):.3f}; SHAP p50 {ui.so(_b55['shap_p50_ms']):.1f} ms, LIME p50 "
+                                f"{ui.so(_b55['lime_p50_ms']):.1f} ms (1 luồng CPU, máy cá nhân).")
+                else:
+                    cap = ("Mỗi quy tắc ghi tên đặc trưng và khoảng giá trị. Trọng số dương nghĩa là đặc trưng đẩy về nhãn dự đoán, "
+                           "âm là kéo ngược lại. Cấu hình: 2.000 mẫu, dữ liệu nền 5.000 dòng "
+                           "của tập train, seed 42, tham số mặc định của thư viện lime. Độ trùng thấp không cho biết phương pháp nào đúng.")
+                    try:
+                        jm = json.load(open(ui.p("lime_jaccard_results.json"), encoding="utf-8"))["summary"]["j5_mean"]
+                        cap += f" Trung bình ngoại tuyến trên các mẫu đã đo: Jaccard@5 = {ui.so(jm):.2f}."
+                    except Exception:
+                        pass
                 st.caption(cap)
                 # [NHOM1_JACCARD_EXPLAIN]
                 _j_note = (
@@ -712,16 +808,24 @@ with right:
                     "trên cấu trúc rẽ nhánh phi tuyến của cây. "
                 )
                 try:
-                    _cfg_p = os.path.join(os.path.dirname(os.path.dirname(__file__)), "du_lieu", "cau_hinh_thuc_nghiem.json")
-                    _pairs = json.load(open(_cfg_p, encoding="utf-8")).get("high_corr_pairs", [])
+                    if LK:          # bộ khóa: cặp tương quan đo trên 20.000 dòng nền LIME của bản khóa (shap_summary.json)
+                        _nt = (ui.doc_json_x("results", "shap", "shap_summary.json", mac_dinh={}) or {}).get("nhom_tuong_quan") or {}
+                        _pairs = [{"Đặc trưng 1": c_["dac_trung_1"], "Đặc trưng 2": c_["dac_trung_2"],
+                                   "Spearman": c_["spearman"], "Pearson": c_["pearson"]} for c_ in (_nt.get("cap") or [])]
+                        _nguon_tq = (f"đo trên 20.000 dòng nền LIME (train của bản khóa) có **{len(_pairs)} cặp đặc trưng tương quan "
+                                     f"mạnh** (|r| ≥ {ui.so(_nt.get('nguong', 0.65)):.2f} theo Spearman hoặc Pearson)")
+                    else:
+                        _cfg_p = os.path.join(os.path.dirname(os.path.dirname(__file__)), "du_lieu", "cau_hinh_thuc_nghiem.json")
+                        _pairs = json.load(open(_cfg_p, encoding="utf-8")).get("high_corr_pairs", [])
+                        _nguon_tq = (f"đo trên 50.000 dòng tập train (18 đặc trưng) cho thấy có **{len(_pairs)} cặp đặc trưng tương "
+                                     "quan mạnh** (|r| ≥ 0,65 theo Spearman hoặc Pearson)")
                     if _pairs:
                         _top3 = "; ".join(
                             f"`{p_['Đặc trưng 1']}` ↔ `{p_['Đặc trưng 2']}` (Spearman {ui.so(p_['Spearman']):.2f}, Pearson {ui.so(p_['Pearson']):.2f})"
                             for p_ in _pairs[:3]
                         )
                         _j_note += (
-                            f"Ngoài ra, đo trên 50.000 dòng tập train (18 đặc trưng) cho thấy có **{len(_pairs)} cặp đặc trưng tương quan mạnh** "
-                            f"(|r| ≥ 0,65 theo Spearman hoặc Pearson), nổi bật: {_top3}. Khi các đặc trưng mang thông tin chồng lấn, "
+                            f"Ngoài ra, {_nguon_tq}, nổi bật: {_top3}. Khi các đặc trưng mang thông tin chồng lấn, "
                             "LIME và TreeSHAP có thể chia trọng số cho các đặc trưng đại diện khác nhau."
                         )
                 except Exception:
@@ -789,7 +893,7 @@ with right:
 
         # ---------- Quyết định (Bước 4) ----------
         st.markdown("#### Quyết định của bạn")
-        key = f"{fname}|{sel}"
+        key = f"{FK}|{sel}"
         e_xl = xl.get(int(sel))
         if e_xl is not None:
             st.info(f"Cảnh báo này đã có quyết định: **{e_xl.get('decision', '')}** (lúc {gio_ngan(e_xl.get('time'))}, "
@@ -802,10 +906,11 @@ with right:
         if st.button("Lưu quyết định vào nhật ký", key=f"sv_{key}", type="primary"):
             write_log([{"type": "decision", "time": now(), "file": fname, "file_sha256": fsha, "row_id": int(sel),
                         "pred": r0.pred, "p": round(float(r0.p_max), 4), "level": r0.level,
-                        "decision": choice, "note": note, "explain_ms": round(ex_ms, 1), "top": top}])
+                        "decision": choice, "note": note, "explain_ms": round(ex_ms, 1), "top": top}
+                       | ({"mo_hinh": TEN_KHOA, "model_sha256": TK["sha"]} if LK else {})])
             nxt = q[(~q.done) & (q.row_id != sel)]
             if len(nxt):
-                st.session_state["sel_id"] = (fname, int(nxt.row_id.iloc[0]))
+                st.session_state["sel_id"] = (FK, int(nxt.row_id.iloc[0]))
             st.session_state["skip_sel"] = True
             st.toast(f"Đã lưu quyết định cho #{sel}. Chuyển sang cảnh báo tiếp theo.")
             st.rerun()

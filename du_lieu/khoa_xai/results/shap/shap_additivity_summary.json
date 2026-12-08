@@ -1,0 +1,99 @@
+{
+ "so_mau": 300,
+ "so_lop": 8,
+ "so_cap_mau_lop": 2400,
+ "sai_so_trung_binh": 9.917418448968095e-15,
+ "sai_so_lon_nhat": 9.592326932761353e-14,
+ "sai_so_p95": 2.7533531010703882e-14,
+ "so_ca_vuot_nguong": 0,
+ "nguong": 1e-06,
+ "dat": true,
+ "theo_lop": {
+  "Benign": {
+   "trung_binh": 6.715461520201415e-15,
+   "lon_nhat": 3.552713678800501e-14
+  },
+  "BruteForce": {
+   "trung_binh": 8.402653572936459e-15,
+   "lon_nhat": 4.1744385725905886e-14
+  },
+  "DDoS": {
+   "trung_binh": 9.090691162801552e-15,
+   "lon_nhat": 5.3290705182007514e-14
+  },
+  "DoS": {
+   "trung_binh": 1.179648971098383e-14,
+   "lon_nhat": 5.595524044110789e-14
+  },
+  "Mirai": {
+   "trung_binh": 1.6400272343878677e-14,
+   "lon_nhat": 9.592326932761353e-14
+  },
+  "Recon": {
+   "trung_binh": 6.876513247711102e-15,
+   "lon_nhat": 5.3290705182007514e-14
+  },
+  "Spoofing": {
+   "trung_binh": 1.1512723644783544e-14,
+   "lon_nhat": 4.796163466380676e-14
+  },
+  "Web": {
+   "trung_binh": 8.544542388448188e-15,
+   "lon_nhat": 3.552713678800501e-14
+  }
+ },
+ "dau_ra": "logit (decision_function), không dùng xác suất softmax",
+ "explainer": "TreeExplainer(feature_perturbation='tree_path_dependent', model_output='raw')",
+ "shap_phien_ban": "0.54.1",
+ "hinh_mang_shap_values_tra_ve": [
+  250,
+  18,
+  8
+ ],
+ "kieu_so_dau_vao": [
+  "float32",
+  "uint32",
+  "uint8"
+ ],
+ "phi0_theo_lop": {
+  "Benign": -6.090797170489364,
+  "BruteForce": -8.828997685980106,
+  "DDoS": 3.0607229995971097,
+  "DoS": -1.0950236460809364,
+  "Mirai": -7.469902271498002,
+  "Recon": -5.664327788411596,
+  "Spoofing": -6.393915058364712,
+  "Web": -8.138817697148493
+ },
+ "thu_tu_lop": [
+  "Benign",
+  "BruteForce",
+  "DDoS",
+  "DoS",
+  "Mirai",
+  "Recon",
+  "Spoofing",
+  "Web"
+ ],
+ "thu_tu_dac_trung": [
+  "mean_packet_size",
+  "max_packet_size",
+  "inter_arrival_time",
+  "time_to_live",
+  "ack_flag_number",
+  "min_packet_size",
+  "header_length",
+  "std_packet_size",
+  "protocol_type",
+  "https",
+  "psh_flag_number",
+  "ssh",
+  "tcp",
+  "udp",
+  "syn_flag_number",
+  "http",
+  "rst_flag_number",
+  "fin_flag_number"
+ ],
+ "giay": 14.07
+}

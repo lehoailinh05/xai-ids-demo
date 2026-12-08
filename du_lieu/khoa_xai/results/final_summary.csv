@@ -1,0 +1,71 @@
+﻿buoc,chi_so,gia_tri,don_vi,ghi_chu
+T1,mô hình SHA-256,308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837,,
+T1,số vòng boosting,407,,
+T1,số dòng xai_global_samples.csv,3565,,
+T1,số dòng xai_comparison_samples.csv,240,,
+T1,số dòng xai_additivity_samples.csv,300,,
+T1,số dòng xai_stability_samples.csv,30,,
+T1,số dòng xai_contrastive_samples.csv,60,,
+T1,số dòng gateway_replay_samples.csv,1000,,
+T1,số dòng lime_background_20k.parquet,20000,,
+T2,cộng tính: sai số lớn nhất,9.592326932761353e-14,logit,300 mẫu × 8 lớp
+T2,cộng tính: số ca vượt 1e-6,0,,
+T2,SHAP toàn cục: top 5,mean_packet_size; inter_arrival_time; ack_flag_number; header_length; max_packet_size,,I_j trung bình đều 8 lớp
+T2,hạng 1: lớp đóng góp lớn nhất,Mirai,%,54.2
+T2,đối chiếu nhóm A (DDoS – DoS): tổng Δ trung bình,0.8297157002351465,logit,n = 20
+T2,đối chiếu nhóm B (Recon – Benign): tổng Δ trung bình,1.2170338390209356,logit,n = 20
+T2,đối chiếu nhóm C (DDoS – DoS): tổng Δ trung bình,-7.274561679361652,logit,n = 10
+T2,đối chiếu nhóm D (Recon – Benign): tổng Δ trung bình,-2.451450436417747,logit,n = 10
+T3,so_mau,240,,
+T3,jaccard5,0.35944113756613755,,
+T3,top1_phan_tram,44.583333333333336,%,
+T3,jaccard5_dung,0.34384920634920635,,
+T3,jaccard5_sai,0.390625,,
+T3,on_dinh_lime_J_stab,0.714814814814815,,
+T3,trung_thanh_lime_R2_trung_binh,0.22091756738441326,,
+T3,shap_p50_ms,67.04325000009703,ms,
+T3,shap_p95_ms,105.34943499924337,ms,
+T3,lime_p50_ms,398.393749999741,ms,
+T3,lime_p95_ms,532.7320449996022,ms,
+T4,GW01 Q_toc_do_thuc,5.004412256578221,dòng/s,"± 6.58e-05 (độ lệch chuẩn, 3 lần)"
+T4,GW01 det_p50_ms,21.380366666714206,ms,"± 0.0347 (độ lệch chuẩn, 3 lần)"
+T4,GW01 det_p95_ms,24.181243333259772,ms,"± 0.245 (độ lệch chuẩn, 3 lần)"
+T4,GW01 xai_dau_cuoi_p95_ms,48.60656666687646,ms,"± 0.234 (độ lệch chuẩn, 3 lần)"
+T4,GW01 R_exp,100.0,%,"± 0 (độ lệch chuẩn, 3 lần)"
+T4,GW01 R_drop,0.0,%,"± 0 (độ lệch chuẩn, 3 lần)"
+T4,GW01 ram_dinh_mib,295.73333333333335,MiB,"± 0.231 (độ lệch chuẩn, 3 lần)"
+T4,GW02 Q_toc_do_thuc,10.007973593251236,dòng/s,"± 8.65e-05 (độ lệch chuẩn, 3 lần)"
+T4,GW02 det_p50_ms,19.305133333242946,ms,"± 0.626 (độ lệch chuẩn, 3 lần)"
+T4,GW02 det_p95_ms,23.00934833339549,ms,"± 0.391 (độ lệch chuẩn, 3 lần)"
+T4,GW02 xai_dau_cuoi_p95_ms,47.61397500010389,ms,"± 0.24 (độ lệch chuẩn, 3 lần)"
+T4,GW02 R_exp,100.0,%,"± 0 (độ lệch chuẩn, 3 lần)"
+T4,GW02 R_drop,0.0,%,"± 0 (độ lệch chuẩn, 3 lần)"
+T4,GW02 ram_dinh_mib,295.8666666666666,MiB,"± 0.306 (độ lệch chuẩn, 3 lần)"
+T4,GW03 Q_toc_do_thuc,19.128749985837995,dòng/s,"± 0.123 (độ lệch chuẩn, 3 lần)"
+T4,GW03 det_p50_ms,53.69951666671113,ms,"± 0.122 (độ lệch chuẩn, 3 lần)"
+T4,GW03 det_p95_ms,56.57834999977543,ms,"± 0.305 (độ lệch chuẩn, 3 lần)"
+T4,GW03 xai_dau_cuoi_p95_ms,43.62992499985315,ms,"± 2.07 (độ lệch chuẩn, 3 lần)"
+T4,GW03 R_exp,100.0,%,"± 0 (độ lệch chuẩn, 3 lần)"
+T4,GW03 R_drop,0.0,%,"± 0 (độ lệch chuẩn, 3 lần)"
+T4,GW03 ram_dinh_mib,295.8333333333333,MiB,"± 0.306 (độ lệch chuẩn, 3 lần)"
+T4,GW04 Q_toc_do_thuc,19.066503479706753,dòng/s,"± 0.284 (độ lệch chuẩn, 3 lần)"
+T4,GW04 det_p50_ms,53.93724999991415,ms,"± 0.645 (độ lệch chuẩn, 3 lần)"
+T4,GW04 det_p95_ms,56.706019999971126,ms,"± 1.02 (độ lệch chuẩn, 3 lần)"
+T4,GW04 xai_dau_cuoi_p95_ms,43.32905833310482,ms,"± 1.54 (độ lệch chuẩn, 3 lần)"
+T4,GW04 R_exp,100.0,%,"± 0 (độ lệch chuẩn, 3 lần)"
+T4,GW04 R_drop,0.0,%,"± 0 (độ lệch chuẩn, 3 lần)"
+T4,GW04 ram_dinh_mib,296.09999999999997,MiB,"± 0.265 (độ lệch chuẩn, 3 lần)"
+T4,GW05 Q_toc_do_thuc,20.012746982081513,dòng/s,"± 0.00104 (độ lệch chuẩn, 3 lần)"
+T4,GW05 det_p50_ms,18.78243333339924,ms,"± 0.158 (độ lệch chuẩn, 3 lần)"
+T4,GW05 det_p95_ms,51.414903333488574,ms,"± 11 (độ lệch chuẩn, 3 lần)"
+T4,GW05 xai_dau_cuoi_p95_ms,17797.0607399999,ms,"± 20.3 (độ lệch chuẩn, 3 lần)"
+T4,GW05 R_exp,20.833333333333332,%,"± 0 (độ lệch chuẩn, 3 lần)"
+T4,GW05 R_drop,79.16666666666667,%,"± 0 (độ lệch chuẩn, 3 lần)"
+T4,GW05 ram_dinh_mib,296.4,MiB,"± 0.3 (độ lệch chuẩn, 3 lần)"
+T4,GW06 Q_toc_do_thuc,20.01186355792955,dòng/s,"± 0.00074 (độ lệch chuẩn, 3 lần)"
+T4,GW06 det_p50_ms,19.843033333472704,ms,"± 0.29 (độ lệch chuẩn, 3 lần)"
+T4,GW06 det_p95_ms,22.828366666878235,ms,"± 0.0793 (độ lệch chuẩn, 3 lần)"
+T4,GW06 xai_dau_cuoi_p95_ms,,ms,"± nan (độ lệch chuẩn, 3 lần)"
+T4,GW06 R_exp,,%,"± nan (độ lệch chuẩn, 3 lần)"
+T4,GW06 R_drop,,%,"± nan (độ lệch chuẩn, 3 lần)"
+T4,GW06 ram_dinh_mib,203.4666666666667,MiB,"± 0.289 (độ lệch chuẩn, 3 lần)"

@@ -1,0 +1,8 @@
+Phiên GW02_R1: phát lại 1000 dòng, tốc độ đặt 10/s, SHAP bất đồng bộ, hàng đợi tối đa 50
+  200/1000  {'pending': 1, 'explained': 186, 'dropped': 0, 'error': 0}
+  400/1000  {'pending': 1, 'explained': 369, 'dropped': 0, 'error': 0}
+  600/1000  {'pending': 1, 'explained': 554, 'dropped': 0, 'error': 0}
+  800/1000  {'pending': 1, 'explained': 746, 'dropped': 0, 'error': 0}
+  1000/1000  {'pending': 1, 'explained': 935, 'dropped': 0, 'error': 0}
+KẾT QUẢ GW02_R1: N_in 1000, N_det 1000, cảnh báo 936, giải thích 936, bỏ 0, lỗi 0, tồn 0, cân bằng True, Q 10.01/s, RAM đỉnh 296 MiB
+Đã lưu D:\doan\khoa_xai\results\gateway\GW02_R1\gateway_summary_GW02_R1.json

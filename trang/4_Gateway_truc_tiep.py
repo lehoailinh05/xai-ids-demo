@@ -8,17 +8,55 @@ ui.inject_css()
 
 APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = os.path.join(APP_DIR, "gateway_cli.py")
+_dang = [x for x in (st.session_state.get("gw_live"), st.session_state.get("gw_file")) if x and x["proc"].poll() is None]
+BO = ui.chon_bo_so_lieu(ep=(_dang[0].get("bo", "so_bo") if _dang else None))   # gateway đang chạy: giữ bộ của nó
+LK = BO == "khoa"          # 07/12 (lần 13): gateway trên HGB_B đã khóa
+TK = ui.thong_tin_khoa()
+MAU_PHAT = ui.px("samples", "gateway_replay_samples.csv")
 
-ui.header("Gateway trực tiếp",
-          "Chạy gateway ngay trong ứng dụng: phát lại luồng, phân loại, đưa cảnh báo vào hàng đợi giải thích và xem bộ đếm cập nhật từng giây.",
-          [("Mô hình", ui.MAIN),("Hàng đợi tối đa", str(gw.QMAX)), ("Nguồn phát lại", "tập test hoặc file tải lên")])
+
+def duong_ngan(p_):
+    """Đường dẫn hiển thị: tương đối với thư mục ứng dụng nếu nằm trong đó, không lộ đường dẫn máy chủ web."""
+    try:
+        r_ = os.path.relpath(p_, APP_DIR)
+        if not r_.startswith(".."):
+            return r_.replace("\\", "/")
+    except ValueError:
+        pass
+    return ui.ngan_may(p_)
+
+
+if LK:
+    MH_KHOA = ui.kiem_mo_hinh_khoa()[0]
+    ui.header("Gateway trực tiếp",
+              "Chạy gateway ngay trong ứng dụng trên HGB_B đã khóa: phát lại luồng, phân loại, đưa cảnh báo vào hàng đợi giải thích "
+              "và xem bộ đếm cập nhật từng giây.",
+              [("Mô hình", f"HGB_B khóa · {TK['sha8']}…"), ("Đường dẫn mô hình", duong_ngan(ui.mo_hinh_khoa_path())),
+               ("Hàng đợi tối đa", str(gw.QMAX)), ("Nguồn phát lại", "mẫu tập kiểm định hoặc file tải lên")])
+    ui.note(f"Mô hình nạp từ {duong_ngan(ui.mo_hinh_khoa_path())}; gateway so SHA-256 với bản khóa ({TK['sha8']}…) trước khi nạp, "
+            "lệch thì dừng. " + {"khop": "Đã kiểm trên máy này: SHA-256 khớp.", "lech": "Kiểm trên máy này: SHA-256 KHÔNG khớp.",
+                                 "thieu": "Không thấy tệp mô hình."}[MH_KHOA],
+            "ok" if MH_KHOA == "khop" else "alert")
+else:
+    ui.header("Gateway trực tiếp",
+              "Chạy gateway ngay trong ứng dụng: phát lại luồng, phân loại, đưa cảnh báo vào hàng đợi giải thích và xem bộ đếm cập nhật từng giây.",
+              [("Mô hình", ui.MAIN),("Hàng đợi tối đa", str(gw.QMAX)), ("Nguồn phát lại", "tập test hoặc file tải lên")])
+    ui.note("Bộ số liệu SƠ BỘ: gateway chạy mô hình thăm dò trên tập test cũ (chia theo dòng). Kết quả chính dùng HGB_B đã khóa: "
+            "chọn Mô hình khóa ở thanh bên.")
 
 problems = []
 if not os.path.exists(CLI):
     problems.append(f"Chưa có gateway_cli.py trong thư mục ứng dụng ({APP_DIR}). Hãy chép file này vào đó.")
-for fn in ("test.parquet", ui.MODEL_FILE, "selected_features.json"):
-    if not os.path.exists(ui.p(fn)):
-        problems.append(f"Thiếu {fn} trong {ui.DATA_DIR}.")
+if LK:
+    for f_ in (ui.mo_hinh_khoa_path(), os.path.join(ui.LOCK_DIR, "selected_features.json"), MAU_PHAT):
+        if not os.path.exists(f_):
+            problems.append(f"Thiếu {duong_ngan(f_)}.")
+    if MH_KHOA == "lech":
+        problems.append("Tệp mô hình khóa có SHA-256 không khớp bản khóa: không chạy gateway trên tệp này.")
+else:
+    for fn in ("test.parquet", ui.MODEL_FILE, "selected_features.json"):
+        if not os.path.exists(ui.p(fn)):
+            problems.append(f"Thiếu {fn} trong {ui.DATA_DIR}.")
 for mod in ("shap", "psutil"):
     if importlib.util.find_spec(mod) is None:
         problems.append(f"Chưa cài thư viện {mod} (pip install {mod}).")
@@ -33,14 +71,15 @@ run_test = bool(S_TEST) and S_TEST["proc"].poll() is None
 run_file = bool(S_FILE) and S_FILE["proc"].poll() is None
 running = run_test or run_file
 
-NG_TEST, NG_FILE = "Mẫu ngẫu nhiên của tập test", "File tải lên"
+NG_TEST, NG_FILE = ("Mẫu tập kiểm định (1.000 dòng)" if LK else "Mẫu ngẫu nhiên của tập test"), "File tải lên"
+K_NGUON = "gw_nguon_khoa" if LK else "gw_nguon"     # mỗi bộ số liệu một ô (nhãn lựa chọn khác nhau)
 if run_file:
-    st.session_state["gw_nguon"] = NG_FILE
+    st.session_state[K_NGUON] = NG_FILE
 elif run_test:
-    st.session_state["gw_nguon"] = NG_TEST
-elif "gw_nguon" not in st.session_state:       # mở lại trang: hiện phiên gần nhất
-    st.session_state["gw_nguon"] = NG_FILE if (S_FILE and (not S_TEST or S_FILE["t0"] > S_TEST["t0"])) else NG_TEST
-nguon = st.radio("Nguồn dòng phát lại", [NG_TEST, NG_FILE], horizontal=True, key="gw_nguon", disabled=running,
+    st.session_state[K_NGUON] = NG_TEST
+elif K_NGUON not in st.session_state:       # mở lại trang: hiện phiên gần nhất
+    st.session_state[K_NGUON] = NG_FILE if (S_FILE and (not S_TEST or S_FILE["t0"] > S_TEST["t0"])) else NG_TEST
+nguon = st.radio("Nguồn dòng phát lại", [NG_TEST, NG_FILE], horizontal=True, key=K_NGUON, disabled=running,
                  help="File tải lên được phát lại từng dòng, đúng thứ tự trong file, qua cùng gateway: phân loại, hàng đợi, giải thích SHAP.")
 mode_file = nguon == NG_FILE
 KEY = "gw_file" if mode_file else "gw_live"
@@ -52,7 +91,10 @@ if os.environ.get("XAIIDS_WEB") == "1":   # (gom_demo_len_web) bản web: mỗi 
 ui.section("Tham số phiên chạy",
            ("Phát lại từng dòng của file đã tải lên, đúng thứ tự trong file. File chỉ để minh họa chuỗi xử lý, không dùng để chọn hay chấm mô hình."
             if mode_file else
-            "Mỗi phiên phát lại một mẫu ngẫu nhiên (seed 42) của tập test. Dữ liệu này chỉ dùng để đo hiệu năng, không dùng để chọn mô hình."))
+            ("Phát lại các dòng đầu của tệp mẫu gateway_replay_samples.csv (1.000 dòng rút từ tập kiểm định của bản khóa, seed 42), "
+             "cùng tệp với 18 phiên của thực nghiệm. Chỉ để minh họa chuỗi xử lý; số đo cho báo cáo lấy từ các phiên chạy bằng dòng lệnh."
+             if LK else
+             "Mỗi phiên phát lại một mẫu ngẫu nhiên (seed 42) của tập test. Dữ liệu này chỉ dùng để đo hiệu năng, không dùng để chọn mô hình.")))
 c1, c2, c3 = st.columns(3)
 rate = c1.select_slider("Tốc độ phát (dòng/giây)", options=[5, 10, 20, 50], value=10, disabled=running)
 stress = c3.checkbox("Giả lập tải nặng (+300 ms)", value=False, disabled=running,
@@ -63,7 +105,8 @@ up_name, up_path, n = None, None, 0
 if not mode_file:
     n = c2.select_slider("Số dòng phát lại", options=[200, 500, 1000], value=500, disabled=running)
 else:
-    FEATS_UP = json.load(open(ui.p("selected_features.json"), encoding="utf-8"))["selected"]
+    FEATS_UP = (ui.dac_trung_khoa() if LK else
+                json.load(open(ui.p("selected_features.json"), encoding="utf-8"))["selected"])
     up = st.file_uploader("File CSV hoặc Parquet (cần đủ 18 đặc trưng; cột category là nhãn, có hay không đều được)",
                           type=["csv", "parquet"], disabled=running, key="gw_upload")
     n_valid = 0
@@ -72,7 +115,7 @@ else:
     else:
         try:
             up.seek(0)
-            raw_up = pd.read_parquet(up) if up.name.lower().endswith(".parquet") else pd.read_csv(up)
+            raw_up = pd.read_parquet(up) if up.name.lower().endswith(".parquet") else pd.read_csv(up, encoding="utf-8-sig")
         except Exception as ex:
             raw_up = None
             ui.note(f"Không đọc được file: {ex}", "alert")
@@ -116,6 +159,29 @@ if go and not running and hasattr(gw, "ban_khac"):   # (gom_demo_len_web) bản 
     if _ban:
         ui.note(_ban, "warn")
         go = False
+if go and not running and LK:      # 07/12 (lần 13): HGB_B đã khóa, tệp mẫu tập kiểm định hoặc tệp tải lên
+    extra = 300 if stress else 0
+    out_dir = UP_DIR if mode_file else ui.px("live")
+    lg, sm = gw.log_names_khoa(rate, extra)
+    for f in (lg, sm):
+        try:
+            os.remove(os.path.join(out_dir, f))
+        except OSError:
+            pass
+    try:
+        proc, fh, out_path = gw.start_khoa(CLI, ui.LOCK_DIR, up_path if mode_file else MAU_PHAT, out_dir, rate, n, extra,
+                                           TK["sha"], ui.DATA_DIR,
+                                           nguon=("file tải lên" if mode_file else "mẫu phát lại tập kiểm định (mô hình khóa)"))
+    except Exception as ex:
+        ui.note(f"Không khởi động được gateway: {ex}", "alert")
+        st.stop()
+    st.session_state[KEY] = {"proc": proc, "fh": fh, "stdout": out_path, "log": os.path.join(out_dir, lg),
+                             "summary": os.path.join(out_dir, sm), "n": n, "rate": rate, "extra": extra,
+                             "t0": time.time(), "stopped": False, "bo": "khoa"}
+    if mode_file:
+        st.session_state[KEY].update({"nguon": "file", "ten": up_name})
+    st.rerun()
+
 if go and not running and mode_file:
     extra = 300 if stress else 0
     lg, sm = gw.log_names_file(rate)
@@ -131,7 +197,7 @@ if go and not running and mode_file:
         st.stop()
     st.session_state["gw_file"] = {"proc": proc, "fh": fh, "stdout": out_path, "log": os.path.join(UP_DIR, lg),
                                    "summary": os.path.join(UP_DIR, sm), "n": n, "rate": rate, "extra": extra,
-                                   "t0": time.time(), "stopped": False, "nguon": "file", "ten": up_name}
+                                   "t0": time.time(), "stopped": False, "nguon": "file", "ten": up_name, "bo": "so_bo"}
     st.rerun()
 
 if go and not running and not mode_file:
@@ -148,7 +214,7 @@ if go and not running and not mode_file:
         ui.note(f"Không khởi động được gateway: {ex}", "alert")
         st.stop()
     st.session_state["gw_live"] = {"proc": proc, "fh": fh, "stdout": out_path, "log": lg, "summary": sm,
-                                   "n": n, "rate": rate, "extra": extra, "t0": time.time(), "stopped": False}
+                                   "n": n, "rate": rate, "extra": extra, "t0": time.time(), "stopped": False, "bo": "so_bo"}
     st.rerun()
 
 if stop and running:
@@ -180,8 +246,11 @@ def live_panel():
         return
 
     n_ = S_["n"]
+    mh_ = (f"HGB_B đã khóa ({TK['sha8']}…)" if S_.get("bo") == "khoa" else f"{ui.MAIN} (sơ bộ)")
     if S_.get("nguon") == "file":
-        st.caption(f"Nguồn: file tải lên “{S_.get('ten', '')}”, phát {ui.so(n_):,} dòng đúng thứ tự trong file.")
+        st.caption(f"Nguồn: file tải lên “{S_.get('ten', '')}”, phát {ui.so(n_):,} dòng đúng thứ tự trong file. Mô hình: {mh_}.")
+    else:
+        st.caption(f"Mô hình của phiên: {mh_}.")
     pend = prog["pending"]
     dang_gt = 1 if pend else 0   # bộ giải thích làm lần lượt: còn cảnh báo chưa xong thì đúng 1 cái đang được giải thích
     cho = pend - dang_gt          # số cảnh báo nằm trong hàng đợi (không vượt QMAX)
@@ -196,7 +265,8 @@ def live_panel():
         ("Cảnh báo", f"{ui.so(prog['alerts']):,}", "dòng bị báo là tấn công", "alert"),
         ("Chờ giải thích", f"{cho}", f"tối đa {gw.QMAX}" + (", 1 đang giải thích" if dang_gt else ""),
          "warn" if cho >= 0.6 * gw.QMAX else ""),
-        ("Đã giải thích", f"{ui.so(prog['explained']):,}", "", "ok"),
+        ("Đã giải thích", f"{ui.so(prog['explained']):,}", (f"lỗi {prog['errors']}" if prog.get("errors") else ""),
+         "warn" if prog.get("errors") else "ok"),
         ("Bị bỏ giải thích", f"{ui.so(prog['dropped']):,}", "hàng đợi đầy" if prog["dropped"] else "", "warn" if prog["dropped"] else ""),
     ], title=("Đang chạy" if alive else ("Đã dừng" if S_.get("stopped") else "Đã xong")))
 
@@ -239,6 +309,9 @@ def live_panel():
             if s.get("explain_delay_ms"):
                 cells.append(("Trễ giải thích p95", f"{ui.so(s['explain_delay_ms']['p95']):,.0f} ms", "", ""))
             cells.append(("RAM đỉnh (gateway)", f"{ui.so(s['ram_peak_mb']):,.0f} MB", "", ""))
+            if s.get("model_sha256"):
+                cells.append(("Mô hình", f"HGB_B khóa · {s['model_sha256'][:8]}…", "đã so SHA-256 trước khi nạp",
+                              "ok" if s["model_sha256"] == TK["sha"] else "alert"))
             if S_.get("nguon") == "file" and s.get("stream_far") is not None and s.get("stream_detection") is not None:
                 cells += [("FAR trên luồng", f"{ui.so(s['stream_far'] * 100):.2f}%", "Benign bị báo là tấn công", ""),
                           ("Phát hiện tấn công", f"{ui.so(s['stream_detection'] * 100):.2f}%", "tấn công không bị đoán là Benign", "")]
@@ -246,7 +319,9 @@ def live_panel():
             if S_.get("nguon") == "file":
                 ui.note("Phiên phát lại file tải lên không ghi vào danh sách phiên của trang Giám sát Gateway, để không lẫn với các phiên đo dùng cho báo cáo.")
             else:
-                ui.note("Phiên này đã được lưu với nhãn 'chạy từ ứng dụng'. Xem chi tiết ở trang Giám sát Gateway.")
+                ui.note("Phiên này đã được lưu với nhãn 'chạy từ ứng dụng'"
+                        + (" (bộ Mô hình khóa, thư mục du_lieu/khoa_xai/live)" if S_.get("bo") == "khoa" else "")
+                        + ". Xem chi tiết ở trang Giám sát Gateway.")
         elif S_.get("stopped"):
             ui.note("Phiên bị dừng giữa chừng nên không có tóm tắt cuối phiên.", "warn")
         else:

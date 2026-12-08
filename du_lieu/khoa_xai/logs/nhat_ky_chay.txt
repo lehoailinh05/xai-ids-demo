@@ -1,0 +1,5 @@
+2026-12-07T20:38:43+07:00 | 01_check_model | XONG | 46 s | tham số: -
+2026-12-07T20:51:30+07:00 | 02_shap_evaluation | XONG | 295 s | tham số: -
+2026-12-07T21:03:10+07:00 | 03_lime_comparison | XONG | 558 s | tham số: -
+2026-12-07T21:34:52+07:00 | 04_gateway_evaluation | XONG | 1647 s | tham số: -
+2026-12-07T21:38:28+07:00 | 05_export_results | XONG | 3 s | tham số: -

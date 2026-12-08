@@ -4,6 +4,7 @@ Từ 30/11/2026 bản web được sửa thẳng trong thư mục demo_web (kho 
 - 30/11: chuyên môn nhóm 1 (đơn vị SHAP, SHAP đối chiếu, giải thích Jaccard, thẻ Cấu hình thực nghiệm);
 - 01/12: thư mục scripts_thuc_nghiem (mã nguồn thực nghiệm), đổi chữ Đồ án thành Chuyên đề;
 - 07/12 (lần 12): sửa bảng siêu tham số, kiểm cộng tính SHAP, câu chữ.
+- 07/12 (lần 13): năm trang Vận hành và An ninh AI chuyển sang mô hình khóa (ô Bộ số liệu ở thanh bên), thêm du_lieu/khoa_xai (kết quả thực nghiệm bổ sung).
 
 Công cụ gom xóa toàn bộ thư mục này (trừ .git) rồi dựng lại từ demo_giao_dien, nên sẽ làm mất các sửa trên.
 Công cụ gom bản lần 12 tự dừng khi thấy tệp này. Muốn gom lại thì phải đưa các sửa trên vào công cụ gom trước.

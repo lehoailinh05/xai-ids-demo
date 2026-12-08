@@ -1,0 +1,85 @@
+{
+ "ghi_chu": "Chỉ dùng để rút mẫu. Tập kiểm định dùng chung tệp với tập huấn luyện: KHÔNG phải số đánh giá.",
+ "ma_tran_nham_lan": {
+  "Benign": {
+   "Benign": 9783,
+   "BruteForce": 3,
+   "DDoS": 3,
+   "DoS": 1,
+   "Mirai": 0,
+   "Recon": 1065,
+   "Spoofing": 153,
+   "Web": 2
+  },
+  "BruteForce": {
+   "Benign": 60,
+   "BruteForce": 51,
+   "DDoS": 0,
+   "DoS": 1,
+   "Mirai": 0,
+   "Recon": 72,
+   "Spoofing": 11,
+   "Web": 1
+  },
+  "DDoS": {
+   "Benign": 10,
+   "BruteForce": 0,
+   "DDoS": 117782,
+   "DoS": 5383,
+   "Mirai": 26,
+   "Recon": 18,
+   "Spoofing": 4,
+   "Web": 1
+  },
+  "DoS": {
+   "Benign": 2,
+   "BruteForce": 0,
+   "DDoS": 16317,
+   "DoS": 18422,
+   "Mirai": 3,
+   "Recon": 31,
+   "Spoofing": 1,
+   "Web": 0
+  },
+  "Mirai": {
+   "Benign": 0,
+   "BruteForce": 1,
+   "DDoS": 63,
+   "DoS": 5,
+   "Mirai": 25302,
+   "Recon": 3,
+   "Spoofing": 10,
+   "Web": 0
+  },
+  "Recon": {
+   "Benign": 1457,
+   "BruteForce": 9,
+   "DDoS": 3,
+   "DoS": 7,
+   "Mirai": 0,
+   "Recon": 8520,
+   "Spoofing": 228,
+   "Web": 11
+  },
+  "Spoofing": {
+   "Benign": 506,
+   "BruteForce": 0,
+   "DDoS": 0,
+   "DoS": 1,
+   "Mirai": 0,
+   "Recon": 394,
+   "Spoofing": 5902,
+   "Web": 2
+  },
+  "Web": {
+   "Benign": 75,
+   "BruteForce": 1,
+   "DDoS": 0,
+   "DoS": 0,
+   "Mirai": 0,
+   "Recon": 209,
+   "Spoofing": 39,
+   "Web": 45
+  }
+ }
+}

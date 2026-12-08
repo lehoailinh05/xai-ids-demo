@@ -1,0 +1,84 @@
+{
+ "ngay_tong_hop": "2026-12-07T21:34:52+07:00",
+ "so_phien": 18,
+ "thieu": [],
+ "can_bang_moi_phien_bat_xai": true,
+ "phat_hien_du_1000_moi_phien": true,
+ "model_sha256_moi_phien": [
+  "308e1bff5443d10c690ad1146c4cc0a8940e5db3021c53caf7aa82345908c837"
+ ],
+ "tep_mau_sha256_moi_phien": [
+  "c73c2e31c92edaf16e247e8b03ca164f04288ad8e89dabcf0b9b8ba5ba773927"
+ ],
+ "bang_6_6": [
+  {
+   "kich_ban": "GW01",
+   "toc_do_thuc": 5.004412256578221,
+   "det_p50_ms": 21.380366666714206,
+   "det_p95_ms": 24.181243333259772,
+   "xai_p95_dau_cuoi_ms": 48.60656666687646,
+   "R_exp": 100.0,
+   "ram_dinh_mib": 295.73333333333335
+  },
+  {
+   "kich_ban": "GW02",
+   "toc_do_thuc": 10.007973593251236,
+   "det_p50_ms": 19.305133333242946,
+   "det_p95_ms": 23.00934833339549,
+   "xai_p95_dau_cuoi_ms": 47.61397500010389,
+   "R_exp": 100.0,
+   "ram_dinh_mib": 295.8666666666666
+  },
+  {
+   "kich_ban": "GW03",
+   "toc_do_thuc": 19.128749985837995,
+   "det_p50_ms": 53.69951666671113,
+   "det_p95_ms": 56.57834999977543,
+   "xai_p95_dau_cuoi_ms": 43.62992499985315,
+   "R_exp": 100.0,
+   "ram_dinh_mib": 295.8333333333333
+  },
+  {
+   "kich_ban": "GW04",
+   "toc_do_thuc": 19.066503479706753,
+   "det_p50_ms": 53.93724999991415,
+   "det_p95_ms": 56.706019999971126,
+   "xai_p95_dau_cuoi_ms": 43.32905833310482,
+   "R_exp": 100.0,
+   "ram_dinh_mib": 296.09999999999997
+  },
+  {
+   "kich_ban": "GW05",
+   "toc_do_thuc": 20.012746982081513,
+   "det_p50_ms": 18.78243333339924,
+   "det_p95_ms": 51.414903333488574,
+   "xai_p95_dau_cuoi_ms": 17797.0607399999,
+   "R_exp": 20.833333333333332,
+   "ram_dinh_mib": 296.4
+  },
+  {
+   "kich_ban": "GW06",
+   "toc_do_thuc": 20.01186355792955,
+   "det_p50_ms": 19.843033333472704,
+   "det_p95_ms": 22.828366666878235,
+   "xai_p95_dau_cuoi_ms": null,
+   "R_exp": null,
+   "ram_dinh_mib": 203.4666666666667
+  }
+ ],
+ "may": {
+  "may": "DESKTOP-BGFJA8E",
+  "he_dieu_hanh": "Windows-11-10.0.26300-SP0",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1240P",
+  "so_nhan_vat_ly": 12,
+  "so_luong_logic": 16,
+  "ram_gib": 15.7,
+  "python": "D:\\doan\\venv_thu\\Scripts\\python.exe",
+  "so_luong_tinh_toan": {
+   "OMP_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  }
+ }
+}
